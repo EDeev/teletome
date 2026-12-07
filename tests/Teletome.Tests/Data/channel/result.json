@@ -1,0 +1,198 @@
+{
+ "name": "Заметки о C#",
+ "type": "public_channel",
+ "id": 2000000002,
+ "messages": [
+  {
+   "id": 1,
+   "type": "service",
+   "date": "2025-01-10T09:00:00",
+   "date_unixtime": "1736488800",
+   "actor": "Заметки о C#",
+   "actor_id": "channel2000000002",
+   "action": "create_channel",
+   "title": "Заметки о C#",
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 2,
+   "type": "message",
+   "date": "2025-01-15T11:37:00",
+   "date_unixtime": "1736930220",
+   "from": "Заметки о C#",
+   "from_id": "channel2000000002",
+   "text_entities": [
+    {
+     "type": "custom_emoji",
+     "text": "🌟",
+     "document_id": "stickers/sticker.webp"
+    },
+    {
+     "type": "bold",
+     "text": "Привет!"
+    },
+    {
+     "type": "plain",
+     "text": " Здесь — короткие заметки о C#."
+    }
+   ],
+   "author": "Редактор",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    },
+    {
+     "type": "custom_emoji",
+     "count": 2,
+     "document_id": "stickers/sticker.webp"
+    }
+   ],
+   "text": [
+    {
+     "type": "custom_emoji",
+     "text": "🌟",
+     "document_id": "stickers/sticker.webp"
+    },
+    {
+     "type": "bold",
+     "text": "Привет!"
+    },
+    " Здесь — короткие заметки о C#."
+   ]
+  },
+  {
+   "id": 3,
+   "type": "message",
+   "date": "2025-01-24T12:50:00",
+   "date_unixtime": "1737712200",
+   "from": "Заметки о C#",
+   "from_id": "channel2000000002",
+   "photo": "photos/photo_1@10-01-2025_10-00-00.jpg",
+   "photo_file_size": 13284,
+   "width": 800,
+   "height": 600,
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Схема работы сборщика мусора"
+    }
+   ],
+   "text": "Схема работы сборщика мусора"
+  },
+  {
+   "id": 4,
+   "type": "message",
+   "date": "2025-01-26T14:46:00",
+   "date_unixtime": "1737891960",
+   "from": "Заметки о C#",
+   "from_id": "channel2000000002",
+   "poll": {
+    "question": "Что разобрать дальше?",
+    "closed": false,
+    "total_voters": 10,
+    "answers": [
+     {
+      "text": "Span<T>",
+      "voters": 6,
+      "chosen": false
+     },
+     {
+      "text": "Async streams",
+      "voters": 4,
+      "chosen": true
+     }
+    ]
+   },
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 5,
+   "type": "message",
+   "date": "2025-01-28T20:15:00",
+   "date_unixtime": "1738084500",
+   "from": "Заметки о C#",
+   "from_id": "channel2000000002",
+   "file": "(File exceeds maximum size. Change data exporting settings to download.)",
+   "file_name": "lecture.mov",
+   "file_size": 105000000,
+   "thumbnail": "(File exceeds maximum size. Change data exporting settings to download.)",
+   "media_type": "video_file",
+   "mime_type": "video/mp4",
+   "duration_seconds": 127,
+   "width": 848,
+   "height": 464,
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 6,
+   "type": "message",
+   "date": "2025-02-04T22:10:00",
+   "date_unixtime": "1738696200",
+   "from": "Заметки о C#",
+   "from_id": "channel2000000002",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Пример: "
+    },
+    {
+     "type": "code",
+     "text": "await foreach"
+    },
+    {
+     "type": "plain",
+     "text": " — подробнее "
+    },
+    {
+     "type": "text_link",
+     "text": "в документации",
+     "href": "https://learn.microsoft.com/dotnet/csharp/"
+    }
+   ],
+   "forwarded_from": "Другой канал",
+   "inline_bot_buttons": [
+    [
+     {
+      "type": "url",
+      "text": "Открыть",
+      "data": "https://example.com/open"
+     }
+    ]
+   ],
+   "text": [
+    "Пример: ",
+    {
+     "type": "code",
+     "text": "await foreach"
+    },
+    " — подробнее ",
+    {
+     "type": "text_link",
+     "text": "в документации",
+     "href": "https://learn.microsoft.com/dotnet/csharp/"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "message",
+   "date": "2025-02-10T23:57:00",
+   "date_unixtime": "1739221020",
+   "from": "Заметки о C#",
+   "from_id": "channel2000000002",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ответ на вопрос из опроса"
+    }
+   ],
+   "reply_to_message_id": 4,
+   "text": "Ответ на вопрос из опроса"
+  }
+ ]
+}

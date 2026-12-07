@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Библиотека Teletome: разбор экспорта Telegram, модель, указатели, поиск, сессия. Без интерфейса и без сети —
+       её используют окно, телефон, командная строка, тесты и блокнот -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Teletome.Tests" />
+  </ItemGroup>
+</Project>

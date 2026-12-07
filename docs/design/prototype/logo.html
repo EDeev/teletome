@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teletome — варианты логотипа</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter-cyrillic.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-045F}
+body{margin:0;font:14px/1.4 Inter,system-ui,sans-serif;background:#1e2127;color:#e8eaed}
+header{padding:22px 28px 6px}
+h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:#9aa3ad;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:18px;padding:18px 28px 40px}
+.card{background:#272b33;border-radius:16px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.card h2 span{color:#5EB5F7;font-size:13px;font-weight:700}
+.card p{margin:0;color:#aeb6bf;font-size:13.5px;line-height:19px}
+.row{display:flex;gap:14px;align-items:center}
+.bg{border-radius:14px;padding:14px;display:grid;place-items:center}
+.bg.l{background:#f4f4f5}.bg.d{background:#0e1621}
+.big svg{width:96px;height:96px;display:block}
+.sizes{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sizes .s{display:flex;gap:10px;align-items:center}
+.s48 svg{width:48px;height:48px}.s32 svg{width:32px;height:32px}.s20 svg{width:20px;height:20px}
+.app{display:flex;align-items:center;gap:10px;background:#17212B;color:#f5f5f5;border-radius:10px;padding:8px 12px;font-weight:600;font-size:16px}
+.app.l{background:#fff;color:#000}
+.app svg{width:26px;height:26px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.sec{margin:14px 28px 0;font-size:15px;color:#c8cdd3;font-weight:600}
+.tags b{font-size:11.5px;font-weight:600;color:#c8cdd3;background:#343943;border-radius:6px;padding:2px 7px}
+</style>
+</head>
+<body>
+<header><h1>Teletome — знак утверждён: вариант 4 «Стопка выгрузок»</h1><p style="color:#5EB5F7;margin:2px 0 8px">Выбран владельцем 04.12.2026. Исходник — docs/design/logo/teletome.svg, иконки — render.py. Ниже — все 30 вариантов для истории.</p>
+<p>Каждый — на светлом и тёмном фоне, в трёх мелких размерах (значок в панели задач и на телефоне) и в шапке приложения. Форма — скруглённый квадрат: так знак одинаково ложится в Linux, Windows и адаптивные значки Android. Никаких отсылок к самолётику Telegram — приложение неофициальное. Номер — чтобы удобно было выбирать и комбинировать.</p></header>
+<h3 class="sec">Выбранные в первом круге — 4 (утверждён), 8, 9</h3><div class="grid" id="picked"></div>
+<h3 class="sec">Третий круг — 21–30</h3><div class="grid" id="third"></div>
+<h3 class="sec">Второй круг — 11–20</h3><div class="grid" id="fresh"></div>
+<h3 class="sec">Первый круг — остальные</h3><div class="grid" id="rest"></div>
+<script>
+const W = 'fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+const grad = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const tile = (id, a, b, inner) => `<svg viewBox="0 0 120 120">${grad(id, a, b)}<rect width="120" height="120" rx="28" fill="url(#${id})"/>${inner}</svg>`;
+const L = [
+  {n: 'Том', idea: 'Нынешняя раскрытая книга, доведённая: страницы с изгибом, на правой — строки переписки. «Tome» — том; выгрузка листается как книга.', tags: ['спокойный', 'продолжение текущего'],
+    svg: id => tile(id, '#5EB5F7', '#2A8BE0', `<path ${W} d="M60,40 C50,33 35,31 22,34 V86 C35,83 50,85 60,92 C70,85 85,83 98,86 V34 C85,31 70,33 60,40 Z M60,40 V92"/><path ${W} stroke-width="5" d="M70,52 H86 M70,63 H82 M70,74 H86"/>`)},
+  {n: 'Книга в пузыре', idea: 'Пузырь сообщения, внутри — раскрытая книга. Сразу читается «переписка, которую читают как книгу».', tags: ['понятный', 'дружелюбный'],
+    svg: id => tile(id, '#6A8CFF', '#4B5BE0', `<path fill="#fff" d="M30,22 H90 A16,16 0 0 1 106,38 V72 A16,16 0 0 1 90,88 H50 L30,102 V88 A16,16 0 0 1 14,72 V38 A16,16 0 0 1 30,22 Z"/><path fill="none" stroke="#4B5BE0" stroke-width="5" stroke-linejoin="round" d="M60,44 C53,39 44,38 36,40 V70 C44,68 53,69 60,74 C67,69 76,68 84,70 V40 C76,38 67,39 60,44 Z M60,44 V74"/>`)},
+  {n: 'Закладка', idea: 'Белый пузырь с оранжевой закладкой-ленточкой: «сохранённая переписка, к которой возвращаешься». Самый узнаваемый в мелком размере.', tags: ['яркий', 'хорошо мелко'],
+    svg: id => tile(id, '#3CC8B4', '#1E9E8E', `<path fill="#fff" d="M30,24 H90 A16,16 0 0 1 106,40 V72 A16,16 0 0 1 90,88 H48 L28,102 V88 A14,14 0 0 1 14,74 V40 A16,16 0 0 1 30,24 Z"/><path fill="#FF9F2E" d="M72,24 H92 V62 L82,54 L72,62 Z"/><path fill="none" stroke="#1E9E8E" stroke-width="5" stroke-linecap="round" d="M30,48 H60 M30,62 H54"/>`)},
+  {n: 'Стопка выгрузок', idea: 'Три пузыря друг за другом — несколько выгрузок одного чата, склеенных в одну. Говорит о главной фишке приложения.', tags: ['про склейку', 'объёмный'],
+    svg: id => tile(id, '#5EB5F7', '#2A8BE0', `<rect x="34" y="18" width="66" height="44" rx="14" fill="#fff" opacity=".35"/><rect x="26" y="32" width="66" height="44" rx="14" fill="#fff" opacity=".6"/><path fill="#fff" d="M32,46 H84 A14,14 0 0 1 98,60 V82 A14,14 0 0 1 84,96 H46 L28,106 V95 A14,14 0 0 1 18,82 V60 A14,14 0 0 1 32,46 Z"/><circle cx="42" cy="71" r="5" fill="#2A8BE0"/><circle cx="58" cy="71" r="5" fill="#2A8BE0"/><circle cx="74" cy="71" r="5" fill="#2A8BE0"/>`)},
+  {n: 'Лупа', idea: 'Лупа, в линзе — «печатает…» тремя точками. Навигатор и поиск по переписке. Тёмная плашка — строгий, «инструментальный» вид.', tags: ['про поиск', 'строгий'],
+    svg: id => tile(id, '#26344F', '#141E33', `<circle cx="52" cy="52" r="28" fill="none" stroke="#5EB5F7" stroke-width="8"/><path stroke="#5EB5F7" stroke-width="10" stroke-linecap="round" d="M74,74 L96,96"/><circle cx="40" cy="52" r="4.5" fill="#fff"/><circle cx="52" cy="52" r="4.5" fill="#fff"/><circle cx="64" cy="52" r="4.5" fill="#fff"/>`)},
+  {n: 'Компас', idea: 'Стрелка компаса в круге: «навигатор» из названия темы. Половина стрелки — белая, половина — прозрачная, как день и ночь (две темы).', tags: ['навигатор', 'геометричный'],
+    svg: id => tile(id, '#7B6CF6', '#5A48D8', `<circle cx="60" cy="60" r="38" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><path d="M60,26 L70,60 L60,94 L50,60 Z" fill="#fff" opacity=".35"/><path d="M60,26 L70,60 H50 Z" fill="#fff"/><circle cx="60" cy="60" r="5" fill="#5A48D8"/>`)},
+  {n: 'Пузырь со статистикой', idea: 'Пузырь, внутри — столбики активности, как шкала под лентой. Про анализ переписки: «чат + статистика».', tags: ['про статистику', 'деловой'],
+    svg: id => tile(id, '#40C77A', '#1F9E57', `<path fill="#fff" d="M30,22 H90 A16,16 0 0 1 106,38 V74 A16,16 0 0 1 90,90 H50 L30,104 V90 A16,16 0 0 1 14,74 V38 A16,16 0 0 1 30,22 Z"/><path stroke="#1F9E57" stroke-width="9" stroke-linecap="round" d="M38,72 V60 M54,72 V42 M70,72 V52 M86,72 V46"/>`)},
+  {n: 'Корешки на полке', idea: 'Выпрямлен: книги ровные, стоят на полке, правая опирается на средний том. На корешке среднего — маленький пузырь вместо кривого хвостика под полкой. Архив переписок как библиотека, тёплый «книжный» цвет.', tags: ['тёплый', 'библиотека', 'исправлен'],
+    svg: id => tile(id, '#F2A65A', '#D9772B', `<rect x="25" y="40" width="17" height="54" rx="3" fill="#fff" opacity=".72"/><path stroke="#D9772B" stroke-width="3" opacity=".6" d="M25,48 H42 M25,86 H42"/><rect x="46" y="24" width="21" height="70" rx="3" fill="#fff"/><path stroke="#D9772B" stroke-width="3" d="M46,32 H67 M46,86 H67"/><path fill="#D9772B" d="M51,46 H62 A3,3 0 0 1 65,49 V56 A3,3 0 0 1 62,59 H56 L52,63 V59 H51 A3,3 0 0 1 48,56 V49 A3,3 0 0 1 51,46 Z" transform="translate(-0.5 0)"/><rect x="80" y="38" width="16" height="56" rx="3" fill="#fff" opacity=".86" transform="rotate(-12 80 94)"/><path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M18,96.5 H102"/>`)},
+  {n: 'Свиток', idea: 'Развёрнутый свиток, на нём строки, как сообщения слева и справа. Светлая «пергаментная» плашка — сильно отличается от синих мессенджеров.', tags: ['необычный', 'светлый'],
+    svg: id => `<svg viewBox="0 0 120 120">${grad(id, '#FFF6E2', '#F5E3BC')}<rect width="120" height="120" rx="28" fill="url(#${id})"/><rect x="30" y="26" width="60" height="70" fill="#fff" stroke="#C99A55" stroke-width="3"/><rect x="24" y="18" width="72" height="12" rx="6" fill="#C99A55"/><rect x="24" y="90" width="72" height="12" rx="6" fill="#C99A55"/><rect x="36" y="38" width="30" height="9" rx="4.5" fill="#3390EC"/><rect x="54" y="52" width="30" height="9" rx="4.5" fill="#4FAE4E"/><rect x="36" y="66" width="24" height="9" rx="4.5" fill="#3390EC"/><rect x="50" y="80" width="34" height="5" rx="2.5" fill="#C99A55" opacity=".5"/></svg>`},
+  {n: 'Буква Т из пузыря', idea: 'Монограмма: перекладина «Т» — пузырь сообщения, ножка — его хвостик. Самый лаконичный, хорошо работает и в 16 пикселях.', tags: ['лаконичный', 'монограмма'],
+    svg: id => tile(id, '#5EB5F7', '#2A8BE0', `<path fill="#fff" d="M28,24 H92 A12,12 0 0 1 104,36 V44 A12,12 0 0 1 92,56 H70 V92 A8,8 0 0 1 62,100 H58 A8,8 0 0 1 50,92 V56 H28 A12,12 0 0 1 16,44 V36 A12,12 0 0 1 28,24 Z"/><circle cx="40" cy="40" r="4" fill="#2A8BE0"/><circle cx="54" cy="40" r="4" fill="#2A8BE0"/><circle cx="68" cy="40" r="4" fill="#2A8BE0"/>`)},
+];
+const P = '#FFF6E2', P2 = '#F5E3BC', BR = '#C99A55';
+const parch = (id, inner) => `<svg viewBox="0 0 120 120">${grad(id, P, P2)}<rect width="120" height="120" rx="28" fill="url(#${id})"/>${inner}</svg>`;
+const bub = (x, y, w, h, fill, tail = 'l', op = 1) => { const r = Math.min(12, h / 2), t = tail === 'l' ? `L${x + 4},${y + h + 9} L${x + 16},${y + h}` : `L${x + w - 4},${y + h + 9} L${x + w - 16},${y + h}`;
+  return `<path fill="${fill}" opacity="${op}" d="M${x + r},${y} H${x + w - r} A${r},${r} 0 0 1 ${x + w},${y + r} V${y + h - r} A${r},${r} 0 0 1 ${x + w - r},${y + h} ${tail === 'l' ? `H${x + 16} L${x + 4},${y + h + 9} L${x + 6},${y + h - 1} A${r},${r} 0 0 1 ${x},${y + h - r}` : `H${x + r} A${r},${r} 0 0 1 ${x},${y + h - r}`} V${y + r} A${r},${r} 0 0 1 ${x + r},${y} Z ${tail === 'r' ? `M${x + w - 16},${y + h} L${x + w - 4},${y + h + 9} L${x + w - 6},${y + h - 1}` : ''}"/>`; };
+const dots = (cx, cy, c, r = 4.5, gap = 14) => [-1, 0, 1].map(k => `<circle cx="${cx + k * gap}" cy="${cy}" r="${r}" fill="${c}"/>`).join('');
+const N = [
+  {n: 'Пузырь на стопке книг', idea: '4 + 8: две книги лежат стопкой, сверху — пузырь сообщения. «Переписка, сложенная в архив». Тёплый цвет полки.', tags: ['4 + 8', 'тёплый'],
+    svg: id => tile(id, '#F2A65A', '#D9772B', `<rect x="20" y="78" width="80" height="16" rx="3" fill="#fff" opacity=".75"/><rect x="20" y="78" width="7" height="16" fill="#D9772B" opacity=".35"/><rect x="26" y="60" width="70" height="16" rx="3" fill="#fff" opacity=".9"/><rect x="26" y="60" width="7" height="16" fill="#D9772B" opacity=".35"/>${bub(28, 20, 62, 30, '#fff')}${dots(59, 35, '#D9772B', 4, 12)}`)},
+  {n: 'Свиток с пузырями', idea: 'Доработка 9: на пергаменте — настоящие пузыри с хвостиками, слева синий, справа зелёный, как в ленте; у валиков — торцы.', tags: ['9+', 'пергамент'],
+    svg: id => parch(id, `<rect x="28" y="26" width="64" height="68" fill="#fff" stroke="${BR}" stroke-width="2.5"/><rect x="22" y="17" width="76" height="12" rx="6" fill="${BR}"/><circle cx="22" cy="23" r="6" fill="#A87B3E"/><circle cx="98" cy="23" r="6" fill="#A87B3E"/><rect x="22" y="91" width="76" height="12" rx="6" fill="${BR}"/><circle cx="22" cy="97" r="6" fill="#A87B3E"/><circle cx="98" cy="97" r="6" fill="#A87B3E"/>${bub(34, 34, 34, 12, '#3390EC')}${bub(52, 55, 34, 12, '#4FAE4E', 'r')}${bub(34, 76, 26, 9, '#3390EC')}`)},
+  {n: 'Полка пузырей', idea: '8 + 4: на полке вместо книг стоят пузыри сообщений разной высоты — каждый как отдельный том выгрузки.', tags: ['8 + 4', 'игривый'],
+    svg: id => tile(id, '#5EB5F7', '#2A8BE0', `${bub(20, 48, 22, 36, '#fff', 'l', .7)}${bub(46, 24, 26, 60, '#fff')}<circle cx="59" cy="42" r="3.5" fill="#2A8BE0"/><circle cx="59" cy="54" r="3.5" fill="#2A8BE0"/><circle cx="59" cy="66" r="3.5" fill="#2A8BE0"/>${bub(76, 40, 24, 44, '#fff', 'r', .85)}<path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M14,98 H106"/>`)},
+  {n: 'Архив свитков', idea: 'Три свёрнутых свитка, сложенных штабелем, передний перевязан синей лентой: «выгрузки, сложенные на хранение».', tags: ['9 + 4', 'архив'],
+    svg: id => parch(id, `<g fill="#E8C98F" stroke="${BR}" stroke-width="2.5"><rect x="26" y="70" width="70" height="22" rx="11"/><rect x="34" y="47" width="62" height="22" rx="11"/><rect x="30" y="24" width="60" height="22" rx="11"/></g><g fill="#fff" stroke="${BR}" stroke-width="2.5"><circle cx="37" cy="81" r="9"/><circle cx="45" cy="58" r="9"/><circle cx="41" cy="35" r="9"/></g><circle cx="37" cy="81" r="3" fill="${BR}"/><circle cx="45" cy="58" r="3" fill="${BR}"/><circle cx="41" cy="35" r="3" fill="${BR}"/><rect x="62" y="68" width="8" height="26" fill="#3390EC"/>`)},
+  {n: 'Папка выгрузок', idea: 'Папка с ярлычком, из неё выглядывают листы-выгрузки, на переднем — пузырь. Буквально «папка ChatExport».', tags: ['понятный', 'про папку'],
+    svg: id => tile(id, '#5EB5F7', '#2A8BE0', `<rect x="30" y="26" width="60" height="44" rx="6" fill="#fff" opacity=".45" transform="rotate(-6 60 48)"/><rect x="32" y="30" width="58" height="44" rx="6" fill="#fff" opacity=".7"/><path fill="#fff" d="M18,46 A6,6 0 0 1 24,40 H48 L56,48 H96 A6,6 0 0 1 102,54 V90 A6,6 0 0 1 96,96 H24 A6,6 0 0 1 18,90 Z"/>${bub(38, 58, 44, 20, '#2A8BE0')}${dots(60, 68, '#fff', 3, 10)}`)},
+  {n: 'Стопка, тёплая', idea: 'Вариант 4 в тёплом цвете полки и свитка: три пузыря друг за другом, точки — коричневые. Если нравится форма 4, а цвет 8–9.', tags: ['4 в цвете 8', 'тёплый'],
+    svg: id => tile(id, '#F2A65A', '#D9772B', `<rect x="34" y="18" width="66" height="44" rx="14" fill="#fff" opacity=".35"/><rect x="26" y="32" width="66" height="44" rx="14" fill="#fff" opacity=".6"/><path fill="#fff" d="M32,46 H84 A14,14 0 0 1 98,60 V82 A14,14 0 0 1 84,96 H46 L28,106 V95 A14,14 0 0 1 18,82 V60 A14,14 0 0 1 32,46 Z"/>${dots(58, 71, '#C46A22', 5, 16)}`)},
+  {n: 'Том с закладками-пузырями', idea: 'Закрытый том в переплёте, сверху торчат две закладки в форме маленьких пузырей. Книга, в которой отмечены места разговора.', tags: ['8 + закладки', 'солидный'],
+    svg: id => tile(id, '#6E5BD8', '#4A3AB0', `${bub(40, 14, 16, 12, '#FF9F2E')}${bub(62, 18, 16, 12, '#5EE0C8', 'r')}<rect x="28" y="28" width="64" height="72" rx="6" fill="#fff"/><rect x="28" y="28" width="12" height="72" rx="4" fill="#E4E0FA"/><path stroke="#4A3AB0" stroke-width="4" stroke-linecap="round" d="M50,50 H82 M50,62 H76 M50,74 H80"/><rect x="48" y="84" width="34" height="6" rx="3" fill="#E4E0FA"/>`)},
+  {n: 'Пергаментный пузырь', idea: '9 + пузырь: сам пузырь сообщения — лист пергамента со свёрнутыми краями-валиками, на нём строки. На синей плашке пергамент хорошо выделяется.', tags: ['9 + пузырь', 'контрастный'],
+    svg: id => tile(id, '#5EB5F7', '#2A8BE0', `<path fill="${P}" d="M30,30 H90 V78 H52 L36,92 V78 H30 Z"/><rect x="22" y="26" width="10" height="56" rx="5" fill="${BR}"/><rect x="88" y="26" width="10" height="56" rx="5" fill="${BR}"/><path stroke="${BR}" stroke-width="4" stroke-linecap="round" d="M42,44 H78 M42,54 H72 M42,64 H76"/>`)},
+  {n: 'Полка и стопка', idea: 'На полке — два тома стоят, рядом два лежат стопкой, на верхнем — пузырь. Чуть подробнее 8, но читается как «библиотека переписок».', tags: ['8 + 4', 'подробный'],
+    svg: id => tile(id, '#F2A65A', '#D9772B', `<rect x="22" y="34" width="16" height="60" rx="3" fill="#fff" opacity=".8"/><path stroke="#D9772B" stroke-width="3" opacity=".6" d="M22,42 H38 M22,86 H38"/><rect x="41" y="44" width="15" height="50" rx="3" fill="#fff" opacity=".65"/><rect x="60" y="80" width="40" height="14" rx="3" fill="#fff"/><rect x="63" y="64" width="34" height="14" rx="3" fill="#fff" opacity=".85"/>${bub(64, 36, 30, 18, '#fff', 'r')}${dots(79, 45, '#D9772B', 2.6, 8)}<path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M16,96.5 H104"/>`)},
+  {n: 'Стопка на пергаменте', idea: '4 + 9: стопка пузырей на светлом пергаменте; передний — синий, как сообщение, задние — коричневые, как старые листы.', tags: ['4 + 9', 'светлый'],
+    svg: id => parch(id, `<rect x="34" y="18" width="66" height="44" rx="14" fill="${BR}" opacity=".35"/><rect x="26" y="32" width="66" height="44" rx="14" fill="${BR}" opacity=".6"/><path fill="#3390EC" d="M32,46 H84 A14,14 0 0 1 98,60 V82 A14,14 0 0 1 84,96 H46 L28,106 V95 A14,14 0 0 1 18,82 V60 A14,14 0 0 1 32,46 Z"/>${dots(58, 71, '#fff', 5, 16)}`)},
+];
+const AM = ['#F2A65A', '#D9772B'], BL = ['#5EB5F7', '#2A8BE0'];
+const M = [
+  {n: 'Переписка из книги', idea: 'Раскрытая книга, из которой поднимается стопка пузырей: «том, в котором живёт переписка». Объединяет 1, 4 и 8.', tags: ['книга + стопка', 'понятный'],
+    svg: id => tile(id, ...BL, `<rect x="44" y="14" width="46" height="22" rx="10" fill="#fff" opacity=".45"/>${bub(30, 24, 54, 26, '#fff')}${dots(57, 37, '#2A8BE0', 4, 12)}<path fill="#fff" opacity=".8" d="M60,68 C50,61 34,60 20,63 V96 C34,93 50,94 60,100 Z"/><path fill="#fff" d="M60,68 C70,61 86,60 100,63 V96 C86,93 70,94 60,100 Z"/>`)},
+  {n: 'Архивная коробка', idea: 'Коробка для документов с ручкой-прорезью и ярлыком, из-под крышки выглядывают пузыри. Буквально «архив переписок».', tags: ['архив', 'спокойный'],
+    svg: id => tile(id, '#3CC8B4', '#1E9E8E', `${bub(28, 18, 30, 18, '#fff', 'l', .7)}${bub(54, 12, 38, 22, '#fff', 'r')}${dots(73, 23, '#1E9E8E', 3, 9)}<rect x="20" y="48" width="80" height="50" rx="6" fill="#fff"/><rect x="15" y="40" width="90" height="15" rx="5" fill="#E3F6F2"/><rect x="48" y="64" width="24" height="8" rx="4" fill="#1E9E8E"/><rect x="40" y="80" width="40" height="9" rx="3" fill="#1E9E8E" opacity=".3"/>`)},
+  {n: 'Каталожный ящик', idea: 'Ящик библиотечного каталога: держатель ярлыка, ручка, а из ящика торчит карточка с пузырём. Каждая выгрузка — карточка в каталоге.', tags: ['библиотека', 'тёплый'],
+    svg: id => tile(id, '#C98A4B', '#9C6230', `<rect x="26" y="34" width="28" height="26" rx="3" fill="#fff" opacity=".7"/><rect x="46" y="22" width="36" height="36" rx="3" fill="#fff"/>${bub(52, 28, 24, 12, '#3390EC')}<rect x="18" y="52" width="84" height="46" rx="6" fill="#F6E7D2"/><rect x="46" y="62" width="28" height="12" rx="2" fill="none" stroke="#9C6230" stroke-width="3"/><path stroke="#9C6230" stroke-width="5" stroke-linecap="round" d="M52,86 H68"/>`)},
+  {n: 'Песочные часы', idea: 'В верхней колбе — пузырь, внизу — насыпавшийся песок: «история переписки во времени». Узнаваемый силуэт.', tags: ['про время', 'строгий'],
+    svg: id => tile(id, '#6E5BD8', '#4A3AB0', `<rect x="28" y="16" width="64" height="8" rx="4" fill="#fff"/><rect x="28" y="96" width="64" height="8" rx="4" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M35,24 C35,44 54,52 54,60 C54,68 35,76 35,96 M85,24 C85,44 66,52 66,60 C66,68 85,76 85,96"/>${bub(45, 30, 30, 13, '#fff')}${dots(60, 36.5, '#4A3AB0', 2.4, 7)}<path stroke="#fff" stroke-width="3" stroke-dasharray="3 4" d="M60,62 V82"/><path fill="#fff" opacity=".85" d="M40,94 Q60,76 80,94 Z"/>`)},
+  {n: 'Полка в пузыре', idea: 'Большой пузырь сообщения, внутри — маленькая книжная полка. Перевёрнутая идея 8: не книги с пузырём, а библиотека внутри разговора.', tags: ['8 наоборот', 'тёплый'],
+    svg: id => tile(id, ...AM, `<path fill="#fff" d="M28,22 H92 A14,14 0 0 1 106,36 V74 A14,14 0 0 1 92,88 H50 L32,102 V88 H28 A14,14 0 0 1 14,74 V36 A14,14 0 0 1 28,22 Z"/><rect x="34" y="42" width="10" height="28" rx="2" fill="#D9772B" opacity=".75"/><rect x="47" y="34" width="12" height="36" rx="2" fill="#D9772B"/><rect x="62" y="44" width="9" height="26" rx="2" fill="#D9772B" opacity=".55"/><rect x="74" y="42" width="9" height="28" rx="2" fill="#D9772B" opacity=".85" transform="rotate(10 74 70)"/><path stroke="#D9772B" stroke-width="3.5" stroke-linecap="round" d="M30,71.5 H90"/>`)},
+  {n: 'Буква Т из книг', idea: 'Монограмма: лежащий том — перекладина «Т», стоящий — ножка. На лежащем — три точки сообщения. Лаконично и книжно.', tags: ['монограмма', 'книги'],
+    svg: id => tile(id, ...AM, `<rect x="18" y="24" width="84" height="22" rx="4" fill="#fff"/><rect x="92" y="27" width="7" height="16" rx="1" fill="#D9772B" opacity=".35"/><path stroke="#D9772B" stroke-width="3" opacity=".45" d="M28,24 V46"/>${dots(60, 35, '#D9772B', 3.6, 11)}<rect x="49" y="49" width="22" height="51" rx="4" fill="#fff" opacity=".92"/><path stroke="#D9772B" stroke-width="3" opacity=".6" d="M49,58 H71 M49,91 H71"/>`)},
+  {n: 'Срез книги', idea: 'Толстая книга со стороны обреза: страницы — полоски сообщений, синие слева и зелёные справа. На пергаменте, в духе 9.', tags: ['9 + книга', 'необычный'],
+    svg: id => parch(id, `<rect x="18" y="20" width="84" height="9" rx="4.5" fill="${BR}"/><rect x="18" y="91" width="84" height="9" rx="4.5" fill="${BR}"/><rect x="22" y="27" width="76" height="66" rx="4" fill="#fff" stroke="${BR}" stroke-width="2.5"/><path stroke-width="7" stroke-linecap="round" d="M32,40 H66" stroke="#3390EC"/><path stroke-width="7" stroke-linecap="round" d="M56,52 H88" stroke="#4FAE4E"/><path stroke-width="7" stroke-linecap="round" d="M32,64 H60" stroke="#3390EC"/><path stroke-width="7" stroke-linecap="round" d="M50,76 H88" stroke="#4FAE4E"/>`)},
+  {n: 'Сургучная печать', idea: 'Свиток, скреплённый красной сургучной печатью с пузырём: «сохранённая и запечатанная переписка». Пергамент, как 9, с ярким акцентом.', tags: ['9 + печать', 'яркий акцент'],
+    svg: id => parch(id, `<rect x="28" y="28" width="64" height="62" fill="#fff" stroke="${BR}" stroke-width="2.5"/><rect x="22" y="19" width="76" height="12" rx="6" fill="${BR}"/><rect x="22" y="87" width="76" height="12" rx="6" fill="${BR}"/><path stroke="${BR}" stroke-width="4" stroke-linecap="round" opacity=".55" d="M36,42 H70 M36,52 H62 M36,62 H56"/><path fill="#A82A22" d="M64,82 L60,100 L68,95 L72,102 L74,84 Z M82,82 L86,100 L78,95 L74,102 L72,84 Z"/><circle cx="73" cy="76" r="15" fill="#C8372D"/><path fill="#fff" d="M66,70 H80 A3,3 0 0 1 83,73 V78 A3,3 0 0 1 80,81 H71 L67,85 V81 H66 A3,3 0 0 1 63,78 V73 A3,3 0 0 1 66,70 Z"/>`)},
+  {n: 'Лента и шкала', idea: 'Два пузыря, как в ленте, а под ними — шкала активности с выделенной неделей. Сам интерфейс Teletome в одном знаке.', tags: ['как приложение', 'современный'],
+    svg: id => tile(id, ...BL, `${bub(18, 18, 58, 22, '#fff')}${bub(44, 46, 58, 22, '#CFE6FB', 'r')}${[6, 10, 4, 12, 8, 14, 6, 10, 18, 8].map((h, i) => `<rect x="${21 + i * 8}" y="${102 - h}" width="5" height="${h}" rx="1.5" fill="#fff" opacity="${i === 8 ? 1 : .5}"/>`).join('')}`)},
+  {n: 'Пузыри-тома', idea: '4 + 8 одной формой: стопка пузырей, у каждого — корешок с бороздками, как у книги. Тёплый цвет полки.', tags: ['4 + 8', 'тёплый'],
+    svg: id => tile(id, ...AM, `<rect x="34" y="18" width="66" height="42" rx="13" fill="#fff" opacity=".35"/><rect x="26" y="32" width="66" height="42" rx="13" fill="#fff" opacity=".6"/><path fill="#fff" d="M32,46 H84 A14,14 0 0 1 98,60 V82 A14,14 0 0 1 84,96 H46 L28,106 V95 A14,14 0 0 1 18,82 V60 A14,14 0 0 1 32,46 Z"/><path stroke="#D9772B" stroke-width="3" opacity=".5" d="M31,50 V92 M37,48 V94"/>${dots(66, 71, '#D9772B', 4.5, 13)}`)},
+];
+const card = (x, num) => {
+  const s = k => x.svg(`g${num}${k}`);
+  return `<div class="card"><h2><span>${num}</span>${x.n}</h2>
+    <div class="row"><div class="bg l big">${s('a')}</div><div class="bg d big">${s('b')}</div>
+      <div class="sizes"><div class="s"><span class="s48">${s('c')}</span><span class="s32">${s('d')}</span><span class="s20">${s('e')}</span></div>
+      <div class="app">${s('f')}Teletome</div><div class="app l">${s('g')}Teletome</div></div></div>
+    <p>${x.idea}</p><div class="tags">${x.tags.map(t => `<b>${t}</b>`).join('')}</div></div>`;
+};
+document.getElementById('third').innerHTML = M.map((x, i) => card(x, 21 + i)).join('');
+document.getElementById('picked').innerHTML = [4, 8, 9].map(n => card(L[n - 1], n)).join('');
+document.getElementById('fresh').innerHTML = N.map((x, i) => card(x, 11 + i)).join('');
+document.getElementById('rest').innerHTML = [1, 2, 3, 5, 6, 7, 10].map(n => card(L[n - 1], n)).join('');
+window.__ready = true;
+</script>
+</body>
+</html>

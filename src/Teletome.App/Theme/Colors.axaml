@@ -1,0 +1,100 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Цвета макета (docs/design/prototype/proto.css, .t-light и .t-dark), близко к Telegram. Контраст текста
+       не ниже 4,5 : 1 (решение 39), поэтому светлый акцент #2871BA темнее телеграмного, а на голубых заливках
+       тёмной темы тёмный текст (OnAccent).
+       Брать только через {DynamicResource Имя}: так цвета меняются вместе с темой. Name0…6 — цвет имени автора,
+       Ava0…6 — заливка кружка-аватара (номер — Participant.ColorIndex) -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Bg" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bg2" Color="#F4F4F5" />
+      <SolidColorBrush x:Key="Line" Color="#E7E8EA" />
+      <SolidColorBrush x:Key="Text" Color="#000000" />
+      <SolidColorBrush x:Key="Muted" Color="#6B7074" />
+      <SolidColorBrush x:Key="Accent" Color="#2871BA" />
+      <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Hover" Color="#F4F4F5" />
+      <SolidColorBrush x:Key="Tile" Color="#F4F4F5" />
+      <SolidColorBrush x:Key="AccentSoft" Color="#2E2871BA" />
+      <LinearGradientBrush x:Key="MeCard" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Offset="0" Color="#DCE8F5" /><GradientStop Offset="1" Color="#FFFFFF" /></LinearGradientBrush>
+      <SolidColorBrush x:Key="TileHover" Color="#E8E9EB" />
+      <SolidColorBrush x:Key="Active" Color="#2871BA" />
+      <SolidColorBrush x:Key="OnActive" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="OnActiveMuted" Color="#EBFFFFFF" />
+      <SolidColorBrush x:Key="BubbleIn" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="BubbleOut" Color="#EEFFDE" />
+      <SolidColorBrush x:Key="Meta" Color="#6E767D" />
+      <SolidColorBrush x:Key="MetaOut" Color="#3A813A" />
+      <SolidColorBrush x:Key="OutAccent" Color="#347434" />
+      <SolidColorBrush x:Key="Pill" Color="#38000000" />
+      <SolidColorBrush x:Key="Quote" Color="#143390EC" />
+      <SolidColorBrush x:Key="QuoteOut" Color="#1F4FAE4E" />
+      <SolidColorBrush x:Key="Highlight" Color="#FFE27A" />
+      <SolidColorBrush x:Key="HighlightCurrent" Color="#FF9F2E" />
+      <SolidColorBrush x:Key="Code" Color="#AB4646" />
+      <SolidColorBrush x:Key="Shadow" Color="#26102330" />
+      <SolidColorBrush x:Key="WallDot" Color="#59FFFFFF" />
+      <LinearGradientBrush x:Key="Wall" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#CFE3A6" />
+        <GradientStop Offset="0.4" Color="#A9CF8C" />
+        <GradientStop Offset="0.7" Color="#93C3A0" />
+        <GradientStop Offset="1" Color="#C5D99A" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="Name0" Color="#AA5559" />
+      <SolidColorBrush x:Key="Name1" Color="#996327" />
+      <SolidColorBrush x:Key="Name2" Color="#7363B3" />
+      <SolidColorBrush x:Key="Name3" Color="#387D38" />
+      <SolidColorBrush x:Key="Name4" Color="#297A7B" />
+      <SolidColorBrush x:Key="Name5" Color="#3173AD" />
+      <SolidColorBrush x:Key="Name6" Color="#B14B7B" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Bg" Color="#17212B" />
+      <SolidColorBrush x:Key="Bg2" Color="#0E1621" />
+      <SolidColorBrush x:Key="Line" Color="#0F1923" />
+      <SolidColorBrush x:Key="Text" Color="#F5F5F5" />
+      <SolidColorBrush x:Key="Muted" Color="#92A1B1" />
+      <SolidColorBrush x:Key="Accent" Color="#5EB5F7" />
+      <SolidColorBrush x:Key="OnAccent" Color="#0E1621" />
+      <SolidColorBrush x:Key="Hover" Color="#202B36" />
+      <SolidColorBrush x:Key="Tile" Color="#202B38" />
+      <SolidColorBrush x:Key="AccentSoft" Color="#2E5EB5F7" />
+      <LinearGradientBrush x:Key="MeCard" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Offset="0" Color="#25405A" /><GradientStop Offset="1" Color="#17212B" /></LinearGradientBrush>
+      <SolidColorBrush x:Key="TileHover" Color="#283646" />
+      <SolidColorBrush x:Key="Active" Color="#2B5278" />
+      <SolidColorBrush x:Key="OnActive" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="OnActiveMuted" Color="#D9FFFFFF" />
+      <SolidColorBrush x:Key="BubbleIn" Color="#182533" />
+      <SolidColorBrush x:Key="BubbleOut" Color="#2B5278" />
+      <SolidColorBrush x:Key="Meta" Color="#7D8D9B" />
+      <SolidColorBrush x:Key="MetaOut" Color="#97C8ED" />
+      <SolidColorBrush x:Key="OutAccent" Color="#CFE6FB" />
+      <SolidColorBrush x:Key="Pill" Color="#59000000" />
+      <SolidColorBrush x:Key="Quote" Color="#1F5EB5F7" />
+      <SolidColorBrush x:Key="QuoteOut" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="Highlight" Color="#C9A227" />
+      <SolidColorBrush x:Key="HighlightCurrent" Color="#FF9F2E" />
+      <SolidColorBrush x:Key="Code" Color="#F1A25C" />
+      <SolidColorBrush x:Key="Shadow" Color="#59000000" />
+      <SolidColorBrush x:Key="WallDot" Color="#09FFFFFF" />
+      <SolidColorBrush x:Key="Wall" Color="#0E1621" />
+      <SolidColorBrush x:Key="Name0" Color="#FF8E86" />
+      <SolidColorBrush x:Key="Name1" Color="#FFC369" />
+      <SolidColorBrush x:Key="Name2" Color="#B9A4FF" />
+      <SolidColorBrush x:Key="Name3" Color="#9DE88A" />
+      <SolidColorBrush x:Key="Name4" Color="#6EE0E3" />
+      <SolidColorBrush x:Key="Name5" Color="#79C8FF" />
+      <SolidColorBrush x:Key="Name6" Color="#FF8AC4" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Аватары — одинаковые в обеих темах -->
+  <LinearGradientBrush x:Key="Ava0" StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#FF885E" /><GradientStop Offset="1" Color="#FF516A" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Ava1" StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#FFCD6A" /><GradientStop Offset="1" Color="#FFA85C" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Ava2" StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#82B1FF" /><GradientStop Offset="1" Color="#665FFF" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Ava3" StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#A0DE7E" /><GradientStop Offset="1" Color="#54CB68" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Ava4" StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#53EDD6" /><GradientStop Offset="1" Color="#28C9B7" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Ava5" StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#72D5FD" /><GradientStop Offset="1" Color="#2A9EF1" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Ava6" StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#E0A2F3" /><GradientStop Offset="1" Color="#D669ED" /></LinearGradientBrush>
+</ResourceDictionary>

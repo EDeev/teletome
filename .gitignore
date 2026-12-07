@@ -1,0 +1,14 @@
+bin/
+obj/
+*.user
+.idea/
+.vs/
+TestResults/
+artifacts/
+node_modules/
+# Настоящие чаты — не в репозиторий (РЕШЕНИЯ.md, п. 10)
+ChatExport_*/
+*.7z
+примеры-чатов/
+
+__pycache__/

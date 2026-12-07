@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Teletome для компьютера: Linux (основной — Ubuntu), Windows -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Не «Teletome»: от команды teletome отличалось бы только регистром, а на Windows регистр не различается -->
+    <AssemblyName>Teletome.Desktop</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Значок-книга у .exe на Windows (Проводник, панель задач, ярлыки установщика) -->
+    <ApplicationIcon>..\Teletome.App\Assets\teletome.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+    <!-- libvlc для Windows — только в сборке под Windows: на Linux берётся системная -->
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Condition="$(RuntimeIdentifier.StartsWith('win'))" />
+    <ProjectReference Include="..\Teletome.App\Teletome.App.csproj" />
+  </ItemGroup>
+</Project>

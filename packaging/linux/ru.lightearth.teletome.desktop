@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Teletome
+GenericName=Навигатор по выгрузкам Telegram
+GenericName[en]=Telegram export viewer
+Comment=Лента, поиск, медиа и статистика выгрузки чата Telegram без сети
+Comment[en]=Browse a Telegram chat export offline: feed, search, media, statistics
+Exec=/usr/bin/teletome-app %F
+Icon=ru.lightearth.teletome
+Terminal=false
+Categories=Utility;Viewer;Office;
+Keywords=telegram;export;chat;viewer;телеграм;выгрузка;чат;
+StartupWMClass=Teletome.Desktop

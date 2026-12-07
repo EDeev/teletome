@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Teletome — макет интерфейса</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-5 4 4 2.5-2.5L20 18"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="18.5" r="1.2"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="zip" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M10 4v2M10 8v2M10 12v2"/><rect x="9" y="15" width="2.5" height="3" rx=".6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v12a1 1 0 0 1-1 1h-10.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4.5"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.3.1 4 1.7 4.5 4.3"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.5h.01"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="tick2" viewBox="0 0 24 24"><path d="m2.5 12.5 4 4 8-9M10.5 15.5l1 1 8-9"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 6.5a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+  <symbol id="logo" viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb2f7"/><stop offset="1" stop-color="#2585e0"/></linearGradient></defs>
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg)"/>
+    <path d="M12 15.5c4-1.6 8-1.4 12 1.2 4-2.6 8-2.8 12-1.2v17c-4-1.4-8-1.2-12 1.2-4-2.4-8-2.6-12-1.2z" fill="#fff"/>
+    <path d="M24 16.7v17.2" stroke="#2f8fe6" stroke-width="1.6"/>
+    <path d="M15.5 20.5h5M15.5 24h5M27.5 20.5h5M27.5 24h3.5" stroke="#9ccdf6" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<h1>Teletome — макет интерфейса</h1>
+<p class="lead">Вид — близко к Telegram: лента пузырями на узорном фоне, свои сообщения справа зелёным, цвета имён, плашки дат, ответы,
+реакции, голосовые с волной, кружки, стикеры, опросы. Знак, название и шкала времени внизу — свои. Вместо поля ввода (писать в архив
+нельзя) — шкала по месяцам: видно, когда в чате было оживлённо, щелчок — переход. Данные — синтетический групповой чат из тестов
+(вымышленные люди), «Я» в нём выбрано — Анна Ветрова.</p>
+
+<!-- ========== 1. Окно, светлая тема ========== -->
+<h2>1. Окно на компьютере — светлая тема</h2>
+<p class="note">Слева — открытые и недавние экспорты (как список чатов), посередине — лента, справа — «Информация»: о чате, участники,
+«Общие медиа». Каждую колонку можно скрыть; на узком окне правая уходит поверх ленты.</p>
+<div class="win light">
+  <div class="titlebar"><svg class="logo"><use href="#logo"/></svg>Teletome<span class="grow"></span>
+    <div class="wc"><span><svg class="i"><use href="#min"/></svg></span><span><svg class="i"><use href="#max"/></svg></span><span><svg class="i"><use href="#x"/></svg></span></div></div>
+  <div class="cols">
+    <div class="side">
+      <div class="side-top"><svg class="i burger"><use href="#menu"/></svg><div class="field"><svg class="i"><use href="#search"/></svg>Поиск по всем чатам</div></div>
+      <div class="side-head">Открытые</div>
+      <div class="list">
+        <div class="item on"><div class="ava group">КП</div><div class="t"><div class="n"><span class="nm">Курсовой проект · защита</span><small>1 дек</small></div><div class="p">Анна: Готово, выкладываю финальную версию</div></div></div>
+        <div class="item"><div class="ava c3">ЗC</div><div class="t"><div class="n"><span class="nm">Заметки о C#</span><small>12 мар</small></div><div class="p">Ответ на вопрос из опроса</div></div></div>
+        <div class="item"><div class="ava c5">БШ</div><div class="t"><div class="n"><span class="nm">Библиотека шарписта</span><small>30 окт</small></div><div class="p"><b>Фото,</b> Чек-лист по async/await</div></div></div>
+      </div>
+      <div class="side-head">Недавние</div>
+      <div class="list" style="flex:none">
+        <div class="item"><div class="ava c1">ЗП</div><div class="t"><div class="n"><span class="nm">Здесь был памятник</span><small>1 июн 2025</small></div><div class="p">~/Documents/Универ/…/Здесь был памятник</div></div></div>
+        <div class="item"><div class="ava c0">PA</div><div class="t"><div class="n"><span class="nm">Python Academy</span><small>31 окт</small></div><div class="p">Python Academy.zip · 74 МБ</div></div></div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="side-foot"><span class="btn"><svg class="i"><use href="#folder"/></svg>Папка…</span><span class="btn ghost"><svg class="i"><use href="#zip"/></svg>Архив .zip</span></div>
+    </div>
+
+    <div class="main">
+      <div class="head"><div class="ava s group">КП</div><div class="t"><div class="n">Курсовой проект · защита</div><div class="s">частная группа · 6 участников · 387 сообщений</div></div>
+        <div class="tools"><span><svg class="i"><use href="#search"/></svg></span><span><svg class="i"><use href="#cal"/></svg></span><span><svg class="i"><use href="#chart"/></svg></span><span class="on"><svg class="i"><use href="#info"/></svg></span><span><svg class="i"><use href="#more"/></svg></span></div></div>
+      <div class="wall">
+        <div class="feed">
+          <div class="pill date">14 октября</div>
+          <div class="msg c3"><div class="sp"></div><div class="b"><div class="who">Глеб Орлов</div><div class="tx">Получилось сохранить состояние в файл и открыть заново<span class="meta">11:35</span></div></div></div>
+          <div class="msg c3"><div class="ava s c3">ГО</div><div class="b tail"><div class="tx">Я поправил таблицу требований, теперь всё сходится 🙌<span class="meta">12:43</span></div>
+            <div class="reacts"><span>👍 3</span><span>🔥 1</span></div></div></div>
+          <div class="msg out"><div class="b tail"><div class="quote c3"><b>Глеб Орлов</b><span>Я поправил таблицу требований, теперь всё сходится 🙌</span></div><div class="tx">Супер! Тогда я завтра с утра доделаю раздел про тестирование<span class="meta">12:57 <svg class="i"><use href="#tick2"/></svg></span></div></div></div>
+          <div class="msg c4"><div class="sp"></div><div class="b"><div class="who">Дина Лаптева</div><div class="fwd">Переслано от <b>Деканат ФИТ</b></div><div class="tx">Сдачу перенесли на пятницу, подробности — <a>в объявлении</a> и <a>example.org/rules</a><span class="meta">13:20</span></div></div></div>
+          <div class="msg c4"><div class="ava s c4">ДЛ</div><div class="b tail" style="min-width:290px"><div class="voice"><span class="play"><svg class="i"><use href="#play"/></svg></span><div><div class="wave" data-n="34" data-p="12"></div><div class="vdur">0:04 · 6 КБ</div></div></div><span class="meta">13:22</span></div></div>
+          <div class="pill date">15 октября</div>
+          <div class="msg c1"><div class="ava s c1">ВС</div><div class="b media tail" style="width:340px"><div class="photo"><div class="album"><img src="img/p5.jpg"><img src="img/p6.jpg"></div></div><div class="cap"><div class="who" style="color:var(--c)">Вера Соколова</div><div class="tx">Доска после консультации<span class="meta">11:16</span></div></div></div></div>
+          <div class="pill">Анна Ветрова закрепляет сообщение «Дедлайны по разделам»</div>
+          <div class="msg out"><div class="b tail"><div class="tx">Запуск так: <code>teletome stats ./chat</code>, а справка — по <b>F1</b><span class="meta">15:02 <svg class="i"><use href="#tick2"/></svg></span></div><div class="reacts"><span>😁 2</span></div></div></div>
+        </div>
+        <div class="down"><svg class="i"><use href="#down"/></svg><em>142</em></div>
+      </div>
+      <div class="timeline"><div class="lbl"><b>Октябрь 2026</b>154 сообщения</div>
+        <div class="bars" id="tl1"><div class="now" style="left:47%"></div><div class="months"><span>сен</span><span>окт</span><span>ноя</span><span>дек</span></div></div>
+        <span class="round-btn"><svg class="i"><use href="#cal"/></svg></span></div>
+    </div>
+
+    <div class="info">
+      <div class="info-head">Информация<span class="grow"></span><svg class="i"><use href="#x"/></svg></div>
+      <div class="card"><div class="ava l group">КП</div><b>Курсовой проект · защита</b><small>частная группа</small></div>
+      <div class="facts">
+        <div class="fact"><svg class="i"><use href="#cal"/></svg><div><b>1 сентября — 1 декабря 2026</b><small>70 дней с сообщениями</small></div></div>
+        <div class="fact"><svg class="i"><use href="#folder"/></svg><div><b>ChatExport_2026-12-01</b><small>1 файл не выгружен при экспорте</small></div></div>
+      </div>
+      <div class="tabs"><span class="on">Участники</span><span>Фото</span><span>Видео</span><span>Файлы</span><span>Голос</span><span>Ссылки</span></div>
+      <div class="people">
+        <div class="person"><div class="ava s c2">АВ</div><div class="t"><b>Анна Ветрова · я</b><small>3 сен — 1 дек</small></div><div class="cnt"><b>105</b> сообщ.</div></div>
+        <div class="person on"><div class="ava s c0">БК</div><div class="t"><b>Борис Ким</b><small>1 сен — 1 дек</small></div><div class="cnt"><b>79</b> сообщ.</div></div>
+        <div class="person"><div class="ava s c3">ГО</div><div class="t"><b>Глеб Орлов</b><small>1 сен — 28 ноя</small></div><div class="cnt"><b>61</b> сообщ.</div></div>
+        <div class="person"><div class="ava s c1">ВС</div><div class="t"><b>Вера Соколова</b><small>1 сен — 28 ноя</small></div><div class="cnt"><b>53</b> сообщ.</div></div>
+        <div class="person"><div class="ava s c4">ДЛ</div><div class="t"><b>Дина Лаптева</b><small>3 сен — 19 ноя</small></div><div class="cnt"><b>43</b> сообщ.</div></div>
+        <div class="person"><div class="ava s c6">МЗ</div><div class="t"><b>Марк Зуев</b><small>2 сен — 25 ноя</small></div><div class="cnt"><b>39</b> сообщ.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 2. Окно, тёмная тема: поиск и медиа ========== -->
+<h2>2. Тёмная тема: поиск по чату и «Общие медиа»</h2>
+<p class="note">Ctrl+F — строка поиска поверх шапки: фильтры участника, периода и вида — «фишками», список совпадений с подсветкой,
+Enter / Shift+Enter — к следующему и предыдущему, найденное подсвечено и в ленте. Справа — «Общие медиа» по месяцам, как в Telegram.</p>
+<div class="win dark">
+  <div class="titlebar"><svg class="logo"><use href="#logo"/></svg>Teletome<span class="grow"></span>
+    <div class="wc"><span><svg class="i"><use href="#min"/></svg></span><span><svg class="i"><use href="#max"/></svg></span><span><svg class="i"><use href="#x"/></svg></span></div></div>
+  <div class="cols">
+    <div class="side" style="width:300px">
+      <div class="side-top"><svg class="i burger"><use href="#menu"/></svg><div class="field"><svg class="i"><use href="#search"/></svg>Поиск по всем чатам</div></div>
+      <div class="side-head">Открытые</div>
+      <div class="list">
+        <div class="item on"><div class="ava group">КП</div><div class="t"><div class="n"><span class="nm">Курсовой проект · защита</span><small>1 дек</small></div><div class="p">Найдено 7 · «пятниц»</div></div></div>
+        <div class="item"><div class="ava c3">ЗC</div><div class="t"><div class="n"><span class="nm">Заметки о C#</span><small>12 мар</small></div><div class="p">Ответ на вопрос из опроса</div></div></div>
+        <div class="item"><div class="ava c5">БШ</div><div class="t"><div class="n"><span class="nm">Библиотека шарписта</span><small>30 окт</small></div><div class="p"><b>Фото,</b> Чек-лист по async/await</div></div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="head"><div class="ava s group">КП</div><div class="t"><div class="n">Курсовой проект · защита</div><div class="s">частная группа · 6 участников</div></div></div>
+      <div class="searchbar"><div class="field"><svg class="i"><use href="#search"/></svg><span>пятниц</span><span class="chip"><span class="ava xs c4">ДЛ</span>Дина Лаптева ✕</span><span class="chip plain">окт — ноя ✕</span></div>
+        <span class="count">3 из 7</span><span class="round-btn"><svg class="i"><use href="#up"/></svg></span><span class="round-btn"><svg class="i"><use href="#down"/></svg></span><span class="round-btn"><svg class="i"><use href="#x"/></svg></span></div>
+      <div class="results">
+        <div class="result"><div class="ava s c4">ДЛ</div><div class="t"><b>Дина Лаптева</b><div>Сдачу перенесли на <mark>пятниц</mark>у, подробности — в объявлении</div></div><small>14 окт</small></div>
+        <div class="result on"><div class="ava s c4">ДЛ</div><div class="t"><b>Дина Лаптева</b><div>В <mark>пятниц</mark>у в 16:30 консультация, не забываем</div></div><small>23 окт</small></div>
+        <div class="result"><div class="ava s c4">ДЛ</div><div class="t"><b>Дина Лаптева</b><div>Важно: сдача в <mark>пятниц</mark>у, подробности — в объявлении</div></div><small>6 ноя</small></div>
+      </div>
+      <div class="wall" style="padding-top:170px">
+        <div class="feed">
+          <div class="pill date">23 октября</div>
+          <div class="msg c5"><div class="sp"></div><div class="b"><div class="who">Борис Ким</div><div class="tx">Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?<span class="meta">12:10</span></div></div></div>
+          <div class="msg c4"><div class="ava s c4">ДЛ</div><div class="b tail"><div class="who">Дина Лаптева</div><div class="quote c5"><b>Борис Ким</b><span>Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?</span></div><div class="tx">docx, и ещё — в <mark class="cur">пятниц</mark>у в 16:30 консультация, не забываем<span class="meta">12:14</span></div><div class="reacts"><span>🙏 4</span></div></div></div>
+          <div class="msg out"><div class="b tail"><div class="tx">Буду 👍<span class="meta">12:20 <svg class="i"><use href="#tick2"/></svg></span></div></div></div>
+          <div class="msg c6"><div class="ava s c6">МЗ</div><div class="sticker"><img src="img/st1.webp"><span class="meta">12:21</span></div></div>
+        </div>
+      </div>
+      <div class="timeline"><div class="lbl"><b>Октябрь 2026</b>7 совпадений</div>
+        <div class="bars" id="tl2"><div class="now" style="left:58%"></div><div class="months"><span>сен</span><span>окт</span><span>ноя</span><span>дек</span></div></div>
+        <span class="round-btn"><svg class="i"><use href="#cal"/></svg></span></div>
+    </div>
+    <div class="info">
+      <div class="info-head"><svg class="i"><use href="#back"/></svg>Общие медиа<span class="grow"></span><svg class="i"><use href="#x"/></svg></div>
+      <div class="tabs"><span class="on">Фото 14</span><span>Видео 7</span><span>Файлы 4</span><span>Голос 8</span><span>Ссылки</span></div>
+      <div class="month-h">Октябрь 2026</div>
+      <div class="grid"><img src="img/p3.jpg"><img src="img/p4.jpg"><img src="img/p5.jpg"><img src="img/p6.jpg"><img src="img/p7.jpg"><img src="img/p8.jpg"></div>
+      <div class="month-h">Сентябрь 2026</div>
+      <div class="grid"><img src="img/p1.jpg"><img src="img/p9.jpg"><img src="img/p2.jpg"><img src="img/p10.jpg"><img src="img/p11.jpg"><img src="img/p12.jpg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 3. Перейти к дате ========== -->
+<h2>3. Перейти к дате и разные сообщения</h2>
+<p class="note">Ctrl+G или значок календаря — календарь, где отмечены дни с сообщениями; пустой день — переход к ближайшему после
+него. В ленте — все виды из экспорта: кружок, файл, опрос с результатами, место, контакт, служебное, файл, который не выгружен при
+экспорте (сообщение остаётся, вместо файла — причина), фото под спойлером.</p>
+<div class="win light" style="height:860px">
+  <div class="titlebar"><svg class="logo"><use href="#logo"/></svg>Teletome<span class="grow"></span>
+    <div class="wc"><span><svg class="i"><use href="#min"/></svg></span><span><svg class="i"><use href="#max"/></svg></span><span><svg class="i"><use href="#x"/></svg></span></div></div>
+  <div class="cols">
+    <div class="main">
+      <div class="head"><svg class="i" style="color:var(--muted)"><use href="#menu"/></svg><div class="ava s group">КП</div><div class="t"><div class="n">Курсовой проект · защита</div><div class="s">частная группа · 6 участников · 387 сообщений</div></div>
+        <div class="tools"><span><svg class="i"><use href="#search"/></svg></span><span class="on"><svg class="i"><use href="#cal"/></svg></span><span><svg class="i"><use href="#info"/></svg></span><span><svg class="i"><use href="#more"/></svg></span></div></div>
+      <div class="wall">
+        <div class="feed" style="max-width:820px">
+          <div class="pill date">16 октября</div>
+          <div class="msg c1"><div class="ava s c1">ВС</div><div class="round"><img src="img/round.jpg"><span class="rt">0:02</span></div></div>
+          <div class="msg c5"><div class="ava s c5">БК</div><div class="b tail"><div class="who">Борис Ким</div><div class="poll"><b>Когда встречаемся готовить защиту?</b><small>Опрос завершён · 6 голосов</small>
+            <div class="opt"><div class="l"><em>17%</em>Вторник</div><div class="bar" style="width:17%"></div></div>
+            <div class="opt"><div class="l"><em>67%</em>Среда ✓</div><div class="bar" style="width:67%"></div></div>
+            <div class="opt"><div class="l"><em>17%</em>Четверг</div><div class="bar" style="width:17%"></div></div></div><span class="meta">14:02</span></div></div>
+          <div class="msg out"><div class="b tail"><div class="doc"><span class="ic"><svg class="i"><use href="#file"/></svg></span><div><b>Схема БД.pdf</b><small>2,1 КБ · открыть</small></div></div><div class="tx">Держите<span class="meta">14:30 <svg class="i"><use href="#tick2"/></svg></span></div></div></div>
+          <div class="pill">Анна Ветрова меняет название на «Курсовой проект · защита»</div>
+          <div class="msg c4"><div class="ava s c4">ДЛ</div><div class="b tail"><div class="who">Дина Лаптева</div><div class="missing"><span class="ic"><svg class="i"><use href="#play"/></svg></span><div><b style="font-weight:600">Запись консультации.mp4</b><br><small style="color:var(--meta)">1:10:10 · 200 МБ · не выгружен: больше предела, заданного при экспорте</small></div></div><span class="meta">15:44</span></div></div>
+          <div class="msg c2"><div class="ava s c3">ГО</div><div class="b media tail loc"><div class="map"><span class="pin"></span></div><div class="cap"><div class="who" style="color:#7bc862">Глеб Орлов</div><div class="tx"><b>Корпус на Большой Семёновской</b>
+Большая Семёновская ул., 38<span class="meta">15:50</span></div></div></div></div>
+          <div class="msg c6"><div class="ava s c6">МЗ</div><div class="b media spoiler tail" style="width:300px"><div class="photo"><img src="img/p9.jpg"></div><span class="meta on-img">16:05</span></div></div>
+        </div>
+        <div class="overlay"><div class="cal">
+          <div class="mh"><svg class="i"><use href="#left"/></svg>Октябрь 2026<svg class="i"><use href="#right"/></svg></div>
+          <div class="wd"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+          <div class="days" id="cal1"></div>
+          <div class="foot"><span>К первому сообщению</span><span>Перейти</span></div>
+        </div></div>
+      </div>
+      <div class="timeline"><div class="lbl"><b>Октябрь 2026</b>154 сообщения</div>
+        <div class="bars" id="tl3"><div class="now" style="left:52%"></div><div class="months"><span>сен</span><span>окт</span><span>ноя</span><span>дек</span></div></div>
+        <span class="round-btn"><svg class="i"><use href="#cal"/></svg></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 4. Телефон ========== -->
+<h2>4. Телефон (Android)</h2>
+<p class="note">Тот же вид, одна колонка. Экспорт на телефон — папкой или одним архивом .zip. Внизу — разделы: лента, медиа, участники,
+о чате. Свайп вправо — назад, долгое нажатие на сообщение — закладка, ответить ссылкой, скопировать.</p>
+<div class="row">
+  <div class="phone light"><div class="screen">
+    <div class="status"><span>12:30</span><i>●●● ▮</i></div>
+    <div class="start">
+      <svg class="logo-big"><use href="#logo"/></svg>
+      <h3>Teletome</h3>
+      <p>Листайте экспорт чата Telegram как книгу: лента, поиск, даты, медиа и участники. Без сети и без аккаунта.</p>
+      <span class="btn"><svg class="i"><use href="#folder"/></svg>Открыть папку экспорта</span>
+      <span class="btn ghost"><svg class="i"><use href="#zip"/></svg>Открыть архив .zip</span>
+      <span class="btn ghost" style="background:none">Посмотреть демо</span>
+      <div class="recent"><div class="side-head" style="padding-left:2px">Недавние</div>
+        <div class="item" style="padding:8px 2px"><div class="ava group">КП</div><div class="t"><div class="n"><span class="nm">Курсовой проект · защита</span><small>сегодня</small></div><div class="p">387 сообщений · место: 14 октября</div></div></div>
+        <div class="item" style="padding:8px 2px"><div class="ava c3">ЗC</div><div class="t"><div class="n"><span class="nm">Заметки о C#</span><small>вчера</small></div><div class="p">Заметки о C#.zip</div></div></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="phone light"><div class="screen">
+    <div class="status"><span>12:31</span><i>●●● ▮</i></div>
+    <div class="head"><svg class="i back"><use href="#back"/></svg><div class="ava s group">КП</div><div class="t"><div class="n">Курсовой проект · защита</div><div class="s">6 участников</div></div><div class="tools"><span><svg class="i"><use href="#search"/></svg></span><span><svg class="i"><use href="#more"/></svg></span></div></div>
+    <div class="wall"><div class="feed">
+      <div class="pill date">14 октября</div>
+      <div class="msg c3"><div class="ava s c3">ГО</div><div class="b tail"><div class="who">Глеб Орлов</div><div class="tx">Я поправил таблицу требований, теперь всё сходится 🙌<span class="meta">12:43</span></div><div class="reacts"><span>👍 3</span><span>🔥 1</span></div></div></div>
+      <div class="msg out"><div class="b tail"><div class="quote c3"><b>Глеб Орлов</b><span>Я поправил таблицу требований…</span></div><div class="tx">Супер! Тогда я завтра доделаю тестирование<span class="meta">12:57 <svg class="i"><use href="#tick2"/></svg></span></div></div></div>
+      <div class="msg c4"><div class="ava s c4">ДЛ</div><div class="b tail" style="min-width:250px"><div class="who">Дина Лаптева</div><div class="voice" style="min-width:230px"><span class="play"><svg class="i"><use href="#play"/></svg></span><div><div class="wave" data-n="26" data-p="9"></div><div class="vdur">0:04</div></div></div><span class="meta">13:22</span></div></div>
+      <div class="pill date">15 октября</div>
+      <div class="msg c1"><div class="ava s c1">ВС</div><div class="b media tail" style="width:250px"><div class="photo"><img src="img/p5.jpg"></div><div class="cap"><div class="who">Вера Соколова</div><div class="tx">Доска после консультации<span class="meta">11:16</span></div></div></div></div>
+    </div></div>
+    <div class="timeline"><div class="lbl"><b>Окт 2026</b>154 сообщ.</div><div class="bars" id="tl4"><div class="now" style="left:47%"></div></div><span class="round-btn"><svg class="i"><use href="#cal"/></svg></span></div>
+    <div class="navbar"><span class="on"><svg class="i"><use href="#chat"/></svg>Лента</span><span><svg class="i"><use href="#img"/></svg>Медиа</span><span><svg class="i"><use href="#users"/></svg>Участники</span><span><svg class="i"><use href="#chart"/></svg>Статистика</span></div>
+  </div></div>
+
+  <div class="phone light"><div class="screen">
+    <div class="status"><span>12:32</span><i>●●● ▮</i></div>
+    <div class="head"><svg class="i back"><use href="#back"/></svg><div class="t"><div class="n">Общие медиа</div><div class="s">Курсовой проект · защита</div></div></div>
+    <div class="tabs"><span class="on">Фото</span><span>Видео</span><span>Файлы</span><span>Голос</span><span>Аудио</span><span>Ссылки</span><span>Опросы</span></div>
+    <div style="flex:1;overflow:hidden">
+      <div class="month-h">Октябрь 2026</div>
+      <div class="grid"><img src="img/p3.jpg"><img src="img/p4.jpg"><img src="img/p5.jpg"><img src="img/p6.jpg"><img src="img/p7.jpg"><img src="img/p8.jpg"></div>
+      <div class="month-h">Сентябрь 2026</div>
+      <div class="grid"><img src="img/p1.jpg"><img src="img/p9.jpg"><img src="img/p2.jpg"><img src="img/p10.jpg"><img src="img/p11.jpg"><img src="img/p12.jpg"></div>
+    </div>
+    <div class="navbar"><span><svg class="i"><use href="#chat"/></svg>Лента</span><span class="on"><svg class="i"><use href="#img"/></svg>Медиа</span><span><svg class="i"><use href="#users"/></svg>Участники</span><span><svg class="i"><use href="#chart"/></svg>Статистика</span></div>
+  </div></div>
+</div>
+<div class="row" style="margin-top:28px">
+  <div class="phone light"><div class="screen">
+    <div class="status"><span>12:33</span><i>●●● ▮</i></div>
+    <div class="head"><svg class="i back"><use href="#back"/></svg><div class="t"><div class="n">Участник</div></div><div class="tools"><span><svg class="i"><use href="#more"/></svg></span></div></div>
+    <div class="prof">
+      <div class="top"><div class="ava l c0">БК</div><b>Борис Ким</b><small>в чате с 1 сентября по 1 декабря 2026</small></div>
+      <div class="box"><div class="stat"><div><b>79</b><small>сообщений</small></div><div><b>3</b><small>фото</small></div><div><b>2</b><small>голосовых</small></div></div></div>
+      <div class="box"><div class="month-h" style="padding-top:6px">Когда пишет</div><div class="hours" id="hrs"></div><div class="hours-l"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>
+      <div class="box"><div class="fact"><svg class="i"><use href="#chat"/></svg><div><b>Первое сообщение</b><small>1 сен · «Проверил на телефоне — всё открывается»</small></div></div>
+        <div class="fact"><svg class="i"><use href="#history"/></svg><div><b>Последнее</b><small>1 дек · «Отлично 👍»</small></div></div></div>
+      <div class="wide-btn">Показать только его сообщения</div>
+    </div>
+  </div></div>
+
+  <div class="phone"><div class="screen" style="background:#000">
+    <div class="status" style="background:#000;color:#fff"><span>12:34</span><i>●●● ▮</i></div>
+    <div class="viewer">
+      <div class="vt"><svg class="i"><use href="#back"/></svg><div class="t"><b>Вера Соколова</b><small>15 октября 2026, 11:16 · 3 из 14</small></div><svg class="i"><use href="#more"/></svg></div>
+      <div class="pic"><img src="img/p5.jpg"></div>
+      <div class="cap">Доска после консультации</div>
+      <div class="strip"><img src="img/p3.jpg"><img src="img/p4.jpg"><img src="img/p5.jpg" class="on"><img src="img/p6.jpg"><img src="img/p7.jpg"><img src="img/p8.jpg"></div>
+    </div>
+  </div></div>
+
+  <div class="phone dark"><div class="screen">
+    <div class="status"><span>12:35</span><i>●●● ▮</i></div>
+    <div class="head"><svg class="i back"><use href="#back"/></svg><div class="ava s group">КП</div><div class="t"><div class="n">Курсовой проект · защита</div><div class="s">6 участников</div></div><div class="tools"><span><svg class="i"><use href="#search"/></svg></span></div></div>
+    <div class="wall"><div class="feed">
+      <div class="pill date">23 октября</div>
+      <div class="msg c5"><div class="ava s c5">БК</div><div class="b tail"><div class="who">Борис Ким</div><div class="tx">В каком формате сдавать отчёт — docx или pdf?<span class="meta">12:10</span></div></div></div>
+      <div class="msg out"><div class="b tail"><div class="tx">docx 👍<span class="meta">12:20 <svg class="i"><use href="#tick2"/></svg></span></div></div></div>
+    </div></div>
+    <div class="overlay" style="place-items:end stretch;background:rgba(0,0,0,.45)"></div>
+    <div class="sheet"><div class="grab"></div><div class="cal">
+      <div class="mh"><svg class="i"><use href="#left"/></svg>Октябрь 2026<svg class="i"><use href="#right"/></svg></div>
+      <div class="wd"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+      <div class="days" id="cal2"></div>
+      <div class="foot"><span>Отмена</span><span>Перейти</span></div></div></div>
+  </div></div>
+</div>
+
+<!-- ========== 5. Статистика ========== -->
+<h2>5. Статистика чата</h2>
+<p class="note">Значок графика в шапке (или «О чате» → «Статистика» на телефоне). Всё считается по экспорту, без сети: сколько и когда
+пишут, кто начинает разговор и кто кому отвечает, серии и паузы, реакции, частые слова, что присылают. Период и участник — вверху;
+выбрал участника — вся страница про него. Щелчок по столбику, клетке или сообщению — переход в ленту. Цифры — настоящие, посчитаны по
+синтетическому чату. Цвет один (синий): люди различаются аватаром и подписью, а не цветом — так графики читаются и при дальтонизме.</p>
+<div class="win light" style="height:1130px">
+  <div class="titlebar"><svg class="logo"><use href="#logo"/></svg>Teletome<span class="grow"></span>
+    <div class="wc"><span><svg class="i"><use href="#min"/></svg></span><span><svg class="i"><use href="#max"/></svg></span><span><svg class="i"><use href="#x"/></svg></span></div></div>
+  <div class="cols"><div class="main">
+    <div class="head"><svg class="i" style="color:var(--accent)"><use href="#back"/></svg><div class="t"><div class="n">Статистика</div><div class="s">Курсовой проект · защита · 1 сентября — 1 декабря 2026</div></div>
+      <div class="toolbar"><div class="seg"><span class="on">Весь чат</span><span>Месяц</span><span>Неделя</span><span>Период…</span></div><span class="chip plain">Все участники ▾</span><span class="round-btn"><svg class="i"><use href="#file"/></svg></span></div></div>
+    <div class="stats">
+      <div class="kpis">
+        <div class="kpi"><b>380</b><small>сообщений<br>+ 7 служебных</small></div>
+        <div class="kpi"><b>70 из 92</b><small>дней с сообщениями<br>в среднем 5,4 в день</small></div>
+        <div class="kpi"><b>10 дней</b><small>самая длинная серия<br>подряд: 5–14 октября</small></div>
+        <div class="kpi"><b>3 дня 20 ч</b><small>самая долгая тишина<br>31 октября — 4 ноября</small></div>
+        <div class="kpi"><b>5 ч</b><small>медиана ответа<br>по 66 ответам</small></div>
+      </div>
+      <div class="panel s7"><h5>Сообщения по неделям</h5><div class="sub">больше всего — неделя 7 сентября и 21 сентября, по 42</div>
+        <div class="vbars" id="weeks"></div><div class="vlabels"><span>сентябрь</span><span>октябрь</span><span>ноябрь</span><span>дек</span></div></div>
+      <div class="panel s5"><h5>Когда пишут</h5><div class="sub">чаще всего — вторник и четверг в 12:00</div>
+        <div class="heat" id="heat"></div>
+        <div class="legend-seq">меньше <i style="opacity:.08"></i><i style="opacity:.3"></i><i style="opacity:.55"></i><i style="opacity:.8"></i><i></i> больше</div></div>
+      <div class="panel s5"><h5>Кто сколько пишет</h5><div class="sub">средняя длина сообщения — 41–47 знаков</div><div class="hbar" title="Анна Ветрова: 105 сообщений, 28 %, в среднем 43 знаков"><div class="ava xs c2">АВ</div><span class="nm">Анна Ветрова</span><div class="tr"><i style="width:100%"></i></div><span class="v"><b>105</b> · 28 %</span></div><div class="hbar" title="Борис Ким: 79 сообщений, 21 %, в среднем 42 знаков"><div class="ava xs c0">БК</div><span class="nm">Борис Ким</span><div class="tr"><i style="width:75%"></i></div><span class="v"><b>79</b> · 21 %</span></div><div class="hbar" title="Глеб Орлов: 61 сообщений, 16 %, в среднем 46 знаков"><div class="ava xs c3">ГО</div><span class="nm">Глеб Орлов</span><div class="tr"><i style="width:58%"></i></div><span class="v"><b>61</b> · 16 %</span></div><div class="hbar" title="Вера Соколова: 53 сообщений, 14 %, в среднем 45 знаков"><div class="ava xs c1">ВС</div><span class="nm">Вера Соколова</span><div class="tr"><i style="width:50%"></i></div><span class="v"><b>53</b> · 14 %</span></div><div class="hbar" title="Дина Лаптева: 43 сообщений, 11 %, в среднем 47 знаков"><div class="ava xs c4">ДЛ</div><span class="nm">Дина Лаптева</span><div class="tr"><i style="width:41%"></i></div><span class="v"><b>43</b> · 11 %</span></div><div class="hbar" title="Марк Зуев: 39 сообщений, 10 %, в среднем 41 знаков"><div class="ava xs c6">МЗ</div><span class="nm">Марк Зуев</span><div class="tr"><i style="width:37%"></i></div><span class="v"><b>39</b> · 10 %</span></div></div>
+      <div class="panel s4"><h5>Кто начинает разговор</h5><div class="sub">первое сообщение после паузы от 4 часов</div><div class="hbar"><div class="ava xs c0">БК</div><span class="nm">Борис Ким</span><div class="tr"><i style="width:100%"></i></div><span class="v"><b>18</b> раз</span></div><div class="hbar"><div class="ava xs c2">АВ</div><span class="nm">Анна Ветрова</span><div class="tr"><i style="width:89%"></i></div><span class="v"><b>16</b> раз</span></div><div class="hbar"><div class="ava xs c1">ВС</div><span class="nm">Вера Соколова</span><div class="tr"><i style="width:61%"></i></div><span class="v"><b>11</b> раз</span></div><div class="hbar"><div class="ava xs c6">МЗ</div><span class="nm">Марк Зуев</span><div class="tr"><i style="width:56%"></i></div><span class="v"><b>10</b> раз</span></div><div class="hbar"><div class="ava xs c3">ГО</div><span class="nm">Глеб Орлов</span><div class="tr"><i style="width:44%"></i></div><span class="v"><b>8</b> раз</span></div><div class="hbar"><div class="ava xs c4">ДЛ</div><span class="nm">Дина Лаптева</span><div class="tr"><i style="width:33%"></i></div><span class="v"><b>6</b> раз</span></div></div>
+      <div class="panel s3" style="grid-column:span 3"><h5>Кто кому отвечает</h5><div class="sub">чаще всего</div>
+        <div class="pair"><span class="ava xs c2">АВ</span><span class="arr">→</span><span class="ava xs c0">БК</span><span class="n">7</span></div>
+        <div class="pair"><span class="ava xs c0">БК</span><span class="arr">→</span><span class="ava xs c2">АВ</span><span class="n">5</span></div>
+        <div class="pair"><span class="ava xs c2">АВ</span><span class="arr">→</span><span class="ava xs c3">ГО</span><span class="n">3</span></div>
+        <div class="pair"><span class="ava xs c2">АВ</span><span class="arr">→</span><span class="ava xs c1">ВС</span><span class="n">3</span></div>
+        <div class="mini" style="margin-top:6px"><span>сам себе — дописывает</span><span><b>10</b></span></div></div>
+      <div class="panel s4"><h5>Реакции</h5><div class="sub">всего 655</div>
+        <div class="emo"><span>😁<b>120</b></span><span>👍<b>99</b></span><span>👏<b>95</b></span><span>❤<b>88</b></span><span>🤔<b>74</b></span><span>🔥<b>66</b></span></div>
+        <div class="topmsg"><div class="ava xs c6">МЗ</div><div class="t">Стикер 😎<div>Марк Зуев · 19 сен</div></div><span class="r">13</span></div>
+        <div class="topmsg"><div class="ava xs c2">АВ</div><div class="t">Напоминаю: в среду консультация в 16:30<div>Анна Ветрова · 2 окт</div></div><span class="r">12</span></div>
+        <div class="topmsg"><div class="ava xs c6">МЗ</div><div class="t">Готово<div>Марк Зуев · 27 ноя</div></div><span class="r">12</span></div></div>
+      <div class="panel s4"><h5>Частые слова</h5><div class="sub">без служебных слов; щелчок — поиск</div>
+        <div class="cloud"><span style="font-size:30px">раздел</span><span class="m" style="font-size:22px">требования</span><span style="font-size:20px">сдача</span>
+          <span class="m" style="font-size:19px">пятница</span><span style="font-size:18px">отчёт</span><span class="m" style="font-size:17px">файл</span><span style="font-size:16px">состояние</span>
+          <span class="m" style="font-size:15px">тесты</span><span style="font-size:15px">консультация</span><span class="m" style="font-size:14px">макет</span><span style="font-size:14px">защита</span><span class="m" style="font-size:13px">#отчёт</span></div></div>
+      <div class="panel s4"><h5>Что присылают</h5><div class="sub">кроме текста (337)</div><div class="hbar nolead"><span>Фото</span><div class="tr"><i style="width:100%"></i></div><span class="v"><b>14</b></span></div><div class="hbar nolead"><span>Голосовые</span><div class="tr"><i style="width:57%"></i></div><span class="v"><b>8</b></span></div><div class="hbar nolead"><span>Стикеры</span><div class="tr"><i style="width:43%"></i></div><span class="v"><b>6</b></span></div><div class="hbar nolead"><span>Видео</span><div class="tr"><i style="width:29%"></i></div><span class="v"><b>4</b></span></div><div class="hbar nolead"><span>Файлы</span><div class="tr"><i style="width:29%"></i></div><span class="v"><b>4</b></span></div><div class="hbar nolead"><span>Кружки</span><div class="tr"><i style="width:14%"></i></div><span class="v"><b>2</b></span></div><div class="hbar nolead"><span>Прочее</span><div class="tr"><i style="width:21%"></i></div><span class="v"><b>3</b></span></div>
+        <div class="mini" style="margin-top:8px"><span>изменено после отправки</span><span><b>10 %</b></span></div>
+        <div class="mini"><span>переслано: Новости факультета · Деканат ФИТ</span><span><b>5 · 3</b></span></div></div>
+    </div>
+  </div></div>
+</div>
+<div class="row" style="margin-top:28px">
+  <div class="phone light"><div class="screen">
+    <div class="status"><span>12:36</span><i>●●● ▮</i></div>
+    <div class="head"><svg class="i back"><use href="#back"/></svg><div class="t"><div class="n">Статистика</div><div class="s">весь чат · все участники</div></div><div class="tools"><span><svg class="i"><use href="#more"/></svg></span></div></div>
+    <div class="stats">
+      <div class="kpis"><div class="kpi"><b>380</b><small>сообщений</small></div><div class="kpi"><b>70 / 92</b><small>дней с сообщениями</small></div>
+        <div class="kpi"><b>10 дней</b><small>серия подряд</small></div><div class="kpi"><b>5 ч</b><small>медиана ответа</small></div></div>
+      <div class="panel"><h5>Когда пишут</h5><div class="sub">вторник и четверг в 12:00</div><div class="heat" id="heat2"></div></div>
+      <div class="panel"><h5>Кто сколько пишет</h5><div class="hbar" title="Анна Ветрова: 105 сообщений, 28 %, в среднем 43 знаков"><div class="ava xs c2">АВ</div><span class="nm">Анна Ветрова</span><div class="tr"><i style="width:100%"></i></div><span class="v"><b>105</b> · 28 %</span></div><div class="hbar" title="Борис Ким: 79 сообщений, 21 %, в среднем 42 знаков"><div class="ava xs c0">БК</div><span class="nm">Борис Ким</span><div class="tr"><i style="width:75%"></i></div><span class="v"><b>79</b> · 21 %</span></div><div class="hbar" title="Глеб Орлов: 61 сообщений, 16 %, в среднем 46 знаков"><div class="ava xs c3">ГО</div><span class="nm">Глеб Орлов</span><div class="tr"><i style="width:58%"></i></div><span class="v"><b>61</b> · 16 %</span></div><div class="hbar" title="Вера Соколова: 53 сообщений, 14 %, в среднем 45 знаков"><div class="ava xs c1">ВС</div><span class="nm">Вера Соколова</span><div class="tr"><i style="width:50%"></i></div><span class="v"><b>53</b> · 14 %</span></div><div class="hbar" title="Дина Лаптева: 43 сообщений, 11 %, в среднем 47 знаков"><div class="ava xs c4">ДЛ</div><span class="nm">Дина Лаптева</span><div class="tr"><i style="width:41%"></i></div><span class="v"><b>43</b> · 11 %</span></div><div class="hbar" title="Марк Зуев: 39 сообщений, 10 %, в среднем 41 знаков"><div class="ava xs c6">МЗ</div><span class="nm">Марк Зуев</span><div class="tr"><i style="width:37%"></i></div><span class="v"><b>39</b> · 10 %</span></div></div>
+    </div>
+    <div class="navbar"><span><svg class="i"><use href="#chat"/></svg>Лента</span><span><svg class="i"><use href="#img"/></svg>Медиа</span><span><svg class="i"><use href="#users"/></svg>Участники</span><span class="on"><svg class="i"><use href="#chart"/></svg>Статистика</span></div>
+  </div></div>
+  <div class="phone dark"><div class="screen">
+    <div class="status"><span>12:37</span><i>●●● ▮</i></div>
+    <div class="head"><svg class="i back"><use href="#back"/></svg><div class="t"><div class="n">Статистика · Борис Ким</div><div class="s">весь чат</div></div></div>
+    <div class="stats">
+      <div class="kpis"><div class="kpi"><b>79</b><small>сообщений · 21 %</small></div><div class="kpi"><b>18 раз</b><small>начинает разговор — чаще всех</small></div>
+        <div class="kpi"><b>93</b><small>реакции на его сообщения</small></div><div class="kpi"><b>3 ч</b><small>медиана его ответа</small></div></div>
+      <div class="panel"><h5>Когда пишет</h5><div class="sub">чаще всего — среда в 14:00</div><div class="heat" id="heat3"></div></div>
+      <div class="panel"><h5>С кем общается</h5><div class="sub">ответы в обе стороны</div>
+        <div class="pair"><span class="ava xs c2">АВ</span>Анна Ветрова<span class="n">12</span></div>
+        <div class="pair"><span class="ava xs c3">ГО</span>Глеб Орлов<span class="n">4</span></div>
+        <div class="pair"><span class="ava xs c1">ВС</span>Вера Соколова<span class="n">3</span></div></div>
+    </div>
+    <div class="navbar"><span><svg class="i"><use href="#chat"/></svg>Лента</span><span><svg class="i"><use href="#img"/></svg>Медиа</span><span class="on"><svg class="i"><use href="#users"/></svg>Участники</span><span><svg class="i"><use href="#chart"/></svg>Статистика</span></div>
+  </div></div>
+</div>
+
+<p class="note" style="margin-top:28px">Ниже на той же странице статистики — подробнее: календарь активности по дням, график каждого участника, как быстро
+отвечают, кто открывает день, «жаворонки и совы», длина сообщений, рекордные дни и самые долгие паузы. Статистику можно сохранить:
+PDF для отчёта, картинку — поделиться, CSV — в таблицу.</p>
+<div class="win light" style="height:1010px">
+  <div class="titlebar"><svg class="logo"><use href="#logo"/></svg>Teletome<span class="grow"></span>
+    <div class="wc"><span><svg class="i"><use href="#min"/></svg></span><span><svg class="i"><use href="#max"/></svg></span><span><svg class="i"><use href="#x"/></svg></span></div></div>
+  <div class="cols"><div class="main">
+    <div class="head"><svg class="i" style="color:var(--accent)"><use href="#back"/></svg><div class="t"><div class="n">Статистика — подробнее</div><div class="s">Курсовой проект · защита · весь чат</div></div>
+      <div class="btns"><span class="btn ghost"><svg class="i"><use href="#file"/></svg>PDF</span><span class="btn ghost"><svg class="i"><use href="#img"/></svg>Картинка</span><span class="btn ghost"><svg class="i"><use href="#file"/></svg>CSV</span></div></div>
+    <div class="stats">
+      <div class="panel s7"><h5>Календарь активности</h5><div class="sub">каждый день — клетка; рекорд — 16 октября, 10 сообщений; пустых дней — 22</div>
+        <div class="daycal-wrap"><div class="daycal-wd"><span>пн</span><span></span><span>ср</span><span></span><span>пт</span><span></span><span>вс</span></div><div class="daycal" id="daycal"></div></div>
+        <div class="vlabels" style="padding-left:30px;max-width:440px"><span>сентябрь</span><span>октябрь</span><span>ноябрь</span><span>дек</span></div></div>
+      <div class="panel s5"><h5>Каждый по неделям</h5><div class="sub">точка — самая активная неделя</div><div class="spark" title="Анна Ветрова: по неделям, пик — 15"><div class="ava xs c2">АВ</div><span>Анна Ветрова</span><svg viewBox="0 0 200 30" preserveAspectRatio="none"><path class="a" d="M0.0,26.0 L15.4,0.0 L30.8,16.0 L46.2,4.0 L61.5,14.0 L76.9,10.0 L92.3,18.0 L107.7,28.0 L123.1,8.0 L138.5,18.0 L153.8,22.0 L169.2,18.0 L184.6,16.0 L200.0,24.0 L200,30 L0,30 Z"/><path class="l" d="M0.0,26.0 L15.4,0.0 L30.8,16.0 L46.2,4.0 L61.5,14.0 L76.9,10.0 L92.3,18.0 L107.7,28.0 L123.1,8.0 L138.5,18.0 L153.8,22.0 L169.2,18.0 L184.6,16.0 L200.0,24.0"/><circle cx="15.4" cy="0.0" r="3.5"/></svg><span class="v">пик 15</span></div><div class="spark" title="Борис Ким: по неделям, пик — 10"><div class="ava xs c0">БК</div><span>Борис Ким</span><svg viewBox="0 0 200 30" preserveAspectRatio="none"><path class="a" d="M0.0,18.0 L15.4,22.0 L30.8,20.0 L46.2,16.0 L61.5,10.0 L76.9,16.0 L92.3,14.0 L107.7,28.0 L123.1,16.0 L138.5,14.0 L153.8,18.0 L169.2,22.0 L184.6,16.0 L200.0,26.0 L200,30 L0,30 Z"/><path class="l" d="M0.0,18.0 L15.4,22.0 L30.8,20.0 L46.2,16.0 L61.5,10.0 L76.9,16.0 L92.3,14.0 L107.7,28.0 L123.1,16.0 L138.5,14.0 L153.8,18.0 L169.2,22.0 L184.6,16.0 L200.0,26.0"/><circle cx="61.5" cy="10.0" r="3.5"/></svg><span class="v">пик 10</span></div><div class="spark" title="Глеб Орлов: по неделям, пик — 11"><div class="ava xs c3">ГО</div><span>Глеб Орлов</span><svg viewBox="0 0 200 30" preserveAspectRatio="none"><path class="a" d="M0.0,24.0 L15.4,16.0 L30.8,18.0 L46.2,18.0 L61.5,26.0 L76.9,24.0 L92.3,8.0 L107.7,26.0 L123.1,24.0 L138.5,22.0 L153.8,22.0 L169.2,24.0 L184.6,18.0 L200.0,30.0 L200,30 L0,30 Z"/><path class="l" d="M0.0,24.0 L15.4,16.0 L30.8,18.0 L46.2,18.0 L61.5,26.0 L76.9,24.0 L92.3,8.0 L107.7,26.0 L123.1,24.0 L138.5,22.0 L153.8,22.0 L169.2,24.0 L184.6,18.0 L200.0,30.0"/><circle cx="92.3" cy="8.0" r="3.5"/></svg><span class="v">пик 11</span></div><div class="spark" title="Вера Соколова: по неделям, пик — 9"><div class="ava xs c1">ВС</div><span>Вера Соколова</span><svg viewBox="0 0 200 30" preserveAspectRatio="none"><path class="a" d="M0.0,24.0 L15.4,18.0 L30.8,24.0 L46.2,14.0 L61.5,12.0 L76.9,24.0 L92.3,24.0 L107.7,20.0 L123.1,18.0 L138.5,30.0 L153.8,26.0 L169.2,22.0 L184.6,18.0 L200.0,30.0 L200,30 L0,30 Z"/><path class="l" d="M0.0,24.0 L15.4,18.0 L30.8,24.0 L46.2,14.0 L61.5,12.0 L76.9,24.0 L92.3,24.0 L107.7,20.0 L123.1,18.0 L138.5,30.0 L153.8,26.0 L169.2,22.0 L184.6,18.0 L200.0,30.0"/><circle cx="61.5" cy="12.0" r="3.5"/></svg><span class="v">пик 9</span></div><div class="spark" title="Дина Лаптева: по неделям, пик — 7"><div class="ava xs c4">ДЛ</div><span>Дина Лаптева</span><svg viewBox="0 0 200 30" preserveAspectRatio="none"><path class="a" d="M0.0,26.0 L15.4,18.0 L30.8,22.0 L46.2,20.0 L61.5,26.0 L76.9,26.0 L92.3,22.0 L107.7,26.0 L123.1,24.0 L138.5,16.0 L153.8,26.0 L169.2,26.0 L184.6,30.0 L200.0,30.0 L200,30 L0,30 Z"/><path class="l" d="M0.0,26.0 L15.4,18.0 L30.8,22.0 L46.2,20.0 L61.5,26.0 L76.9,26.0 L92.3,22.0 L107.7,26.0 L123.1,24.0 L138.5,16.0 L153.8,26.0 L169.2,26.0 L184.6,30.0 L200.0,30.0"/><circle cx="138.5" cy="16.0" r="3.5"/></svg><span class="v">пик 7</span></div><div class="spark" title="Марк Зуев: по неделям, пик — 5"><div class="ava xs c6">МЗ</div><span>Марк Зуев</span><svg viewBox="0 0 200 30" preserveAspectRatio="none"><path class="a" d="M0.0,24.0 L15.4,22.0 L30.8,26.0 L46.2,24.0 L61.5,22.0 L76.9,24.0 L92.3,26.0 L107.7,26.0 L123.1,20.0 L138.5,28.0 L153.8,24.0 L169.2,20.0 L184.6,24.0 L200.0,30.0 L200,30 L0,30 Z"/><path class="l" d="M0.0,24.0 L15.4,22.0 L30.8,26.0 L46.2,24.0 L61.5,22.0 L76.9,24.0 L92.3,26.0 L107.7,26.0 L123.1,20.0 L138.5,28.0 L153.8,24.0 L169.2,20.0 L184.6,24.0 L200.0,30.0"/><circle cx="123.1" cy="20.0" r="3.5"/></svg><span class="v">пик 5</span></div></div>
+      <div class="panel s5"><h5>Как быстро отвечают</h5><div class="sub">время до ответа на чужое сообщение, 52 ответа</div><div class="hist" style="margin-top:20px"><i data-v="0" style="height:4.0px" title="до 5 мин: 0"></i><i data-v="3" style="height:19.0px" title="5–30 мин: 3"></i><i data-v="14" style="height:74.0px" title="30 мин–2 ч: 14"></i><i data-v="6" style="height:34.0px" title="2–8 ч: 6"></i><i data-v="16" style="height:84.0px" title="8 ч–сутки: 16"></i><i data-v="13" style="height:69.0px" title="дольше: 13"></i></div><div class="hist-l"><span>до 5 мин</span><span>5–30 мин</span><span>30 мин–2 ч</span><span>2–8 ч</span><span>8 ч–сутки</span><span>дольше</span></div>
+        <div class="two" style="margin-top:12px"><div><h6>Быстрее всех</h6><div class="rank"><span class="ava xs c3">ГО</span>Глеб Орлов<span class="n">1,5 ч</span></div><div class="rank"><span class="ava xs c4">ДЛ</span>Дина Лаптева<span class="n">2,4 ч</span></div></div>
+          <div><h6>Дольше всех</h6><div class="rank"><span class="ava xs c1">ВС</span>Вера Соколова<span class="n">22 ч</span></div><div class="rank"><span class="ava xs c0">БК</span>Борис Ким<span class="n">22 ч</span></div></div></div></div>
+      <div class="panel s4"><h5>Жаворонки и совы</h5><div class="sub">сообщения до 11:00 и после 18:00</div>
+        <div class="two"><div><h6>☀ до 11:00</h6><div class="rank"><span class="ava xs c2">АВ</span>Анна<span class="n">8</span></div><div class="rank"><span class="ava xs c0">БК</span>Борис<span class="n">7</span></div><div class="rank"><span class="ava xs c4">ДЛ</span>Дина<span class="n">2</span></div></div>
+          <div><h6>☾ после 18:00</h6><div class="rank"><span class="ava xs c2">АВ</span>Анна<span class="n">8</span></div><div class="rank"><span class="ava xs c1">ВС</span>Вера<span class="n">3</span></div><div class="rank"><span class="ava xs c0">БК</span>Борис<span class="n">3</span></div></div></div>
+        <div class="mini" style="margin-top:10px"><span>открывает день чаще всех</span><span><b>Борис Ким · 19 раз</b></span></div>
+        <div class="mini"><span>в среднем за активный день</span><span><b>пн и чт — 5,9 · пт — 4,8</b></span></div></div>
+      <div class="panel s3" style="grid-column:span 3"><h5>Рекордные дни</h5><div class="sub">щелчок — к этому дню</div>
+        <div class="rank">16 октября, пт<span class="n">10</span></div><div class="rank">10 сентября, чт<span class="n">9</span></div><div class="rank">13 сентября, вс<span class="n">9</span></div>
+        <h5 style="margin-top:14px">Самые долгие паузы</h5>
+        <div class="rank">31 окт — 4 ноя<span class="n">3 д 20 ч</span></div><div class="rank">3 — 6 сентября<span class="n">2 д 22 ч</span></div><div class="rank">20 — 23 октября<span class="n">2 д 22 ч</span></div></div>
+      <div class="panel s5"><h5>Длина сообщений</h5><div class="sub">чаще всего — 30–60 знаков; самое длинное — 115 знаков, цитата из требований</div><div class="hist" style="margin-top:20px"><i data-v="34" style="height:18.315789473684212px"></i><i data-v="64" style="height:30.94736842105263px"></i><i data-v="190" style="height:84.0px"></i><i data-v="67" style="height:32.21052631578947px"></i><i data-v="0" style="height:4.0px"></i></div><div class="hist-l"><span>до 10 зн.</span><span>10–30 зн.</span><span>30–60 зн.</span><span>60–120 зн.</span><span>120+ зн.</span></div></div>
+      <div class="panel s7"><h5>Ответы, упоминания, эмодзи</h5><div class="sub">как разговаривают</div>
+        <div class="two"><div><div class="mini"><span>сообщений — ответы</span><span><b>17 %</b></span></div><div class="mini"><span>пересланных</span><span><b>8</b></span></div><div class="mini"><span>со ссылками</span><span><b>10 · example.com, example.org</b></span></div><div class="mini"><span>файлов не выгружено</span><span><b>1</b></span></div></div>
+          <div><div style="margin-bottom:6px"><span class="tag">@vera_s<b>11</b></span><span class="tag">#отчёт<b>11</b></span></div><div class="emo"><span>🙂<b>10</b></span><span>👍<b>3</b></span><span>🙌<b>2</b></span></div><div class="sub" style="margin:0">эмодзи в тексте сообщений (реакции — отдельно)</div></div></div></div>
+    </div>
+  </div></div>
+</div>
+
+<p class="note" style="margin-top:28px">У канала другие вопросы — не «кто кому отвечает», а когда и о чём публикуют. Тот же экран на настоящем примере преподавателя
+«Библиотека шарписта» (6 614 постов за 2018–2026): публикации по годам и по часам, на какие сайты ссылаются, хэштеги-рубрики, реакции и
+самые обсуждаемые посты.</p>
+<div class="win light" style="height:820px">
+  <div class="titlebar"><svg class="logo"><use href="#logo"/></svg>Teletome<span class="grow"></span>
+    <div class="wc"><span><svg class="i"><use href="#min"/></svg></span><span><svg class="i"><use href="#max"/></svg></span><span><svg class="i"><use href="#x"/></svg></span></div></div>
+  <div class="cols"><div class="main">
+    <div class="head"><svg class="i" style="color:var(--accent)"><use href="#back"/></svg><div class="ava s c5">БШ</div><div class="t"><div class="n">Статистика канала</div><div class="s">Библиотека шарписта · 23 ноября 2018 — 30 октября 2026</div></div>
+      <div class="toolbar"><div class="seg"><span class="on">Всё время</span><span>Год</span><span>Месяц</span><span>Период…</span></div></div></div>
+    <div class="stats">
+      <div class="kpis">
+        <div class="kpi"><b>6 614</b><small>постов<br>+ 43 служебных</small></div>
+        <div class="kpi"><b>2,3 в день</b><small>в среднем<br>2 820 дней с постами</small></div>
+        <div class="kpi"><b>73 222</b><small>реакции<br>👍 32 216 · 😁 8 428</small></div>
+        <div class="kpi"><b>13 704</b><small>ссылки<br>чаще всего — t.me</small></div>
+        <div class="kpi"><b>2 909</b><small>фото, 167 опросов,<br>91 файл</small></div>
+      </div>
+      <div class="panel s4"><h5>Постов по годам</h5><div class="sub">больше всего — в 2025; 2026 — по 30 октября</div><div class="vbars" style="height:120px"><i class="" data-v="69" title="2018: 69 постов" style="height:10.95692025664528px"></i><i class="" data-v="572" title="2019: 572 постов" style="height:61.67186067827681px"></i><i class="" data-v="684" title="2020: 684 постов" style="height:72.96425297891842px"></i><i class="" data-v="811" title="2021: 811 постов" style="height:85.76901924839596px"></i><i class="" data-v="776" title="2022: 776 постов" style="height:82.24014665444547px"></i><i class="" data-v="965" title="2023: 965 постов" style="height:101.29605866177819px"></i><i class="" data-v="995" title="2024: 995 постов" style="height:104.32080659945005px"></i><i class="peak" data-v="1091" title="2025: 1091 постов" style="height:114.0px"></i><i class="" data-v="651" title="2026: 651 постов" style="height:69.63703024747937px"></i></div><div class="hist-l"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+      <div class="panel s4"><h5>Во сколько публикуют</h5><div class="sub">чаще всего — в 21:00</div><div class="vbars" style="height:120px;gap:2px"><i class="" data-v="36" title="0:00 — 36" style="height:7.686390532544379px"></i><i class="" data-v="17" title="1:00 — 17" style="height:5.21301775147929px"></i><i class="" data-v="3" title="2:00 — 3" style="height:3.390532544378698px"></i><i class="" data-v="0" title="3:00 — 0" style="height:3.0px"></i><i class="" data-v="0" title="4:00 — 0" style="height:3.0px"></i><i class="" data-v="0" title="5:00 — 0" style="height:3.0px"></i><i class="" data-v="1" title="6:00 — 1" style="height:3.1301775147928996px"></i><i class="" data-v="12" title="7:00 — 12" style="height:4.562130177514793px"></i><i class="" data-v="61" title="8:00 — 61" style="height:10.940828402366865px"></i><i class="" data-v="412" title="9:00 — 412" style="height:56.633136094674555px"></i><i class="" data-v="467" title="10:00 — 467" style="height:63.79289940828402px"></i><i class="" data-v="302" title="11:00 — 302" style="height:42.31360946745562px"></i><i class="" data-v="394" title="12:00 — 394" style="height:54.289940828402365px"></i><i class="" data-v="480" title="13:00 — 480" style="height:65.48520710059171px"></i><i class="" data-v="396" title="14:00 — 396" style="height:54.55029585798817px"></i><i class="" data-v="690" title="15:00 — 690" style="height:92.8224852071006px"></i><i class="" data-v="289" title="16:00 — 289" style="height:40.62130177514793px"></i><i class="" data-v="211" title="17:00 — 211" style="height:30.467455621301774px"></i><i class="" data-v="376" title="18:00 — 376" style="height:51.946745562130175px"></i><i class="" data-v="200" title="19:00 — 200" style="height:29.035502958579883px"></i><i class="" data-v="476" title="20:00 — 476" style="height:64.96449704142012px"></i><i class="peak" data-v="845" title="21:00 — 845" style="height:113.0px"></i><i class="" data-v="515" title="22:00 — 515" style="height:70.0414201183432px"></i><i class="" data-v="431" title="23:00 — 431" style="height:59.10650887573964px"></i></div><div class="vlabels"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div>
+      <div class="panel s4"><h5>Рубрики (хэштеги)</h5><div class="sub">щелчок — все посты рубрики</div><span class="tag">#sharp_view<b>247</b></span><span class="tag">#advanced<b>229</b></span><span class="tag">#tip<b>224</b></span><span class="tag">#csharp<b>186</b></span><span class="tag">#dotnet<b>159</b></span><span class="tag">#буст<b>127</b></span><span class="tag">#il_люминатор<b>126</b></span><span class="tag">#async_news<b>121</b></span></div>
+      <div class="panel s6 wide-l"><h5>На какие сайты ссылаются</h5><div class="sub">по ссылкам в текстах постов</div><div class="hbar nolead"><span>t.me</span><div class="tr"><i style="width:100%"></i></div><span class="v"><b>3 581</b></span></div><div class="hbar nolead"><span>clc.to</span><div class="tr"><i style="width:64%"></i></div><span class="v"><b>2 276</b></span></div><div class="hbar nolead"><span>proglib.io</span><div class="tr"><i style="width:57%"></i></div><span class="v"><b>2 050</b></span></div><div class="hbar nolead"><span>asp.net</span><div class="tr"><i style="width:13%"></i></div><span class="v"><b>451</b></span></div><div class="hbar nolead"><span>devblogs.microsoft.com</span><div class="tr"><i style="width:11%"></i></div><span class="v"><b>397</b></span></div><div class="hbar nolead"><span>youtube.com</span><div class="tr"><i style="width:11%"></i></div><span class="v"><b>381</b></span></div><div class="hbar nolead"><span>github.com</span><div class="tr"><i style="width:9%"></i></div><span class="v"><b>333</b></span></div></div>
+      <div class="panel s6"><h5>Больше всего реакций</h5><div class="sub">щелчок — к посту</div>
+        <div class="topmsg"><div class="ava xs c5">БШ</div><div class="t">💬 А теперь самый важный вопрос, который когда-либо был на нашем канале<div>14 мая 2024</div></div><span class="r">549</span></div>
+        <div class="topmsg"><div class="ava xs c5">БШ</div><div class="t">👀 Какую IDE выбрать для C# в 2026<div>1 января 2026</div></div><span class="r">493</span></div>
+        <div class="emo" style="margin-top:12px"><span>👍<b>32 216</b></span><span>😁<b>8 428</b></span><span>❤<b>7 679</b></span><span>🔥<b>6 992</b></span><span>🥱<b>4 510</b></span></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ========== 5b. Несколько экспортов одного чата ========== -->
+<h2>5½. Несколько экспортов одного чата — склеиваются в один</h2>
+<p class="note">Telegram часто экспортируют частями: за разные периоды, с телефона и с компьютера, с медиа и без. Можно открыть сразу
+несколько папок или архивов (или добавить ещё один к открытому чату) — если это один и тот же чат (совпадает идентификатор), Teletome
+склеивает их в одну ленту: одинаковые сообщения не повторяются, у правленных берётся более поздняя версия, файл, не выгруженный в одном
+экспорте, берётся из другого. В «Информации» — откуда что: сколько экспортов, за какие сроки, где перекрываются и где дыра, которой нет ни
+в одном. В ленте — тонкая плашка на стыке и плашка на месте пропуска.</p>
+<div class="win light" style="height:780px">
+  <div class="titlebar"><svg class="logo"><use href="#logo"/></svg>Teletome<span class="grow"></span>
+    <div class="wc"><span><svg class="i"><use href="#min"/></svg></span><span><svg class="i"><use href="#max"/></svg></span><span><svg class="i"><use href="#x"/></svg></span></div></div>
+  <div class="cols">
+    <div class="side" style="width:300px">
+      <div class="side-top"><svg class="i burger"><use href="#menu"/></svg><div class="field"><svg class="i"><use href="#search"/></svg>Поиск по всем чатам</div></div>
+      <div class="side-head">Открытые</div>
+      <div class="list">
+        <div class="item on"><div class="ava group">КП</div><div class="t"><div class="n"><span class="nm">Курсовой проект · защита</span><small>1 дек</small></div><div class="p">3 экспорта · 387 сообщений</div></div></div>
+        <div class="item"><div class="ava c3">ЗC</div><div class="t"><div class="n"><span class="nm">Заметки о C#</span><small>12 мар</small></div><div class="p">Ответ на вопрос из опроса</div></div></div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="side-foot"><span class="btn"><svg class="i"><use href="#folder"/></svg>Папка…</span><span class="btn ghost"><svg class="i"><use href="#zip"/></svg>Архив .zip</span></div>
+    </div>
+    <div class="main">
+      <div class="head"><div class="ava s group">КП</div><div class="t"><div class="n">Курсовой проект · защита</div><div class="s">3 экспорта · 1 сентября — 1 декабря 2026 · пропуск 16–19 октября</div></div>
+        <div class="tools"><span><svg class="i"><use href="#search"/></svg></span><span><svg class="i"><use href="#cal"/></svg></span><span><svg class="i"><use href="#chart"/></svg></span><span class="on"><svg class="i"><use href="#info"/></svg></span></div></div>
+      <div class="wall">
+        <div class="feed">
+          <div class="pill date">15 октября</div>
+          <div class="msg c5"><div class="ava s c5">БК</div><div class="b tail"><div class="who">Борис Ким</div><div class="tx">Скинул черновик в общую папку, посмотрите до вечера<span class="meta">15:26</span></div></div></div>
+          <div class="pill hole">Пропуск 16–19 октября: этих дней нет ни в одном из экспортов</div>
+          <div class="pill seam">Дальше — экспорт «Курсовой.zip» (20 октября — 18 ноября)</div>
+          <div class="pill date">20 октября</div>
+          <div class="msg c6"><div class="ava s c6">МЗ</div><div class="b tail"><div class="who">Марк Зуев</div><div class="tx">Нашёл хорошую статью про виртуализацию списков<span class="meta">09:54</span></div></div></div>
+          <div class="msg out"><div class="b tail"><div class="tx">Скинь ссылку, добавлю в обзор<span class="meta">10:12 <svg class="i"><use href="#tick2"/></svg></span></div></div></div>
+          <div class="msg c4"><div class="ava s c4">ДЛ</div><div class="b tail"><div class="who">Дина Лаптева</div><div class="tx">Сдачу перенесли на пятницу, преподаватель написал в ЛК<span class="meta">13:20</span></div><div class="reacts"><span>👍 4</span></div></div></div>
+        </div>
+      </div>
+      <div class="timeline"><div class="lbl"><b>Октябрь 2026</b>3 экспорта</div>
+        <div class="bars" id="tl5"><div class="now" style="left:52%"></div><div class="months"><span>сен</span><span>окт</span><span>ноя</span><span>дек</span></div></div>
+        <span class="round-btn"><svg class="i"><use href="#cal"/></svg></span></div>
+    </div>
+    <div class="info">
+      <div class="info-head">Источники<span class="grow"></span><span class="btn ghost" style="height:32px;font-size:13px">+ Добавить экспорт</span></div>
+      <div style="padding:4px 16px 0">
+        <div class="cover">
+          <div class="axis"><span>сен</span><span>окт</span><span>ноя</span><span>дек</span></div>
+          <div class="row"><div class="nm"><span>ChatExport_2026-10-15</span><small>1 сен — 15 окт</small></div><div class="track"><i style="left:0;width:49%"></i></div></div>
+          <div class="row"><div class="nm"><span>Курсовой.zip</span><small>20 окт — 18 ноя</small></div><div class="track"><i style="left:54%;width:32%"></i></div></div>
+          <div class="row"><div class="nm"><span>ChatExport_2026-12-01 · телефон</span><small>10 ноя — 1 дек</small></div><div class="track"><i style="left:77%;width:23%"></i></div></div>
+          <div class="row sum"><div class="nm"><b>Вместе</b><small>1 сен — 1 дек</small></div><div class="track"><i style="left:0;width:49%"></i><i style="left:54%;width:46%"></i><i class="over" style="left:77%;width:9%"></i><span class="gap" style="left:49%;width:5%"></span></div></div>
+        </div>
+      </div>
+      <div class="facts" style="border-bottom:0">
+        <div class="fact"><svg class="i"><use href="#chat"/></svg><div><b>387 сообщений</b><small>412 во всех файлах, 25 повторов убрано</small></div></div>
+        <div class="fact"><svg class="i"><use href="#history"/></svg><div><b>Перекрытие 10–18 ноября</b><small>у 3 правленных сообщений взята поздняя версия</small></div></div>
+        <div class="fact"><svg class="i"><use href="#cal"/></svg><div><b>Пропуск 16–19 октября</b><small>этих дней нет ни в одном экспорте</small></div></div>
+        <div class="fact"><svg class="i"><use href="#img"/></svg><div><b>Медиа дополнены</b><small>2 фото не выгружены в «телефоне» — взяты из .zip</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 6. Настройки и справка ========== -->
+<h2>6. Настройки и справка (F1)</h2>
+<p class="note">Настройки — тема, размер текста, формат времени, «кто я» в чате (чьи сообщения справа), режим ленты. F1 — клавиши и
+параметры командной строки.</p>
+<div class="row">
+  <div class="dialog light"><div class="dt">Настройки<span class="grow"></span><span class="round-btn" style="background:none"><svg class="i"><use href="#x"/></svg></span></div><div class="db">
+    <div class="set"><div><b>Тема</b><small>как в системе — меняется вместе с ней</small></div><div class="seg"><span>Светлая</span><span>Тёмная</span><span class="on">Как в системе</span></div></div>
+    <div class="set"><div><b>Размер текста</b><small>сообщения и списки</small></div><div class="seg"><span>Мелкий</span><span class="on">Обычный</span><span>Крупный</span></div></div>
+    <div class="set"><div><b>Время</b></div><div class="seg"><span class="on">24 часа</span><span>12 часов</span></div></div>
+    <div class="set"><div><b>Кто я в этом чате</b><small>его сообщения — справа зелёным</small></div><div class="seg"><span class="on">Анна Ветрова</span><span>Никто</span></div></div>
+    <div class="set"><div><b>Лента</b><small>режим работы</small></div><div class="seg"><span class="on">Все</span><span>Найденное</span><span>Участник</span><span>Медиа</span></div></div>
+    <div class="set"><div><b>Узор на фоне</b></div><span class="sw"></span></div>
+    <div class="set"><div><b>Открывать последний чат при запуске</b><small>и место, где остановились</small></div><span class="sw"></span></div>
+  </div></div>
+  <div class="dialog dark" style="width:720px"><div class="dt">Справка<span class="grow"></span><span class="round-btn" style="background:none"><svg class="i"><use href="#x"/></svg></span></div><div class="db">
+    <div class="keys">
+      <h4>Клавиши</h4>
+      <div>Открыть папку<span><kbd>Ctrl</kbd> <kbd>O</kbd></span></div><div>Поиск по чату<span><kbd>Ctrl</kbd> <kbd>F</kbd></span></div>
+      <div>Перейти к дате<span><kbd>Ctrl</kbd> <kbd>G</kbd></span></div><div>Следующее / предыдущее<span><kbd>Enter</kbd> <kbd>⇧ Enter</kbd></span></div>
+      <div>Назад / вперёд по переходам<span><kbd>Alt</kbd> <kbd>←</kbd> <kbd>→</kbd></span></div><div>Начало / конец чата<span><kbd>Home</kbd> <kbd>End</kbd></span></div>
+      <div>Медиа: фото … опросы<span><kbd>Ctrl</kbd> <kbd>1</kbd>…<kbd>7</kbd></span></div><div>Закладка<span><kbd>Ctrl</kbd> <kbd>D</kbd></span></div>
+      <div>Сохранить сессию<span><kbd>Ctrl</kbd> <kbd>S</kbd></span></div><div>Справка<span><kbd>F1</kbd></span></div>
+    </div>
+    <div class="clihelp"><h4>Командная строка</h4><pre>teletome &lt;папка|архив.zip&gt;          открыть в окне
+teletome info | stats | members &lt;папка&gt;
+teletome search &lt;папка&gt; "текст" --from Анна --since 2026-10-01 --type photo
+teletome day &lt;папка&gt; 2026-10        первый день месяца с сообщениями
+teletome export &lt;папка&gt; --format csv|md|json --out файл</pre></div>
+  </div></div>
+</div>
+
+<script>
+// волны голосовых: высоты — от номера столбика, «прослушанная» часть ярче
+document.querySelectorAll('.wave').forEach(w => {
+  const n = +w.dataset.n, p = +w.dataset.p;
+  for (let i = 0; i < n; i++) { const h = 6 + Math.round(18 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .45))); w.insertAdjacentHTML('beforeend', `<i class="${i < p ? 'p' : ''}" style="height:${h}px"></i>`); }
+});
+// шкала по неделям (сен–дек), текущая неделя ярче
+const weeks = [12,18,9,25,30,22,14,28,35,40,31,26,19,33,27,15,12,20,24,10];
+document.querySelectorAll('.bars').forEach((b, k) => {
+  const on = [8, 10, 9, 8][k] ?? 8, max = Math.max(...weeks), anchor = b.querySelector('.now');
+  weeks.forEach((v, i) => {
+    const el = document.createElement('i'); el.style.height = (4 + 30 * v / max) + 'px';
+    if (i === on || (k === 1 && [6, 8, 13, 16].includes(i))) el.className = 'on';
+    b.insertBefore(el, anchor);
+  });
+});
+// календарь октября 2026: 1-е — четверг
+const has = [1,2,5,6,7,8,9,12,13,14,15,16,17,20,21,23,26,27,28,30];
+['cal1','cal2'].forEach((id, k) => {
+  const d = document.getElementById(id); let html = '';
+  for (let i = 0; i < 3; i++) html += `<span>${28 + i}</span>`;
+  for (let i = 1; i <= 31; i++) html += `<span class="${has.includes(i) ? 'has' : ''}${i === (k ? 23 : 16) ? ' sel' : ''}">${i}</span>`;
+  for (let i = 1; i <= 1; i++) html += `<span>${i}</span>`;
+  d.innerHTML = html;
+});
+// когда пишет участник — по часам
+const hrs = [0,0,0,0,0,0,0,1,2,5,9,12,14,10,8,9,7,6,4,3,2,1,0,0];
+const hm = Math.max(...hrs); document.getElementById('hrs').innerHTML = hrs.map(v => `<i style="height:${2 + 60 * v / hm}px"></i>`).join('');
+
+// статистика: недели и тепловая карта (настоящие числа синтетического чата)
+const wk = [19,42,27,42,35,28,34,13,35,26,21,24,29,5], wmax = Math.max(...wk);
+document.getElementById('weeks').innerHTML = wk.map((v, i) => `<i class="${v === wmax ? 'peak' : ''}" data-v="${v}" title="неделя ${i + 1}: ${v} сообщений" style="height:${4 + 120 * v / wmax}px"></i>`).join('');
+const heat = [[0,0,0,0,0,0,0,0,0,0,0,6,9,5,8,10,8,4,2,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,3,4,16,12,6,7,3,0,2,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,2,10,10,7,13,8,6,2,2,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,5,12,16,9,8,8,4,4,2,2,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,5,9,11,13,4,6,3,1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,4,5,10,7,7,4,4,1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,6,10,5,5,7,2,5,2,0,0,0,0,0]];
+const days = ['пн','вт','ср','чт','пт','сб','вс'], hmax = Math.max(...heat.flat());
+function drawHeat(id, scale) {
+  const el = document.getElementById(id); let h = '';
+  heat.forEach((row, d) => { h += `<span>${days[d]}</span>`; row.forEach((v, hr) => {
+    const k = (scale ? scale(v, d, hr) : v) / hmax; h += `<i title="${days[d]}, ${hr}:00 — ${v}" style="opacity:${v ? (0.12 + 0.88 * k).toFixed(2) : 0.05}"></i>`; }); });
+  el.innerHTML = h + '<div class="hl"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div>';
+}
+drawHeat('heat'); drawHeat('heat2'); drawHeat('heat3', (v, d, hr) => v * (d === 2 && hr === 14 ? 1 : 0.55));
+
+// календарь активности: 14 недель с 31 августа
+const daily = [0,6,4,5,0,0,4,2,8,6,9,4,4,9,8,0,6,6,2,3,2,6,0,7,6,8,7,8,6,7,7,7,4,0,4,5,8,2,8,2,0,3,7,3,4,7,10,3,0,3,6,0,0,2,2,0,9,0,4,7,8,7,0,0,0,9,3,0,7,7,0,2,0,9,8,2,0,0,5,8,2,3,0,6,7,4,5,2,2,9,0,0,5,0,0,0,0,0];
+document.getElementById('daycal').innerHTML = daily.map((v, i) => `<i title="${v} сообщений" style="opacity:${v ? (0.15 + 0.85 * v / 10).toFixed(2) : 0.06}"></i>`).join('');
+</script>
+</body>
+</html>

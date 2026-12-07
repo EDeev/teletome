@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Teletome.App.ViewModels"
+        xmlns:views="using:Teletome.App.Views"
+        x:Class="Teletome.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Width="1280" Height="820" MinWidth="380" MinHeight="520"
+        Icon="/Assets/Icon.png"
+        Title="Teletome">
+  <views:MainView />
+</Window>

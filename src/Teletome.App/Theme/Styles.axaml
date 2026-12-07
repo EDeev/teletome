@@ -1,0 +1,386 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:Teletome.App.Controls"
+        xmlns:app="using:Teletome.App">
+  <!-- Общие стили по макету (docs/design/mockup/mockup.css). Классы: icon — круглая кнопка-значок, flat — строка списка,
+       primary/ghost — кнопки, pill — плашка даты и служебного, bubble — пузырь сообщения, ava — кружок-аватар -->
+
+  <Style Selector="TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Text}" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style Selector="TextBlock.head">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+  </Style>
+  <Style Selector="c|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+  </Style>
+
+  <!-- кнопки -->
+  <Style Selector="Button.icon">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.icon:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bg2}" />
+  </Style>
+  <Style Selector="Button.icon.on">
+    <Setter Property="Background" Value="{DynamicResource Quote}" />
+  </Style>
+  <Style Selector="Button.icon.on c|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Button.icon.soft">
+    <Setter Property="Background" Value="{DynamicResource Bg2}" />
+  </Style>
+  <Style Selector="Button.flat">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="12" />
+  </Style>
+  <Style Selector="Button.flat:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Hover}" />
+  </Style>
+  <Style Selector="Button.flat.on /template/ ContentPresenter, Button.flat.on:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Active}" />
+  </Style>
+  <Style Selector="Button.flat.on TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource OnActive}" />
+  </Style>
+  <Style Selector="Button.flat.on TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource OnActiveMuted}" />
+  </Style>
+  <Style Selector="Button.bare">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.bare:pointerover /template/ ContentPresenter, Button.bare:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.primary, Button.ghost">
+    <Setter Property="Height" Value="40" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Accent}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Accent}" />
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="Button.primary c|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
+  </Style>
+  <Style Selector="Button.primary TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
+  </Style>
+  <Style Selector="Button.ghost">
+    <Setter Property="Background" Value="{DynamicResource Bg2}" />
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Button.ghost:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Hover}" />
+  </Style>
+  <Style Selector="Button.ghost c|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Button.ghost TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+
+  <!-- аватар -->
+  <Style Selector="Border.ava">
+    <Setter Property="Width" Value="42" />
+    <Setter Property="Height" Value="42" />
+    <Setter Property="CornerRadius" Value="21" />
+  </Style>
+  <Style Selector="Border.ava TextBlock">
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.ava.s">
+    <Setter Property="Width" Value="34" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="CornerRadius" Value="17" />
+  </Style>
+  <Style Selector="Border.ava.s TextBlock">
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="Border.ava.xs">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="CornerRadius" Value="14" />
+  </Style>
+  <Style Selector="Border.ava.xs TextBlock">
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+  <Style Selector="Border.ava.l">
+    <Setter Property="Width" Value="96" />
+    <Setter Property="Height" Value="96" />
+    <Setter Property="CornerRadius" Value="48" />
+  </Style>
+  <Style Selector="Border.ava.l TextBlock">
+    <Setter Property="FontSize" Value="34" />
+  </Style>
+
+  <!-- лента -->
+  <Style Selector="Border.pill">
+    <Setter Property="Background" Value="{DynamicResource Pill}" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,8" />
+  </Style>
+  <Style Selector="Border.pill TextBlock">
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="FontSize" Value="13.5" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="TextAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.pill.target">
+    <Setter Property="Background" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Border.bubble">
+    <Setter Property="Background" Value="{DynamicResource BubbleIn}" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #26102330" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="MinWidth" Value="80" />
+  </Style>
+  <Style Selector="Border.bubble.tail">
+    <Setter Property="CornerRadius" Value="15,15,15,4" />
+  </Style>
+  <Style Selector="Border.bubble.out">
+    <Setter Property="Background" Value="{DynamicResource BubbleOut}" />
+  </Style>
+  <Style Selector="Border.bubble.out.tail">
+    <Setter Property="CornerRadius" Value="15,15,4,15" />
+  </Style>
+  <Style Selector="Border.bubble.bare">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BoxShadow" Value="none" />
+  </Style>
+  <Style Selector="Border.bubble.target">
+    <Setter Property="BoxShadow" Value="0 0 0 3 #993390EC" />
+  </Style>
+  <Style Selector="TextBlock.meta">
+    <Setter Property="Foreground" Value="{DynamicResource Meta}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="Border.bubble.out TextBlock.meta">
+    <Setter Property="Foreground" Value="{DynamicResource MetaOut}" />
+  </Style>
+  <Style Selector="Border.bubble.out c|Icon.meta">
+    <Setter Property="Foreground" Value="{DynamicResource MetaOut}" />
+  </Style>
+  <Style Selector="Border.quote">
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Background" Value="{DynamicResource Quote}" />
+    <Setter Property="Padding" Value="8,3,8,4" />
+    <Setter Property="Margin" Value="0,2,0,5" />
+  </Style>
+  <Style Selector="Border.bubble.out Border.quote">
+    <Setter Property="Background" Value="{DynamicResource QuoteOut}" />
+  </Style>
+  <Style Selector="Border.react">
+    <Setter Property="Background" Value="{DynamicResource Quote}" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Padding" Value="7,2,8,2" />
+    <Setter Property="Margin" Value="0,0,5,4" />
+  </Style>
+  <Style Selector="Border.react TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.bubble.out Border.react">
+    <Setter Property="Background" Value="{DynamicResource QuoteOut}" />
+  </Style>
+  <Style Selector="Border.bubble.out Border.react TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource OutAccent}" />
+  </Style>
+  <Style Selector="Border.circle">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Background" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Border.bubble.out Border.circle">
+    <Setter Property="Background" Value="{DynamicResource OutAccent}" />
+  </Style>
+  <Style Selector="Border.circle c|Icon">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="Border.circle.missing">
+    <Setter Property="Background" Value="{DynamicResource Bg2}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Muted}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+  </Style>
+  <Style Selector="Border.circle.missing c|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+  </Style>
+
+  <!-- поля и вкладки -->
+  <Style Selector="TextBox.field">
+    <Setter Property="Background" Value="{DynamicResource Bg2}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="38,9,14,9" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="Foreground" Value="{DynamicResource Text}" />
+  </Style>
+  <Style Selector="TextBox.field:focus /template/ Border#PART_BorderElement, TextBox.field:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Bg2}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="ListBox.tabs">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem">
+    <Setter Property="Padding" Value="10,12,10,9" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0,0,0,3" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem:selected /template/ ContentPresenter, ListBox.tabs ListBoxItem:pointerover /template/ ContentPresenter, ListBox.tabs ListBoxItem:selected:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem:selected">
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem:selected TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="ListBox.feed">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.feed ListBoxItem">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="ListBox.feed ListBoxItem:pointerover /template/ ContentPresenter, ListBox.feed ListBoxItem:selected /template/ ContentPresenter, ListBox.feed ListBoxItem:selected:pointerover /template/ ContentPresenter, ListBox.feed ListBoxItem:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.panel">
+    <Setter Property="Background" Value="{DynamicResource Bg}" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="BoxShadow" Value="0 10 40 0 #59000000" />
+  </Style>
+  <Style Selector="Border.chip">
+    <Setter Property="Background" Value="{DynamicResource Quote}" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Padding" Value="12,0" />
+  </Style>
+  <Style Selector="Border.chip TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <!-- нижняя панель телефона -->
+  <Style Selector="RadioButton.nav">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent"><ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.nav TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+  </Style>
+  <Style Selector="RadioButton.nav:checked TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="RadioButton.nav:checked c|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <!-- Полосы прокрутки — свои, как в Telegram: тонкий скруглённый ползунок без стрелок; под указателем полоса шире,
+       ползунок ярче и появляется подложка дорожки. Сдвиг ползунка внутри полосы — отступами, ширина полосы постоянная
+       (иначе содержимое прыгало бы при наведении) -->
+  <!-- переключатели цветом акцента темы, как в макете -->
+  <Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds"><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+  <Style Selector="ToggleSwitch:checked:pointerover /template/ Border#SwitchKnobBounds"><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+  <Style Selector="ToggleSwitch:checked /template/ Ellipse#SwitchKnobOn"><Setter Property="Fill" Value="{DynamicResource OnAccent}" /></Style>
+
+  <Style Selector="ScrollBar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Arrow" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="track" Background="{TemplateBinding Background}" CornerRadius="6">
+          <Track Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}"
+                 Orientation="{TemplateBinding Orientation}" IsDirectionReversed="{TemplateBinding Orientation, Converter={x:Static app:Conv.IsVertical}}">
+            <Track.Thumb>
+              <Thumb Name="thumb" MinHeight="44" MinWidth="44">
+                <Thumb.Template>
+                  <ControlTemplate>
+                    <Border Background="Transparent">
+                      <Border Name="bar" Background="{DynamicResource Muted}" CornerRadius="3" Opacity="0.4" />
+                    </Border>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ScrollBar:vertical"><Setter Property="Width" Value="12" /></Style>
+  <Style Selector="ScrollBar:horizontal"><Setter Property="Height" Value="12" /></Style>
+  <Style Selector="ScrollBar:vertical Thumb /template/ Border#bar"><Setter Property="Margin" Value="4,2,4,2" /></Style>
+  <Style Selector="ScrollBar:horizontal Thumb /template/ Border#bar"><Setter Property="Margin" Value="2,4,2,4" /></Style>
+  <Style Selector="ScrollBar:pointerover /template/ Border#track"><Setter Property="Background" Value="{DynamicResource Bg2}" /></Style>
+  <Style Selector="ScrollBar:pointerover:vertical Thumb /template/ Border#bar"><Setter Property="Margin" Value="2,2,2,2" /><Setter Property="Opacity" Value="0.7" /></Style>
+  <Style Selector="ScrollBar:pointerover:horizontal Thumb /template/ Border#bar"><Setter Property="Margin" Value="2,2,2,2" /><Setter Property="Opacity" Value="0.7" /></Style>
+  <Style Selector="ScrollBar Thumb:pressed /template/ Border#bar"><Setter Property="Opacity" Value="0.9" /><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+  <Style Selector="ScrollBar /template/ Border#track"><Setter Property="Transitions"><Transitions><BrushTransition Property="Background" Duration="0:0:0.15" /></Transitions></Setter></Style>
+  <Style Selector="ScrollBar Thumb /template/ Border#bar"><Setter Property="Transitions"><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.15" /><ThicknessTransition Property="Margin" Duration="0:0:0.12" /></Transitions></Setter></Style>
+</Styles>

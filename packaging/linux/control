@@ -1,0 +1,16 @@
+Package: teletome
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: amd64
+Installed-Size: @SIZE@
+Depends: libc6, libfontconfig1, libfreetype6, libx11-6, libice6, libsm6, libicu78 | libicu76 | libicu74 | libicu72
+Recommends: libvlc5, vlc-plugin-base
+Maintainer: Egor Deev <egordeev.ru@gmail.com>
+Homepage: https://lightearth.ru/teletome
+Description: Teletome - навигатор по выгрузкам чатов Telegram
+ Открывает выгрузку чата из Telegram Desktop (папку или архив .zip) и показывает
+ её как в Telegram: лента, поиск с фильтрами, переход к дате, медиа, участники,
+ статистика и закладки. Несколько выгрузок одного чата склеиваются в одну ленту.
+ Работает без сети и без аккаунта Telegram. Видео, кружки и голосовые играет
+ встроенный плеер (нужна libvlc). Команда teletome делает то же в терминале.

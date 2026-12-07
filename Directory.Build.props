@@ -1,0 +1,20 @@
+<Project>
+  <!-- Общее для всех проектов Teletome -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <!-- Версия без хеша коммита: «О программе» и версия в CLI показывают одно и то же -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Light Earth</Company>
+    <Product>Teletome</Product>
+  </PropertyGroup>
+
+  <!-- Пути Android SDK и JDK 17 на Linux — те, что поставил сам .NET (InstallAndroidDependencies), как у Rynda.
+       Только где есть $(HOME): на Windows его нет — там .NET ищет SDK сам -->
+  <PropertyGroup Condition="'$(HOME)' != ''">
+    <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == ''">$(HOME)/Android/Sdk</AndroidSdkDirectory>
+    <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == ''">$(HOME)/Android/jdk</JavaSdkDirectory>
+  </PropertyGroup>
+</Project>

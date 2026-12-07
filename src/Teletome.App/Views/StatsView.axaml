@@ -1,0 +1,508 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Teletome.App.ViewModels"
+             xmlns:c="using:Teletome.App.Controls"
+             xmlns:app="using:Teletome.App"
+             x:Class="Teletome.App.Views.StatsView"
+             x:DataType="vm:StatsViewModel"
+             Background="{DynamicResource Bg2}">
+  <!-- Статистика чата и участника (макет, раздел 5). Группа и канал — разные наборы панелей -->
+  <UserControl.Styles>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource Bg}" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="16,14,16,16" />
+      <Setter Property="BoxShadow" Value="0 1 2 0 #10000000" />
+    </Style>
+    <Style Selector="TextBlock.h5"><Setter Property="FontSize" Value="15" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style Selector="TextBlock.sub"><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="FontSize" Value="13" /><Setter Property="Margin" Value="0,2,0,12" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+    <Style Selector="Button.sfpill">
+      <Setter Property="Height" Value="38" /><Setter Property="CornerRadius" Value="19" /><Setter Property="Padding" Value="13,0,12,0" />
+      <Setter Property="Background" Value="{DynamicResource Bg}" /><Setter Property="BorderBrush" Value="#29808C99" /><Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.sfpill c|Icon"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></Style>
+    <Style Selector="Button.sfpill.act /template/ ContentPresenter, Button.sfpill.act:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="Button.sfpill.act TextBlock"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="Button.sfpill.act c|Icon"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="Border.sfn"><Setter Property="MinWidth" Value="20" /><Setter Property="Height" Value="20" /><Setter Property="CornerRadius" Value="10" /><Setter Property="Background" Value="{DynamicResource OnAccent}" /><Setter Property="Padding" Value="5,0" /></Style>
+    <Style Selector="Border.sfn TextBlock"><Setter Property="Foreground" Value="{DynamicResource Accent}" /><Setter Property="FontSize" Value="12" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+    <Style Selector="Border.sfcard">
+      <Setter Property="Background" Value="{DynamicResource Bg}" /><Setter Property="CornerRadius" Value="16" />
+      <Setter Property="BorderBrush" Value="#24808C99" /><Setter Property="BorderThickness" Value="1" /><Setter Property="BoxShadow" Value="0 12 36 0 #47000000" />
+    </Style>
+    <Style Selector="TextBlock.sfl"><Setter Property="FontSize" Value="12.5" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="Margin" Value="0,10,0,6" /></Style>
+    <Style Selector="Button.chip">
+      <Setter Property="Height" Value="30" /><Setter Property="CornerRadius" Value="15" /><Setter Property="Padding" Value="12,0" /><Setter Property="Margin" Value="0,0,6,6" />
+      <Setter Property="Background" Value="{DynamicResource Tile}" /><Setter Property="BorderThickness" Value="0" /><Setter Property="FontSize" Value="13.5" /><Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.chip:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource TileHover}" /></Style>
+    <Style Selector="Button.chip.sm"><Setter Property="Height" Value="28" /><Setter Property="MinWidth" Value="44" /><Setter Property="Padding" Value="10,0" /><Setter Property="FontSize" Value="13" /></Style>
+    <Style Selector="Button.chip.pc"><Setter Property="Padding" Value="4,0,12,0" /></Style>
+    <Style Selector="Button.chip.on /template/ ContentPresenter, Button.chip.on:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="Button.chip.on"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="Button.chip.on TextBlock"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="TextBlock.axis"><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="FontSize" Value="11.5" /></Style>
+  </UserControl.Styles>
+  <UserControl.Resources>
+    <DataTemplate x:Key="PersonBarRow" x:DataType="vm:PersonBar">
+      <Grid ColumnDefinitions="30,Auto,*,Auto" Margin="0,4" ToolTip.Tip="{Binding Name}">
+        <Border Classes="ava xs" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+        <TextBlock Grid.Column="1" Text="{Binding Name}" Width="120" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Name="PersonName" />
+        <c:Meter Grid.Column="2" Value="{Binding Value}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="3" Text="{Binding Text}" Classes="muted" Margin="10,0,0,0" MinWidth="64" TextAlignment="Right" VerticalAlignment="Center" />
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="NamedBarRow" x:DataType="vm:NamedBar">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,4">
+        <TextBlock Text="{Binding Name}" Width="150" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <c:Meter Grid.Column="1" Value="{Binding Value}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" Text="{Binding Text}" FontWeight="SemiBold" Margin="10,0,0,0" MinWidth="48" TextAlignment="Right" VerticalAlignment="Center" />
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="RankRowT" x:DataType="vm:RankRow">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,4">
+        <Border Classes="ava xs" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+        <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <DockPanel>
+    <!-- шапка в одну строку: назад, заголовок и название чата, сохранить; фильтры — плавающей кнопкой (решение 29) -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="8,8">
+        <Button Classes="icon" Command="{Binding CloseCommand}" ToolTip.Tip="К ленте (Esc)"><c:Icon Data="{StaticResource IcBack}" Foreground="{DynamicResource Accent}" /></Button>
+        <StackPanel Grid.Column="1" Margin="8,0" VerticalAlignment="Center">
+          <TextBlock Classes="title" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="muted" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Classes="icon" Name="CsvButton" ToolTip.Tip="Сохранить статистику в CSV — для таблиц"><c:Icon Data="{StaticResource IcFile}" /></Button>
+          <Button Classes="icon" Name="PngButton" ToolTip.Tip="Сохранить картинкой — поделиться"><c:Icon Data="{StaticResource IcDownload}" /></Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Panel>
+    <ScrollViewer Name="Scroll">
+      <c:Board Margin="16" Name="Board">
+        <!-- строка с выбранным: крупно период, под ним участник и сравнение; справа место под плавающую кнопку -->
+        <StackPanel c:FlowGrid.Span="12" Margin="0,0,150,-4" MinHeight="38" VerticalAlignment="Center">
+          <TextBlock Text="{Binding HeroTitle}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" FontSize="13.5" Text="{Binding HeroSub}" IsVisible="{Binding HeroSub, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+        <!-- сводка: плитки рядами поровну -->
+        <ItemsControl c:FlowGrid.Span="12" ItemsSource="{Binding Kpis}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:EvenRows Spacing="16" MinItemWidth="150" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:Kpi">
+              <Border Classes="card" Padding="16,12">
+                <StackPanel>
+                  <TextBlock Text="{Binding Value}" FontSize="22" FontWeight="Bold" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" Text="{Binding Title}" />
+                  <TextBlock Classes="muted" Text="{Binding Note}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Delta}" Foreground="{DynamicResource Accent}" FontSize="12.5" IsVisible="{Binding HasDelta}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <!-- сравнение периодов -->
+        <Border Classes="card" c:FlowGrid.Span="12" IsVisible="{Binding HasCompare}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Сравнение периодов" />
+            <TextBlock Classes="sub" Text="{Binding CompareSub}" />
+            <Grid ColumnDefinitions="2*,*,*,*" Margin="0,0,0,6">
+              <TextBlock Grid.Column="1" Classes="muted" FontSize="12.5" FontWeight="SemiBold" Text="этот" />
+              <TextBlock Grid.Column="2" Classes="muted" FontSize="12.5" FontWeight="SemiBold" Text="прошлый" />
+              <TextBlock Grid.Column="3" Classes="muted" FontSize="12.5" FontWeight="SemiBold" Text="изменение" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding CompareRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:CompareRow">
+                  <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,7">
+                    <Grid ColumnDefinitions="2*,*,*,*">
+                      <TextBlock Text="{Binding Title}" />
+                      <TextBlock Grid.Column="1" Text="{Binding Now}" FontWeight="Bold" />
+                      <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Was}" />
+                      <TextBlock Grid.Column="3" Classes="muted" Text="{Binding Change}" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- группа: по неделям и тепловая карта -->
+        <Border Classes="card" c:FlowGrid.Span="7" IsVisible="{Binding IsGroup}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Сообщения по неделям" />
+            <TextBlock Classes="sub" Text="{Binding WeekPeak}" />
+            <c:Bars Height="140" Values="{Binding WeekValues}" Tips="{Binding WeekTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <ItemsControl ItemsSource="{Binding WeekLabels}" Margin="0,6,0,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="5">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Когда пишут" />
+            <TextBlock Classes="sub" Text="{Binding HeatPeak}" />
+            <Grid ColumnDefinitions="26,*">
+              <!-- подписи дней — ровно по строкам клеток: высота строки зависит от ширины карточки -->
+              <UniformGrid Rows="7" Height="{Binding #Heat.Bounds.Height}" VerticalAlignment="Top">
+                <UniformGrid.Styles><Style Selector="TextBlock.axis"><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="FontSize" Value="10.5" /></Style></UniformGrid.Styles>
+                <TextBlock Classes="axis" Text="пн" /><TextBlock Classes="axis" Text="вт" /><TextBlock Classes="axis" Text="ср" />
+                <TextBlock Classes="axis" Text="чт" /><TextBlock Classes="axis" Text="пт" /><TextBlock Classes="axis" Text="сб" />
+                <TextBlock Classes="axis" Text="вс" />
+              </UniformGrid>
+              <c:HeatGrid Grid.Column="1" Name="Heat" Values="{Binding HeatValues}" Tips="{Binding HeatTips}" Rows="7" Fill="{DynamicResource Accent}" VerticalAlignment="Top" />
+            </Grid>
+            <Grid ColumnDefinitions="26,*,*,*,*,Auto" Margin="0,4,0,0">
+              <TextBlock Grid.Column="1" Classes="axis" Text="0" /><TextBlock Grid.Column="2" Classes="axis" Text="6" />
+              <TextBlock Grid.Column="3" Classes="axis" Text="12" /><TextBlock Grid.Column="4" Classes="axis" Text="18" /><TextBlock Grid.Column="5" Classes="axis" Text="23" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- канал: по годам и по часам -->
+        <Border Classes="card" c:FlowGrid.Span="7" IsVisible="{Binding IsChannel}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Постов по годам" />
+            <TextBlock Classes="sub" Text="щелчок по столбику — подсказка" />
+            <c:Bars Height="140" Values="{Binding YearValues}" Tips="{Binding YearTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <ItemsControl ItemsSource="{Binding YearLabels}" Margin="0,6,0,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" HorizontalAlignment="Center" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="5" IsVisible="{Binding IsChannel}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Во сколько публикуют" />
+            <TextBlock Classes="sub" Text="{Binding HourPeak}" />
+            <c:Bars Height="140" Gap="2" Values="{Binding HourValues}" Tips="{Binding HourTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <Grid ColumnDefinitions="*,*,*,*,Auto" Margin="0,6,0,0">
+              <TextBlock Classes="axis" Text="0" /><TextBlock Grid.Column="1" Classes="axis" Text="6" /><TextBlock Grid.Column="2" Classes="axis" Text="12" />
+              <TextBlock Grid.Column="3" Classes="axis" Text="18" /><TextBlock Grid.Column="4" Classes="axis" Text="23" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- календарь активности -->
+        <Border Classes="card" c:FlowGrid.Span="{Binding IsChannel, Converter={x:Static app:Conv.FullIf}}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Календарь активности" />
+            <TextBlock Classes="sub" Text="{Binding DayPeak}" />
+            <!-- клетки по ширине карточки, как календарь вкладов GitHub: без полосы прокрутки вбок -->
+            <c:HeatGrid Values="{Binding DayValues}" Tips="{Binding DayTips}" Rows="7" ColumnMajor="True" Fill="{DynamicResource Accent}" />
+          </StackPanel>
+        </Border>
+
+        <!-- группа: кто сколько, кто начинает, каждый по неделям -->
+        <Border Classes="card" c:FlowGrid.Span="5" IsVisible="{Binding IsGroup}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Кто сколько пишет" />
+            <TextBlock Classes="sub" Text="{Binding WritersNote}" />
+            <ItemsControl ItemsSource="{Binding Writers}" ItemTemplate="{StaticResource PersonBarRow}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="6" IsVisible="{Binding IsGroup}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Кто начинает разговор" />
+            <TextBlock Classes="sub" Text="первое сообщение после паузы от 4 часов" />
+            <ItemsControl ItemsSource="{Binding Starters}" ItemTemplate="{StaticResource PersonBarRow}" />
+            <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+              <TextBlock Classes="muted" FontSize="14" Text="открывает день чаще всех" />
+              <TextBlock Grid.Column="1" Text="{Binding Opener}" FontWeight="SemiBold" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- группа: ответы -->
+        <Border Classes="card" c:FlowGrid.Span="5" IsVisible="{Binding IsGroup}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Как быстро отвечают" />
+            <TextBlock Classes="sub" Text="{Binding RepliesNote}" />
+            <c:Bars Height="110" Values="{Binding ReplyBuckets}" Tips="{Binding ReplyBucketTitles}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <ItemsControl ItemsSource="{Binding ReplyBucketTitles}" Margin="0,6,0,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid ColumnDefinitions="*,16,*" Margin="0,12,0,0">
+              <StackPanel><TextBlock Classes="head" Text="Быстрее всех" /><ItemsControl ItemsSource="{Binding Fastest}" ItemTemplate="{StaticResource RankRowT}" /></StackPanel>
+              <StackPanel Grid.Column="2"><TextBlock Classes="head" Text="Дольше всех" /><ItemsControl ItemsSource="{Binding Slowest}" ItemTemplate="{StaticResource RankRowT}" /></StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="3" IsVisible="{Binding IsGroup}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Кто кому отвечает" />
+            <TextBlock Classes="sub" Text="чаще всего" />
+            <ItemsControl ItemsSource="{Binding Pairs}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:PairRow">
+                  <Grid ColumnDefinitions="Auto,Auto,Auto,*" Margin="0,4" ToolTip.Tip="{Binding Tip}">
+                    <Border Classes="ava xs" c:Paint.AvatarColor="{Binding From.Color}"><TextBlock Text="{Binding From.Initials}" /></Border>
+                    <TextBlock Grid.Column="1" Text="→" Classes="muted" Margin="6,0" VerticalAlignment="Center" />
+                    <Border Grid.Column="2" Classes="ava xs" c:Paint.AvatarColor="{Binding To.Color}"><TextBlock Text="{Binding To.Initials}" /></Border>
+                    <TextBlock Grid.Column="3" Text="{Binding Count}" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+              <TextBlock Classes="muted" FontSize="14" Text="сам себе — дописывает" />
+              <TextBlock Grid.Column="1" Text="{Binding SelfReplies}" FontWeight="SemiBold" />
+            </Grid>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="4" IsVisible="{Binding IsGroup}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Жаворонки и совы" />
+            <TextBlock Classes="sub" Text="сообщения до 11:00 и после 18:00" />
+            <Grid ColumnDefinitions="*,16,*">
+              <StackPanel><TextBlock Classes="head" Text="☀ до 11:00" /><ItemsControl ItemsSource="{Binding Larks}" ItemTemplate="{StaticResource RankRowT}" /></StackPanel>
+              <StackPanel Grid.Column="2"><TextBlock Classes="head" Text="☾ после 18:00" /><ItemsControl ItemsSource="{Binding Owls}" ItemTemplate="{StaticResource RankRowT}" /></StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- рекорды и паузы -->
+        <Border Classes="card" c:FlowGrid.Span="4">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Рекордные дни" />
+            <TextBlock Classes="sub" Text="щелчок — к этому дню" />
+            <ItemsControl ItemsSource="{Binding TopDays}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TextRow">
+                  <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
+                    <Grid ColumnDefinitions="*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" /><TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" /></Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="h5" Text="Самые долгие паузы" Margin="0,14,0,6" />
+            <ItemsControl ItemsSource="{Binding Pauses}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TextRow">
+                  <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
+                    <Grid ColumnDefinitions="*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" /><TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" /></Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- реакции -->
+        <Border Classes="card" c:FlowGrid.Span="4">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Реакции" />
+            <TextBlock Classes="sub" Text="{Binding ReactionsTotal}" />
+            <ItemsControl ItemsSource="{Binding ReactionChips}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate><Border Background="{DynamicResource Bg2}" CornerRadius="14" Padding="9,4" Margin="0,0,6,6"><TextBlock Text="{Binding}" FontWeight="SemiBold" /></Border></DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding MostReacted}" Margin="0,6,0,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TopMessage">
+                  <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenMessageCommand}" CommandParameter="{Binding}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,6">
+                      <Border Classes="ava xs" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+                      <StackPanel Grid.Column="1" Margin="10,0">
+                        <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="muted" Text="{Binding Info}" />
+                      </StackPanel>
+                      <TextBlock Grid.Column="2" Text="{Binding Count}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- частые слова, рубрики -->
+        <Border Classes="card" c:FlowGrid.Span="4">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Частые слова" />
+            <TextBlock Classes="sub" Text="без служебных слов; щелчок — поиск" />
+            <ItemsControl ItemsSource="{Binding Words}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:WordChip">
+                  <Button Classes="bare" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).SearchWordCommand}" CommandParameter="{Binding}" ToolTip.Tip="{Binding Tip}" Cursor="Hand">
+                    <TextBlock Text="{Binding Text}" FontSize="{Binding Size}" Margin="5,1" FontWeight="SemiBold"
+                               Foreground="{DynamicResource Accent}" Opacity="{Binding Accent, Converter={x:Static app:Conv.WordOpacity}}" />
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding Tags}" Margin="0,10,0,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate><Border Background="{DynamicResource Bg2}" CornerRadius="8" Padding="8,3" Margin="0,0,4,6"><TextBlock Text="{Binding}" FontSize="13.5" /></Border></DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- что присылают, сайты -->
+        <Border Classes="card" c:FlowGrid.Span="6">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Что присылают" />
+            <TextBlock Classes="sub" Text="{Binding MediaNote}" />
+            <ItemsControl ItemsSource="{Binding MediaRows}" ItemTemplate="{StaticResource NamedBarRow}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="6">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="На какие сайты ссылаются" />
+            <TextBlock Classes="sub" Text="по ссылкам в текстах и кнопках" />
+            <ItemsControl ItemsSource="{Binding DomainRows}" ItemTemplate="{StaticResource NamedBarRow}" />
+          </StackPanel>
+        </Border>
+
+        <!-- длина и прочее -->
+        <Border Classes="card" c:FlowGrid.Span="5">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Длина сообщений" />
+            <TextBlock Classes="sub" Text="сколько сообщений какой длины" />
+            <c:Bars Height="100" Values="{Binding LengthBuckets}" Tips="{Binding LengthTitles}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <ItemsControl ItemsSource="{Binding LengthTitles}" Margin="0,6,0,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" HorizontalAlignment="Center" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="7">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Ответы, пересылки, правки" />
+            <TextBlock Classes="sub" Text="как разговаривают" />
+            <ItemsControl ItemsSource="{Binding Misc}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TextRow">
+                  <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,7">
+                    <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding Name}" Classes="muted" FontSize="14" /><TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="320" /></Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding EmojiChips}" Margin="0,10,0,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate><Border Background="{DynamicResource Bg2}" CornerRadius="14" Padding="9,4" Margin="0,0,6,6"><TextBlock Text="{Binding}" FontWeight="SemiBold" /></Border></DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" c:FlowGrid.Span="12" IsVisible="{Binding IsGroup}">
+          <StackPanel>
+            <TextBlock Classes="h5" Text="Каждый по неделям" />
+            <TextBlock Classes="sub" Text="точка — самая активная неделя; шкала у всех одна" />
+            <ItemsControl ItemsSource="{Binding Sparks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SparkRow">
+                  <Grid ColumnDefinitions="30,Auto,*,Auto" Margin="0,4">
+                    <Border Classes="ava xs" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" Width="120" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <c:Sparkline Grid.Column="2" Height="28" Values="{Binding Values}" Scale="{Binding Scale}" Fill="{DynamicResource Accent}" />
+                    <TextBlock Grid.Column="3" Classes="muted" Text="{Binding Peak}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </c:Board>
+    </ScrollViewer>
+    <!-- фильтры: плавающая кнопка в правом верхнем углу, раскрывается карточкой (решение 29) -->
+    <Panel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,17,16,0">
+      <Border CornerRadius="19" BoxShadow="0 2 10 0 #24000000" IsVisible="{Binding !IsFilterOpen}" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <Button Classes="sfpill" Classes.act="{Binding HasActiveFilters}" Command="{Binding ToggleFilterCommand}" ToolTip.Tip="Период, участник, сравнение">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <c:Icon Data="{StaticResource IcFilter}" Width="18" Height="18" VerticalAlignment="Center" />
+          <TextBlock Text="Фильтры" FontSize="14" FontWeight="Medium" VerticalAlignment="Center" />
+          <Border Classes="sfn" IsVisible="{Binding HasActiveFilters}"><TextBlock Text="{Binding ActiveFilters}" /></Border>
+          <c:Icon Data="{StaticResource IcDown}" Width="15" Height="15" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      </Border>
+      <Border Classes="sfcard" Name="FilterCard" IsVisible="{Binding IsFilterOpen}" Width="330">
+        <ScrollViewer MaxHeight="{Binding $parent[UserControl].Bounds.Height, Converter={x:Static app:Conv.FilterMax}}">
+        <StackPanel Margin="14,6,14,14">
+          <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,-8,0">
+            <TextBlock Text="Фильтры" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="bare" Command="{Binding ResetFiltersCommand}" IsVisible="{Binding HasActiveFilters}">
+              <TextBlock Text="Сбросить" Foreground="{DynamicResource Accent}" FontSize="13.5" FontWeight="Medium" Margin="8,6" />
+            </Button>
+            <Button Grid.Column="2" Classes="icon" Command="{Binding ToggleFilterCommand}" ToolTip.Tip="Свернуть (Esc)"><c:Icon Data="{StaticResource IcUp}" /></Button>
+          </Grid>
+          <TextBlock Classes="sfl" Text="Период" />
+          <WrapPanel>
+            <Button Classes="chip" Classes.on="{Binding IsAll}" Content="{Binding AllTitle}" Command="{Binding SetPeriodCommand}" CommandParameter="all" />
+            <Button Classes="chip" Classes.on="{Binding Is30}" Content="Последние 30 дней" Command="{Binding SetPeriodCommand}" CommandParameter="30" />
+          </WrapPanel>
+          <ScrollViewer MaxHeight="170" Margin="0,4,0,0">
+            <ItemsControl ItemsSource="{Binding Years}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MonthYear">
+                  <Grid ColumnDefinitions="44,*" Margin="0,2">
+                    <TextBlock Classes="muted" FontSize="12.5" Text="{Binding Year}" Margin="0,6,0,0" />
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Months}">
+                      <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MonthChip">
+                          <Button Classes="chip sm" Classes.on="{Binding IsOn}" Content="{Binding Text}"
+                                  Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).SetPeriodCommand}" CommandParameter="{Binding Key}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <StackPanel IsVisible="{Binding IsGroup}">
+            <TextBlock Classes="sfl" Text="Участник" />
+            <WrapPanel>
+              <Button Classes="chip" Classes.on="{Binding IsEveryone}" Content="Все" Command="{Binding SetPersonCommand}" />
+              <ItemsControl ItemsSource="{Binding PersonChips}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PersonChip">
+                    <Button Classes="chip pc" Classes.on="{Binding IsOn}" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).SetPersonCommand}" CommandParameter="{Binding Pick}">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Border Classes="ava" Width="20" Height="20" CornerRadius="10" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" FontSize="8.5" /></Border>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </WrapPanel>
+          </StackPanel>
+          <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,14,0,0" Padding="0,12,0,0">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel>
+                <TextBlock Text="{Binding CompareTitle}" FontSize="14" Foreground="{DynamicResource Text}" Classes.muted="{Binding !CanCompare}" />
+                <TextBlock Classes="muted" FontSize="12.5" Text="{Binding CompareNote}" />
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Compare}" IsEnabled="{Binding CanCompare}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+        </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Panel>
+    </Panel>
+
+  </DockPanel>
+</UserControl>

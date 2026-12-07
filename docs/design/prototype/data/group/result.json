@@ -1,0 +1,9277 @@
+{
+ "name": "Курсовой проект · защита",
+ "type": "private_supergroup",
+ "id": 1000000001,
+ "messages": [
+  {
+   "id": 1,
+   "type": "service",
+   "date": "2026-09-01T09:30:00",
+   "date_unixtime": "1788244200",
+   "actor": "Анна Ветрова",
+   "actor_id": "user1000001",
+   "action": "create_group",
+   "title": "Курсовой проект",
+   "members": [
+    "Анна Ветрова",
+    "Борис Ким",
+    "Вера Соколова",
+    "Глеб Орлов"
+   ],
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 2,
+   "type": "service",
+   "date": "2026-09-01T09:33:00",
+   "date_unixtime": "1788244380",
+   "actor": "Анна Ветрова",
+   "actor_id": "user1000001",
+   "action": "invite_members",
+   "members": [
+    "Дина Лаптева"
+   ],
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 3,
+   "type": "service",
+   "date": "2026-09-01T10:13:00",
+   "date_unixtime": "1788246780",
+   "actor": "Марк Зуев",
+   "actor_id": "user1000006",
+   "action": "join_group_by_link",
+   "inviter": "Анна Ветрова",
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 4,
+   "type": "message",
+   "date": "2026-09-01T10:53:00",
+   "date_unixtime": "1788249180",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🎉"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "message",
+   "date": "2026-09-01T11:16:00",
+   "date_unixtime": "1788250560",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "message",
+   "date": "2026-09-01T12:07:00",
+   "date_unixtime": "1788253620",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ],
+   "edited": "2026-09-01T12:36:00",
+   "edited_unixtime": "1788254220"
+  },
+  {
+   "id": 7,
+   "type": "message",
+   "date": "2026-09-01T12:29:00",
+   "date_unixtime": "1788254940",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "message",
+   "date": "2026-09-01T13:03:00",
+   "date_unixtime": "1788256980",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Запись показа приложения",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запись показа приложения"
+    }
+   ],
+   "file": "video_files/video_1@01-09-2026_13-03-00.mp4",
+   "file_size": 116602,
+   "file_name": "demo-1.mp4",
+   "thumbnail": "video_files/video_1@01-09-2026_13-03-00.mp4_thumb.jpg",
+   "thumbnail_file_size": 7012,
+   "media_type": "video_file",
+   "mime_type": "video/mp4",
+   "duration_seconds": 3,
+   "width": 640,
+   "height": 360,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "message",
+   "date": "2026-09-01T13:41:00",
+   "date_unixtime": "1788259260",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "message",
+   "date": "2026-09-02T10:36:00",
+   "date_unixtime": "1788334560",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "message",
+   "date": "2026-09-02T11:15:00",
+   "date_unixtime": "1788336900",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "edited": "2026-09-02T11:20:00",
+   "edited_unixtime": "1788337500",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "message",
+   "date": "2026-09-02T12:48:00",
+   "date_unixtime": "1788342480",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Держите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Держите"
+    }
+   ],
+   "file": "files/Требования к проекту.txt",
+   "file_name": "Требования к проекту.txt",
+   "file_size": 325,
+   "mime_type": "text/plain",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "message",
+   "date": "2026-09-02T14:06:00",
+   "date_unixtime": "1788347160",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "message",
+   "date": "2026-09-03T11:51:00",
+   "date_unixtime": "1788425460",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "message",
+   "date": "2026-09-03T11:57:00",
+   "date_unixtime": "1788425820",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "",
+   "text_entities": [],
+   "file": "round_video_messages/file_1@03-09-2026_11-57-00.mp4",
+   "file_size": 40279,
+   "thumbnail": "round_video_messages/file_1@03-09-2026_11-57-00.mp4_thumb.jpg",
+   "thumbnail_file_size": 10673,
+   "media_type": "video_message",
+   "mime_type": "video/mp4",
+   "duration_seconds": 2,
+   "width": 240,
+   "height": 240,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "message",
+   "date": "2026-09-03T13:02:00",
+   "date_unixtime": "1788429720",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Не, у меня всё работает",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Не, у меня всё работает"
+    }
+   ],
+   "reply_to_message_id": 14,
+   "edited": "2026-09-03T13:28:00",
+   "edited_unixtime": "1788430320"
+  },
+  {
+   "id": 17,
+   "type": "message",
+   "date": "2026-09-03T13:06:00",
+   "date_unixtime": "1788429960",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "",
+   "text_entities": [],
+   "file": "stickers/sticker (1).webp",
+   "file_size": 5466,
+   "media_type": "sticker",
+   "sticker_emoji": "😀",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "id": 18,
+   "type": "message",
+   "date": "2026-09-03T14:25:00",
+   "date_unixtime": "1788434700",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "type": "message",
+   "date": "2026-09-06T12:54:00",
+   "date_unixtime": "1788688440",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сейчас проверю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сейчас проверю"
+    }
+   ],
+   "reply_to_message_id": 17,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "type": "message",
+   "date": "2026-09-06T13:53:00",
+   "date_unixtime": "1788691980",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "type": "message",
+   "date": "2026-09-06T15:25:00",
+   "date_unixtime": "1788697500",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "type": "message",
+   "date": "2026-09-06T15:27:00",
+   "date_unixtime": "1788697620",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "type": "message",
+   "date": "2026-09-07T11:26:00",
+   "date_unixtime": "1788769560",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "type": "message",
+   "date": "2026-09-07T12:32:00",
+   "date_unixtime": "1788773520",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "type": "message",
+   "date": "2026-09-08T12:54:00",
+   "date_unixtime": "1788861240",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Спасибо!",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Спасибо!"
+    }
+   ],
+   "reply_to_message_id": 20
+  },
+  {
+   "id": 26,
+   "type": "message",
+   "date": "2026-09-08T13:17:00",
+   "date_unixtime": "1788862620",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "type": "message",
+   "date": "2026-09-08T14:14:00",
+   "date_unixtime": "1788866040",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Напоминаю: в среду консультация в 16:30",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Напоминаю: в среду консультация в 16:30"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "type": "message",
+   "date": "2026-09-08T14:38:00",
+   "date_unixtime": "1788867480",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "",
+   "text_entities": [],
+   "file": "stickers/sticker (2).webp",
+   "file_size": 2822,
+   "media_type": "sticker",
+   "sticker_emoji": "👍",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "id": 29,
+   "type": "message",
+   "date": "2026-09-08T15:49:00",
+   "date_unixtime": "1788871740",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "type": "message",
+   "date": "2026-09-08T16:54:00",
+   "date_unixtime": "1788875640",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "type": "message",
+   "date": "2026-09-08T18:08:00",
+   "date_unixtime": "1788880080",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Вот так выглядит экран",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Вот так выглядит экран"
+    }
+   ],
+   "photo": "photos/photo_1@08-09-2026_18-08-00.jpg",
+   "photo_file_size": 18790,
+   "width": 960,
+   "height": 720,
+   "edited": "2026-09-08T18:29:00",
+   "edited_unixtime": "1788880680",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "type": "message",
+   "date": "2026-09-08T18:46:00",
+   "date_unixtime": "1788882360",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "type": "message",
+   "date": "2026-09-09T12:47:00",
+   "date_unixtime": "1788947220",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Спасибо!",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Спасибо!"
+    }
+   ],
+   "reply_to_message_id": 30
+  },
+  {
+   "id": 34,
+   "type": "message",
+   "date": "2026-09-09T13:56:00",
+   "date_unixtime": "1788951360",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "type": "message",
+   "date": "2026-09-09T14:12:00",
+   "date_unixtime": "1788952320",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "edited": "2026-09-09T14:16:00",
+   "edited_unixtime": "1788952920"
+  },
+  {
+   "id": 36,
+   "type": "message",
+   "date": "2026-09-09T14:32:00",
+   "date_unixtime": "1788953520",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Давай после пар",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давай после пар"
+    }
+   ],
+   "reply_to_message_id": 33,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "type": "message",
+   "date": "2026-09-09T14:42:00",
+   "date_unixtime": "1788954120",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "",
+   "text_entities": [],
+   "file": "stickers/sticker (3).webp",
+   "file_size": 4750,
+   "media_type": "sticker",
+   "sticker_emoji": "🙈",
+   "width": 512,
+   "height": 512,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "type": "message",
+   "date": "2026-09-09T14:52:00",
+   "date_unixtime": "1788954720",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "type": "message",
+   "date": "2026-09-10T12:18:00",
+   "date_unixtime": "1789031880",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Держите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Держите"
+    }
+   ],
+   "file": "files/План записки.md",
+   "file_name": "План записки.md",
+   "file_size": 325,
+   "mime_type": "text/markdown"
+  },
+  {
+   "id": 40,
+   "type": "message",
+   "date": "2026-09-10T13:04:00",
+   "date_unixtime": "1789034640",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Держите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Держите"
+    }
+   ],
+   "file": "files/Схема БД.pdf",
+   "file_name": "Схема БД.pdf",
+   "file_size": 14108,
+   "mime_type": "application/pdf",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "type": "message",
+   "date": "2026-09-10T14:22:00",
+   "date_unixtime": "1789039320",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "type": "message",
+   "date": "2026-09-10T15:20:00",
+   "date_unixtime": "1789042800",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Да, согласен",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Да, согласен"
+    }
+   ],
+   "reply_to_message_id": 36
+  },
+  {
+   "id": 43,
+   "type": "message",
+   "date": "2026-09-10T16:52:00",
+   "date_unixtime": "1789048320",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Напоминаю: в среду консультация в 16:30",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Напоминаю: в среду консультация в 16:30"
+    }
+   ],
+   "edited": "2026-09-10T17:01:00",
+   "edited_unixtime": "1789048920"
+  },
+  {
+   "id": 44,
+   "type": "message",
+   "date": "2026-09-10T17:23:00",
+   "date_unixtime": "1789050180",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Вот так выглядит экран",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Вот так выглядит экран"
+    }
+   ],
+   "photo": "photos/photo_2@10-09-2026_17-23-00.jpg",
+   "photo_file_size": 17705,
+   "width": 960,
+   "height": 720,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "type": "message",
+   "date": "2026-09-10T18:14:00",
+   "date_unixtime": "1789053240",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 41
+  },
+  {
+   "id": 46,
+   "type": "message",
+   "date": "2026-09-10T19:47:00",
+   "date_unixtime": "1789058820",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "type": "message",
+   "date": "2026-09-10T20:51:00",
+   "date_unixtime": "1789062660",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "type": "message",
+   "date": "2026-09-11T10:31:00",
+   "date_unixtime": "1789111860",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Запись показа приложения",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запись показа приложения"
+    }
+   ],
+   "file": "video_files/video_2@11-09-2026_10-31-00.mp4",
+   "file_size": 116602,
+   "file_name": "demo-2.mp4",
+   "thumbnail": "video_files/video_2@11-09-2026_10-31-00.mp4_thumb.jpg",
+   "thumbnail_file_size": 7012,
+   "media_type": "video_file",
+   "mime_type": "video/mp4",
+   "duration_seconds": 3,
+   "width": 640,
+   "height": 360
+  },
+  {
+   "id": 49,
+   "type": "message",
+   "date": "2026-09-11T11:14:00",
+   "date_unixtime": "1789114440",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "type": "message",
+   "date": "2026-09-11T12:24:00",
+   "date_unixtime": "1789118640",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "type": "message",
+   "date": "2026-09-11T12:49:00",
+   "date_unixtime": "1789120140",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "type": "message",
+   "date": "2026-09-12T12:44:00",
+   "date_unixtime": "1789206240",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Готово",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Готово"
+    }
+   ],
+   "reply_to_message_id": 50
+  },
+  {
+   "id": 53,
+   "type": "service",
+   "date": "2026-09-12T12:45:00",
+   "date_unixtime": "1789206300",
+   "actor": "Анна Ветрова",
+   "actor_id": "user1000001",
+   "action": "pin_message",
+   "message_id": 52,
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 54,
+   "type": "message",
+   "date": "2026-09-12T13:17:00",
+   "date_unixtime": "1789208220",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Я тоже за",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я тоже за"
+    }
+   ],
+   "reply_to_message_id": 52
+  },
+  {
+   "id": 55,
+   "type": "message",
+   "date": "2026-09-12T14:49:00",
+   "date_unixtime": "1789213740",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_1@12-09-2026_14-49-00.ogg",
+   "file_size": 8757,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 4
+  },
+  {
+   "id": 56,
+   "type": "message",
+   "date": "2026-09-12T15:19:00",
+   "date_unixtime": "1789215540",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 55,
+   "edited": "2026-09-12T15:39:00",
+   "edited_unixtime": "1789216140"
+  },
+  {
+   "id": 57,
+   "type": "message",
+   "date": "2026-09-13T12:14:00",
+   "date_unixtime": "1789290840",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "type": "message",
+   "date": "2026-09-13T12:32:00",
+   "date_unixtime": "1789291920",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "edited": "2026-09-13T12:33:00",
+   "edited_unixtime": "1789292520",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "type": "message",
+   "date": "2026-09-13T14:00:00",
+   "date_unixtime": "1789297200",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "type": "message",
+   "date": "2026-09-13T15:24:00",
+   "date_unixtime": "1789302240",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "type": "message",
+   "date": "2026-09-13T15:33:00",
+   "date_unixtime": "1789302780",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ],
+   "forwarded_from": "Деканат ФИТ"
+  },
+  {
+   "id": 62,
+   "type": "message",
+   "date": "2026-09-13T16:19:00",
+   "date_unixtime": "1789305540",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "type": "message",
+   "date": "2026-09-13T17:27:00",
+   "date_unixtime": "1789309620",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "type": "message",
+   "date": "2026-09-13T17:45:00",
+   "date_unixtime": "1789310700",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "type": "message",
+   "date": "2026-09-13T18:42:00",
+   "date_unixtime": "1789314120",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ],
+   "edited": "2026-09-13T19:01:00",
+   "edited_unixtime": "1789314720",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "type": "message",
+   "date": "2026-09-14T11:38:00",
+   "date_unixtime": "1789375080",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "type": "message",
+   "date": "2026-09-14T13:13:00",
+   "date_unixtime": "1789380780",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_2@14-09-2026_13-13-00.ogg",
+   "file_size": 17876,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 7
+  },
+  {
+   "id": 68,
+   "type": "message",
+   "date": "2026-09-14T14:07:00",
+   "date_unixtime": "1789384020",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "type": "message",
+   "date": "2026-09-14T15:33:00",
+   "date_unixtime": "1789389180",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Держите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Держите"
+    }
+   ],
+   "file": "files/Таблица задач.csv",
+   "file_name": "Таблица задач.csv",
+   "file_size": 325,
+   "mime_type": "text/csv"
+  },
+  {
+   "id": 70,
+   "type": "message",
+   "date": "2026-09-14T15:52:00",
+   "date_unixtime": "1789390320",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "edited": "2026-09-14T16:22:00",
+   "edited_unixtime": "1789390920"
+  },
+  {
+   "id": 71,
+   "type": "message",
+   "date": "2026-09-14T16:13:00",
+   "date_unixtime": "1789391580",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "type": "message",
+   "date": "2026-09-14T16:31:00",
+   "date_unixtime": "1789392660",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Напоминаю: в среду консультация в 16:30",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Напоминаю: в среду консультация в 16:30"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "type": "message",
+   "date": "2026-09-14T17:35:00",
+   "date_unixtime": "1789396500",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_3@14-09-2026_17-35-00.ogg",
+   "file_size": 11844,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 6
+  },
+  {
+   "id": 74,
+   "type": "message",
+   "date": "2026-09-16T11:57:00",
+   "date_unixtime": "1789549020",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Переименовал ветку, не забудьте сделать pull",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Переименовал ветку, не забудьте сделать pull"
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "type": "message",
+   "date": "2026-09-16T13:11:00",
+   "date_unixtime": "1789553460",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Запись показа приложения",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запись показа приложения"
+    }
+   ],
+   "file": "video_files/video_3@16-09-2026_13-11-00.mp4",
+   "file_size": 116602,
+   "file_name": "demo-3.mp4",
+   "thumbnail": "video_files/video_3@16-09-2026_13-11-00.mp4_thumb.jpg",
+   "thumbnail_file_size": 7012,
+   "media_type": "video_file",
+   "mime_type": "video/mp4",
+   "duration_seconds": 3,
+   "width": 640,
+   "height": 360
+  },
+  {
+   "id": 76,
+   "type": "message",
+   "date": "2026-09-16T14:05:00",
+   "date_unixtime": "1789556700",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "type": "message",
+   "date": "2026-09-16T15:35:00",
+   "date_unixtime": "1789562100",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Готово",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Готово"
+    }
+   ],
+   "reply_to_message_id": 73
+  },
+  {
+   "id": 78,
+   "type": "message",
+   "date": "2026-09-16T16:01:00",
+   "date_unixtime": "1789563660",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 79,
+   "type": "message",
+   "date": "2026-09-16T16:49:00",
+   "date_unixtime": "1789566540",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 78
+  },
+  {
+   "id": 80,
+   "type": "message",
+   "date": "2026-09-17T12:50:00",
+   "date_unixtime": "1789638600",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "type": "message",
+   "date": "2026-09-17T13:59:00",
+   "date_unixtime": "1789642740",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "type": "message",
+   "date": "2026-09-17T14:08:00",
+   "date_unixtime": "1789643280",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "",
+   "text_entities": [],
+   "photo": "photos/photo_3@17-09-2026_14-08-00.jpg",
+   "photo_file_size": 17074,
+   "width": 960,
+   "height": 720
+  },
+  {
+   "id": 83,
+   "type": "message",
+   "date": "2026-09-17T15:32:00",
+   "date_unixtime": "1789648320",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 82,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "type": "message",
+   "date": "2026-09-17T16:15:00",
+   "date_unixtime": "1789650900",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "type": "message",
+   "date": "2026-09-17T17:38:00",
+   "date_unixtime": "1789655880",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "type": "message",
+   "date": "2026-09-18T12:32:00",
+   "date_unixtime": "1789723920",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 87,
+   "type": "message",
+   "date": "2026-09-18T13:04:00",
+   "date_unixtime": "1789725840",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "type": "message",
+   "date": "2026-09-19T11:03:00",
+   "date_unixtime": "1789804980",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 82
+  },
+  {
+   "id": 89,
+   "type": "message",
+   "date": "2026-09-19T12:00:00",
+   "date_unixtime": "1789808400",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "",
+   "text_entities": [],
+   "photo": "photos/photo_4@19-09-2026_12-00-00.jpg",
+   "photo_file_size": 16674,
+   "width": 960,
+   "height": 720,
+   "edited": "2026-09-19T12:09:00",
+   "edited_unixtime": "1789809000",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "type": "message",
+   "date": "2026-09-19T12:39:00",
+   "date_unixtime": "1789810740",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ],
+   "edited": "2026-09-19T12:41:00",
+   "edited_unixtime": "1789811340"
+  },
+  {
+   "id": 91,
+   "type": "message",
+   "date": "2026-09-20T10:25:00",
+   "date_unixtime": "1789889100",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "type": "message",
+   "date": "2026-09-20T11:48:00",
+   "date_unixtime": "1789894080",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_4@20-09-2026_11-48-00.ogg",
+   "file_size": 12597,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 5
+  },
+  {
+   "id": 93,
+   "type": "message",
+   "date": "2026-09-21T11:46:00",
+   "date_unixtime": "1789980360",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "type": "message",
+   "date": "2026-09-21T12:49:00",
+   "date_unixtime": "1789984140",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "type": "message",
+   "date": "2026-09-21T14:16:00",
+   "date_unixtime": "1789989360",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Да, согласен",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Да, согласен"
+    }
+   ],
+   "reply_to_message_id": 93
+  },
+  {
+   "id": 96,
+   "type": "message",
+   "date": "2026-09-21T15:16:00",
+   "date_unixtime": "1789992960",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кто возьмёт введение? Я могу взять обзор аналогов.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто возьмёт введение? Я могу взять обзор аналогов."
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "type": "message",
+   "date": "2026-09-21T16:43:00",
+   "date_unixtime": "1789998180",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "+1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "+1"
+    }
+   ],
+   "reply_to_message_id": 94,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "type": "message",
+   "date": "2026-09-21T17:39:00",
+   "date_unixtime": "1790001540",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "type": "message",
+   "date": "2026-09-23T12:50:00",
+   "date_unixtime": "1790157000",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "type": "message",
+   "date": "2026-09-23T14:19:00",
+   "date_unixtime": "1790162340",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "type": "message",
+   "date": "2026-09-23T14:29:00",
+   "date_unixtime": "1790162940",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_5@23-09-2026_14-29-00.ogg",
+   "file_size": 10949,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 4
+  },
+  {
+   "id": 102,
+   "type": "message",
+   "date": "2026-09-23T15:47:00",
+   "date_unixtime": "1790167620",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Готово",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Готово"
+    }
+   ],
+   "reply_to_message_id": 100,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "type": "message",
+   "date": "2026-09-23T16:44:00",
+   "date_unixtime": "1790171040",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "type": "message",
+   "date": "2026-09-23T17:47:00",
+   "date_unixtime": "1790174820",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "type": "message",
+   "date": "2026-09-23T18:53:00",
+   "date_unixtime": "1790178780",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "type": "message",
+   "date": "2026-09-24T11:07:00",
+   "date_unixtime": "1790237220",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "type": "message",
+   "date": "2026-09-24T11:25:00",
+   "date_unixtime": "1790238300",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "type": "message",
+   "date": "2026-09-24T11:54:00",
+   "date_unixtime": "1790240040",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "edited": "2026-09-24T12:11:00",
+   "edited_unixtime": "1790240640",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "type": "message",
+   "date": "2026-09-24T12:18:00",
+   "date_unixtime": "1790241480",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Кто возьмёт введение? Я могу взять обзор аналогов.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто возьмёт введение? Я могу взять обзор аналогов."
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "type": "message",
+   "date": "2026-09-24T12:25:00",
+   "date_unixtime": "1790241900",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "+1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "+1"
+    }
+   ],
+   "reply_to_message_id": 105
+  },
+  {
+   "id": 111,
+   "type": "message",
+   "date": "2026-09-24T12:49:00",
+   "date_unixtime": "1790243340",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ],
+   "forwarded_from": "Деканат ФИТ"
+  },
+  {
+   "id": 112,
+   "type": "message",
+   "date": "2026-09-25T11:04:00",
+   "date_unixtime": "1790323440",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ],
+   "edited": "2026-09-25T11:34:00",
+   "edited_unixtime": "1790324040"
+  },
+  {
+   "id": 113,
+   "type": "message",
+   "date": "2026-09-25T11:54:00",
+   "date_unixtime": "1790326440",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Давай после пар",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давай после пар"
+    }
+   ],
+   "reply_to_message_id": 108
+  },
+  {
+   "id": 114,
+   "type": "message",
+   "date": "2026-09-25T13:08:00",
+   "date_unixtime": "1790330880",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "type": "message",
+   "date": "2026-09-25T13:46:00",
+   "date_unixtime": "1790333160",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "type": "message",
+   "date": "2026-09-25T14:32:00",
+   "date_unixtime": "1790335920",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "type": "message",
+   "date": "2026-09-25T15:51:00",
+   "date_unixtime": "1790340660",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ],
+   "edited": "2026-09-25T16:13:00",
+   "edited_unixtime": "1790341260"
+  },
+  {
+   "id": 118,
+   "type": "message",
+   "date": "2026-09-25T15:56:00",
+   "date_unixtime": "1790340960",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Доска после консультации",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Доска после консультации"
+    }
+   ],
+   "photo": "photos/photo_5@25-09-2026_15-56-00.jpg",
+   "photo_file_size": 17057,
+   "width": 960,
+   "height": 720,
+   "media_spoiler": true
+  },
+  {
+   "id": 119,
+   "type": "message",
+   "date": "2026-09-25T16:05:00",
+   "date_unixtime": "1790341500",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кто возьмёт введение? Я могу взять обзор аналогов.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто возьмёт введение? Я могу взять обзор аналогов."
+    }
+   ]
+  },
+  {
+   "id": 120,
+   "type": "message",
+   "date": "2026-09-26T12:38:00",
+   "date_unixtime": "1790415480",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "",
+   "text_entities": [],
+   "file": "round_video_messages/file_2@26-09-2026_12-38-00.mp4",
+   "file_size": 40279,
+   "thumbnail": "round_video_messages/file_2@26-09-2026_12-38-00.mp4_thumb.jpg",
+   "thumbnail_file_size": 10673,
+   "media_type": "video_message",
+   "mime_type": "video/mp4",
+   "duration_seconds": 2,
+   "width": 240,
+   "height": 240
+  },
+  {
+   "id": 121,
+   "type": "message",
+   "date": "2026-09-26T12:51:00",
+   "date_unixtime": "1790416260",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Давай после пар",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давай после пар"
+    }
+   ],
+   "reply_to_message_id": 120
+  },
+  {
+   "id": 122,
+   "type": "message",
+   "date": "2026-09-26T13:34:00",
+   "date_unixtime": "1790418840",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 123,
+   "type": "message",
+   "date": "2026-09-26T13:49:00",
+   "date_unixtime": "1790419740",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Нужно ещё раз прогнать тесты перед показом",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нужно ещё раз прогнать тесты перед показом"
+    }
+   ]
+  },
+  {
+   "id": 124,
+   "type": "message",
+   "date": "2026-09-26T15:05:00",
+   "date_unixtime": "1790424300",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 125,
+   "type": "message",
+   "date": "2026-09-26T16:37:00",
+   "date_unixtime": "1790429820",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Спасибо!",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Спасибо!"
+    }
+   ],
+   "reply_to_message_id": 122
+  },
+  {
+   "id": 126,
+   "type": "message",
+   "date": "2026-09-26T16:55:00",
+   "date_unixtime": "1790430900",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Кто возьмёт введение? Я могу взять обзор аналогов.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто возьмёт введение? Я могу взять обзор аналогов."
+    }
+   ]
+  },
+  {
+   "id": 127,
+   "type": "message",
+   "date": "2026-09-27T11:41:00",
+   "date_unixtime": "1790498460",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 128,
+   "type": "message",
+   "date": "2026-09-27T12:18:00",
+   "date_unixtime": "1790500680",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сейчас проверю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сейчас проверю"
+    }
+   ],
+   "reply_to_message_id": 127,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 129,
+   "type": "message",
+   "date": "2026-09-27T12:56:00",
+   "date_unixtime": "1790502960",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Кто возьмёт введение? Я могу взять обзор аналогов.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто возьмёт введение? Я могу взять обзор аналогов."
+    }
+   ]
+  },
+  {
+   "id": 130,
+   "type": "message",
+   "date": "2026-09-27T13:43:00",
+   "date_unixtime": "1790505780",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 131,
+   "type": "message",
+   "date": "2026-09-27T15:06:00",
+   "date_unixtime": "1790510760",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 130
+  },
+  {
+   "id": 132,
+   "type": "message",
+   "date": "2026-09-27T16:20:00",
+   "date_unixtime": "1790515200",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ],
+   "edited": "2026-09-27T16:23:00",
+   "edited_unixtime": "1790515800"
+  },
+  {
+   "id": 133,
+   "type": "message",
+   "date": "2026-09-27T17:40:00",
+   "date_unixtime": "1790520000",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 134,
+   "type": "message",
+   "date": "2026-09-27T17:54:00",
+   "date_unixtime": "1790520840",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 135,
+   "type": "message",
+   "date": "2026-09-28T12:58:00",
+   "date_unixtime": "1790589480",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Вот так выглядит экран",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Вот так выглядит экран"
+    }
+   ],
+   "photo": "photos/photo_6@28-09-2026_12-58-00.jpg",
+   "photo_file_size": 19462,
+   "width": 960,
+   "height": 720,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 136,
+   "type": "message",
+   "date": "2026-09-28T14:25:00",
+   "date_unixtime": "1790594700",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Сейчас проверю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сейчас проверю"
+    }
+   ],
+   "reply_to_message_id": 132
+  },
+  {
+   "id": 137,
+   "type": "message",
+   "date": "2026-09-28T16:00:00",
+   "date_unixtime": "1790600400",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ]
+  },
+  {
+   "id": 138,
+   "type": "message",
+   "date": "2026-09-28T16:42:00",
+   "date_unixtime": "1790602920",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🎉"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 139,
+   "type": "message",
+   "date": "2026-09-28T18:14:00",
+   "date_unixtime": "1790608440",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Нужно ещё раз прогнать тесты перед показом",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нужно ещё раз прогнать тесты перед показом"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🎉"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 140,
+   "type": "message",
+   "date": "2026-09-28T19:01:00",
+   "date_unixtime": "1790611260",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ]
+  },
+  {
+   "id": 141,
+   "type": "message",
+   "date": "2026-09-29T12:16:00",
+   "date_unixtime": "1790673360",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?"
+    }
+   ]
+  },
+  {
+   "id": 142,
+   "type": "message",
+   "date": "2026-09-29T12:53:00",
+   "date_unixtime": "1790675580",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "type": "message",
+   "date": "2026-09-29T13:35:00",
+   "date_unixtime": "1790678100",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Я тоже за",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я тоже за"
+    }
+   ],
+   "reply_to_message_id": 137,
+   "edited": "2026-09-29T14:01:00",
+   "edited_unixtime": "1790678700"
+  },
+  {
+   "id": 144,
+   "type": "message",
+   "date": "2026-09-29T15:07:00",
+   "date_unixtime": "1790683620",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 145,
+   "type": "message",
+   "date": "2026-09-29T15:13:00",
+   "date_unixtime": "1790683980",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Переименовал ветку, не забудьте сделать pull",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Переименовал ветку, не забудьте сделать pull"
+    }
+   ]
+  },
+  {
+   "id": 146,
+   "type": "message",
+   "date": "2026-09-29T15:44:00",
+   "date_unixtime": "1790685840",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?"
+    }
+   ]
+  },
+  {
+   "id": 147,
+   "type": "message",
+   "date": "2026-09-29T16:47:00",
+   "date_unixtime": "1790689620",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Переименовал ветку, не забудьте сделать pull",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Переименовал ветку, не забудьте сделать pull"
+    }
+   ]
+  },
+  {
+   "id": 148,
+   "type": "message",
+   "date": "2026-09-30T09:58:00",
+   "date_unixtime": "1790751480",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 149,
+   "type": "message",
+   "date": "2026-09-30T11:01:00",
+   "date_unixtime": "1790755260",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Отлично 👍",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отлично 👍"
+    }
+   ],
+   "reply_to_message_id": 143,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 150,
+   "type": "message",
+   "date": "2026-09-30T12:17:00",
+   "date_unixtime": "1790759820",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 151,
+   "type": "message",
+   "date": "2026-09-30T13:12:00",
+   "date_unixtime": "1790763120",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 152,
+   "type": "message",
+   "date": "2026-09-30T14:20:00",
+   "date_unixtime": "1790767200",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 153,
+   "type": "message",
+   "date": "2026-09-30T15:07:00",
+   "date_unixtime": "1790770020",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 154,
+   "type": "message",
+   "date": "2026-09-30T15:19:00",
+   "date_unixtime": "1790770740",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 155,
+   "type": "message",
+   "date": "2026-10-01T11:24:00",
+   "date_unixtime": "1790843040",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "",
+   "text_entities": [],
+   "poll": {
+    "question": "Когда встречаемся готовить защиту?",
+    "closed": true,
+    "total_voters": 6,
+    "answers": [
+     {
+      "text": "Вторник",
+      "voters": 1,
+      "chosen": false
+     },
+     {
+      "text": "Среда",
+      "voters": 4,
+      "chosen": true
+     },
+     {
+      "text": "Четверг",
+      "voters": 1,
+      "chosen": false
+     }
+    ]
+   },
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 156,
+   "type": "message",
+   "date": "2026-10-01T12:42:00",
+   "date_unixtime": "1790847720",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сейчас проверю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сейчас проверю"
+    }
+   ],
+   "reply_to_message_id": 153
+  },
+  {
+   "id": 157,
+   "type": "message",
+   "date": "2026-10-01T13:20:00",
+   "date_unixtime": "1790850000",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 153
+  },
+  {
+   "id": 158,
+   "type": "message",
+   "date": "2026-10-01T14:26:00",
+   "date_unixtime": "1790853960",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 159,
+   "type": "message",
+   "date": "2026-10-01T15:18:00",
+   "date_unixtime": "1790857080",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Вот так выглядит экран",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Вот так выглядит экран"
+    }
+   ],
+   "photo": "photos/photo_7@01-10-2026_15-18-00.jpg",
+   "photo_file_size": 16149,
+   "width": 960,
+   "height": 720
+  },
+  {
+   "id": 160,
+   "type": "message",
+   "date": "2026-10-01T16:10:00",
+   "date_unixtime": "1790860200",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 161,
+   "type": "message",
+   "date": "2026-10-01T17:25:00",
+   "date_unixtime": "1790864700",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ],
+   "edited": "2026-10-01T17:51:00",
+   "edited_unixtime": "1790865300"
+  },
+  {
+   "id": 162,
+   "type": "message",
+   "date": "2026-10-02T12:58:00",
+   "date_unixtime": "1790935080",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Отлично 👍",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отлично 👍"
+    }
+   ],
+   "reply_to_message_id": 158
+  },
+  {
+   "id": 163,
+   "type": "message",
+   "date": "2026-10-02T13:02:00",
+   "date_unixtime": "1790935320",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 164,
+   "type": "message",
+   "date": "2026-10-02T13:20:00",
+   "date_unixtime": "1790936400",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ],
+   "edited": "2026-10-02T13:26:00",
+   "edited_unixtime": "1790937000",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🎉"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 165,
+   "type": "message",
+   "date": "2026-10-02T14:06:00",
+   "date_unixtime": "1790939160",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 166,
+   "type": "message",
+   "date": "2026-10-04T11:38:00",
+   "date_unixtime": "1791103080",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "type": "message",
+   "date": "2026-10-04T11:48:00",
+   "date_unixtime": "1791103680",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ]
+  },
+  {
+   "id": 168,
+   "type": "message",
+   "date": "2026-10-04T12:17:00",
+   "date_unixtime": "1791105420",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  },
+  {
+   "id": 169,
+   "type": "message",
+   "date": "2026-10-04T12:21:00",
+   "date_unixtime": "1791105660",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 170,
+   "type": "message",
+   "date": "2026-10-05T11:32:00",
+   "date_unixtime": "1791189120",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_6@05-10-2026_11-32-00.ogg",
+   "file_size": 13214,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 6
+  },
+  {
+   "id": 171,
+   "type": "message",
+   "date": "2026-10-05T12:10:00",
+   "date_unixtime": "1791191400",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 172,
+   "type": "message",
+   "date": "2026-10-05T12:56:00",
+   "date_unixtime": "1791194160",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 173,
+   "type": "message",
+   "date": "2026-10-05T14:02:00",
+   "date_unixtime": "1791198120",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Не, у меня всё работает",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Не, у меня всё работает"
+    }
+   ],
+   "reply_to_message_id": 171
+  },
+  {
+   "id": 174,
+   "type": "message",
+   "date": "2026-10-05T14:17:00",
+   "date_unixtime": "1791199020",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 170,
+   "edited": "2026-10-05T14:20:00",
+   "edited_unixtime": "1791199620",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 175,
+   "type": "message",
+   "date": "2026-10-06T12:11:00",
+   "date_unixtime": "1791277860",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "+1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "+1"
+    }
+   ],
+   "reply_to_message_id": 173,
+   "edited": "2026-10-06T12:28:00",
+   "edited_unixtime": "1791278460"
+  },
+  {
+   "id": 176,
+   "type": "message",
+   "date": "2026-10-06T12:57:00",
+   "date_unixtime": "1791280620",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "",
+   "text_entities": [],
+   "file": "stickers/sticker (4).webp",
+   "file_size": 3898,
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "width": 512,
+   "height": 512,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "type": "message",
+   "date": "2026-10-06T13:00:00",
+   "date_unixtime": "1791280800",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "edited": "2026-10-06T13:25:00",
+   "edited_unixtime": "1791281400"
+  },
+  {
+   "id": 178,
+   "type": "message",
+   "date": "2026-10-06T13:01:00",
+   "date_unixtime": "1791280860",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "",
+   "text_entities": [],
+   "photo": "photos/photo_8@06-10-2026_13-01-00.jpg",
+   "photo_file_size": 16362,
+   "width": 960,
+   "height": 720,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 179,
+   "type": "message",
+   "date": "2026-10-06T13:52:00",
+   "date_unixtime": "1791283920",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Да, согласен",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Да, согласен"
+    }
+   ],
+   "reply_to_message_id": 173,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 180,
+   "type": "message",
+   "date": "2026-10-06T14:30:00",
+   "date_unixtime": "1791286200",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 181,
+   "type": "message",
+   "date": "2026-10-06T15:38:00",
+   "date_unixtime": "1791290280",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_7@06-10-2026_15-38-00.ogg",
+   "file_size": 8704,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 4,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 182,
+   "type": "message",
+   "date": "2026-10-06T16:32:00",
+   "date_unixtime": "1791293520",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 183,
+   "type": "message",
+   "date": "2026-10-07T11:10:00",
+   "date_unixtime": "1791360600",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 184,
+   "type": "message",
+   "date": "2026-10-07T11:41:00",
+   "date_unixtime": "1791362460",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ],
+   "edited": "2026-10-07T11:53:00",
+   "edited_unixtime": "1791363060",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 185,
+   "type": "message",
+   "date": "2026-10-08T10:23:00",
+   "date_unixtime": "1791444180",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 186,
+   "type": "message",
+   "date": "2026-10-08T10:35:00",
+   "date_unixtime": "1791444900",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "",
+   "text_entities": [],
+   "file": "voice_messages/audio_8@08-10-2026_10-35-00.ogg",
+   "file_size": 6663,
+   "media_type": "voice_message",
+   "mime_type": "audio/ogg",
+   "duration_seconds": 3,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 187,
+   "type": "message",
+   "date": "2026-10-08T11:09:00",
+   "date_unixtime": "1791446940",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Кто возьмёт введение? Я могу взять обзор аналогов.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто возьмёт введение? Я могу взять обзор аналогов."
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 188,
+   "type": "message",
+   "date": "2026-10-08T11:20:00",
+   "date_unixtime": "1791447600",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Давай после пар",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давай после пар"
+    }
+   ],
+   "reply_to_message_id": 183
+  },
+  {
+   "id": 189,
+   "type": "message",
+   "date": "2026-10-08T11:46:00",
+   "date_unixtime": "1791449160",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Напоминаю: в среду консультация в 16:30",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Напоминаю: в среду консультация в 16:30"
+    }
+   ]
+  },
+  {
+   "id": 190,
+   "type": "message",
+   "date": "2026-10-08T12:28:00",
+   "date_unixtime": "1791451680",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 191,
+   "type": "message",
+   "date": "2026-10-08T12:32:00",
+   "date_unixtime": "1791451920",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 192,
+   "type": "message",
+   "date": "2026-10-08T14:01:00",
+   "date_unixtime": "1791457260",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 193,
+   "type": "message",
+   "date": "2026-10-09T10:57:00",
+   "date_unixtime": "1791532620",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ]
+  },
+  {
+   "id": 194,
+   "type": "message",
+   "date": "2026-10-09T11:55:00",
+   "date_unixtime": "1791536100",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ]
+  },
+  {
+   "id": 195,
+   "type": "message",
+   "date": "2026-10-11T11:52:00",
+   "date_unixtime": "1791708720",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ],
+   "edited": "2026-10-11T12:03:00",
+   "edited_unixtime": "1791709320"
+  },
+  {
+   "id": 196,
+   "type": "message",
+   "date": "2026-10-11T12:29:00",
+   "date_unixtime": "1791710940",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?"
+    }
+   ]
+  },
+  {
+   "id": 197,
+   "type": "message",
+   "date": "2026-10-11T13:39:00",
+   "date_unixtime": "1791715140",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ],
+   "edited": "2026-10-11T13:54:00",
+   "edited_unixtime": "1791715740",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 198,
+   "type": "message",
+   "date": "2026-10-12T12:45:00",
+   "date_unixtime": "1791798300",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "",
+   "text_entities": [],
+   "file": "stickers/sticker (5).webp",
+   "file_size": 4406,
+   "media_type": "sticker",
+   "sticker_emoji": "😀",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "id": 199,
+   "type": "message",
+   "date": "2026-10-12T13:46:00",
+   "date_unixtime": "1791801960",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 198,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 200,
+   "type": "message",
+   "date": "2026-10-12T14:48:00",
+   "date_unixtime": "1791805680",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 199
+  },
+  {
+   "id": 201,
+   "type": "message",
+   "date": "2026-10-12T15:48:00",
+   "date_unixtime": "1791809280",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "",
+   "text_entities": [],
+   "photo": "photos/photo_9@12-10-2026_15-48-00.jpg",
+   "photo_file_size": 16490,
+   "width": 960,
+   "height": 720
+  },
+  {
+   "id": 202,
+   "type": "message",
+   "date": "2026-10-12T16:20:00",
+   "date_unixtime": "1791811200",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Переименовал ветку, не забудьте сделать pull",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Переименовал ветку, не забудьте сделать pull"
+    }
+   ]
+  },
+  {
+   "id": 203,
+   "type": "message",
+   "date": "2026-10-12T17:53:00",
+   "date_unixtime": "1791816780",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?"
+    }
+   ],
+   "edited": "2026-10-12T18:09:00",
+   "edited_unixtime": "1791817380"
+  },
+  {
+   "id": 204,
+   "type": "message",
+   "date": "2026-10-12T18:52:00",
+   "date_unixtime": "1791820320",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 205,
+   "type": "message",
+   "date": "2026-10-13T12:54:00",
+   "date_unixtime": "1791885240",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Вот так выглядит экран",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Вот так выглядит экран"
+    }
+   ],
+   "photo": "photos/photo_10@13-10-2026_12-54-00.jpg",
+   "photo_file_size": 17476,
+   "width": 960,
+   "height": 720
+  },
+  {
+   "id": 206,
+   "type": "message",
+   "date": "2026-10-13T13:03:00",
+   "date_unixtime": "1791885780",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "+1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "+1"
+    }
+   ],
+   "reply_to_message_id": 200
+  },
+  {
+   "id": 207,
+   "type": "message",
+   "date": "2026-10-13T13:33:00",
+   "date_unixtime": "1791887580",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 208,
+   "type": "message",
+   "date": "2026-10-14T11:35:00",
+   "date_unixtime": "1791966900",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 209,
+   "type": "message",
+   "date": "2026-10-14T12:43:00",
+   "date_unixtime": "1791970980",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🎉"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 210,
+   "type": "message",
+   "date": "2026-10-14T12:57:00",
+   "date_unixtime": "1791971820",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 211,
+   "type": "message",
+   "date": "2026-10-14T13:20:00",
+   "date_unixtime": "1791973200",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 212,
+   "type": "message",
+   "date": "2026-10-15T10:45:00",
+   "date_unixtime": "1792050300",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Напоминаю: в среду консультация в 16:30",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Напоминаю: в среду консультация в 16:30"
+    }
+   ],
+   "edited": "2026-10-15T10:56:00",
+   "edited_unixtime": "1792050900"
+  },
+  {
+   "id": 213,
+   "type": "message",
+   "date": "2026-10-15T11:09:00",
+   "date_unixtime": "1792051740",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🎉"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 214,
+   "type": "message",
+   "date": "2026-10-15T11:16:00",
+   "date_unixtime": "1792052160",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Доска после консультации",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Доска после консультации"
+    }
+   ],
+   "photo": "photos/photo_11@15-10-2026_11-16-00.jpg",
+   "photo_file_size": 17016,
+   "width": 960,
+   "height": 720
+  },
+  {
+   "id": 215,
+   "type": "message",
+   "date": "2026-10-15T12:11:00",
+   "date_unixtime": "1792055460",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 214,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 216,
+   "type": "message",
+   "date": "2026-10-15T12:51:00",
+   "date_unixtime": "1792057860",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 217,
+   "type": "message",
+   "date": "2026-10-15T14:20:00",
+   "date_unixtime": "1792063200",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Отлично 👍",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отлично 👍"
+    }
+   ],
+   "reply_to_message_id": 213
+  },
+  {
+   "id": 218,
+   "type": "message",
+   "date": "2026-10-15T15:26:00",
+   "date_unixtime": "1792067160",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Доска после консультации",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Доска после консультации"
+    }
+   ],
+   "photo": "photos/photo_12@15-10-2026_15-26-00.jpg",
+   "photo_file_size": 16975,
+   "width": 960,
+   "height": 720
+  },
+  {
+   "id": 219,
+   "type": "service",
+   "date": "2026-10-16T10:18:00",
+   "date_unixtime": "1792135080",
+   "actor": "Анна Ветрова",
+   "actor_id": "user1000001",
+   "action": "edit_group_title",
+   "title": "Курсовой проект · защита",
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 220,
+   "type": "message",
+   "date": "2026-10-16T10:23:00",
+   "date_unixtime": "1792135380",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "",
+   "text_entities": [],
+   "location_information": {
+    "latitude": 55.7816,
+    "longitude": 37.7111
+   },
+   "place_name": "Корпус на Большой Семёновской",
+   "address": "Большая Семёновская ул., 38"
+  },
+  {
+   "id": 221,
+   "type": "message",
+   "date": "2026-10-16T10:28:00",
+   "date_unixtime": "1792135680",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "",
+   "text_entities": [],
+   "contact_information": {
+    "first_name": "Староста",
+    "last_name": "Группы",
+    "phone_number": "+7 900 000-00-01"
+   }
+  },
+  {
+   "id": 222,
+   "type": "message",
+   "date": "2026-10-16T10:33:00",
+   "date_unixtime": "1792135980",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "",
+   "text_entities": [],
+   "file": "(File exceeds maximum size. Change data exporting settings to download.)",
+   "file_size": 210000000,
+   "file_name": "Запись консультации.mp4",
+   "thumbnail": "(File exceeds maximum size. Change data exporting settings to download.)",
+   "media_type": "video_file",
+   "mime_type": "video/mp4",
+   "duration_seconds": 4210,
+   "width": 1280,
+   "height": 720,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 223,
+   "type": "message",
+   "date": "2026-10-16T11:44:00",
+   "date_unixtime": "1792140240",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "type": "message",
+   "date": "2026-10-16T11:50:00",
+   "date_unixtime": "1792140600",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 225,
+   "type": "message",
+   "date": "2026-10-16T13:03:00",
+   "date_unixtime": "1792144980",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "forwarded_from": "Новости факультета",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 226,
+   "type": "message",
+   "date": "2026-10-16T13:16:00",
+   "date_unixtime": "1792145760",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "",
+   "text_entities": [],
+   "file": "stickers/sticker (6).webp",
+   "file_size": 5264,
+   "media_type": "sticker",
+   "sticker_emoji": "👍",
+   "width": 512,
+   "height": 512,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 227,
+   "type": "message",
+   "date": "2026-10-16T13:28:00",
+   "date_unixtime": "1792146480",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "edited": "2026-10-16T13:38:00",
+   "edited_unixtime": "1792147080"
+  },
+  {
+   "id": 228,
+   "type": "message",
+   "date": "2026-10-16T14:28:00",
+   "date_unixtime": "1792150080",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 229,
+   "type": "message",
+   "date": "2026-10-16T15:20:00",
+   "date_unixtime": "1792153200",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 230,
+   "type": "message",
+   "date": "2026-10-17T09:39:00",
+   "date_unixtime": "1792219140",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Доска после консультации",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Доска после консультации"
+    }
+   ],
+   "photo": "photos/photo_13@17-10-2026_09-39-00.jpg",
+   "photo_file_size": 16044,
+   "width": 960,
+   "height": 720,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 231,
+   "type": "message",
+   "date": "2026-10-17T10:48:00",
+   "date_unixtime": "1792223280",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 232,
+   "type": "message",
+   "date": "2026-10-17T12:11:00",
+   "date_unixtime": "1792228260",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 233,
+   "type": "message",
+   "date": "2026-10-19T11:07:00",
+   "date_unixtime": "1792397220",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 234,
+   "type": "message",
+   "date": "2026-10-19T12:42:00",
+   "date_unixtime": "1792402920",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 230
+  },
+  {
+   "id": 235,
+   "type": "message",
+   "date": "2026-10-19T13:26:00",
+   "date_unixtime": "1792405560",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 236,
+   "type": "message",
+   "date": "2026-10-20T09:54:00",
+   "date_unixtime": "1792479240",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Вот так выглядит экран",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Вот так выглядит экран"
+    }
+   ],
+   "photo": "photos/photo_14@20-10-2026_09-54-00.jpg",
+   "photo_file_size": 17198,
+   "width": 960,
+   "height": 720
+  },
+  {
+   "id": 237,
+   "type": "message",
+   "date": "2026-10-20T10:47:00",
+   "date_unixtime": "1792482420",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Готово",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Готово"
+    }
+   ],
+   "reply_to_message_id": 236,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 238,
+   "type": "message",
+   "date": "2026-10-20T11:34:00",
+   "date_unixtime": "1792485240",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ]
+  },
+  {
+   "id": 239,
+   "type": "message",
+   "date": "2026-10-20T12:44:00",
+   "date_unixtime": "1792489440",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 240,
+   "type": "message",
+   "date": "2026-10-20T14:04:00",
+   "date_unixtime": "1792494240",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 241,
+   "type": "message",
+   "date": "2026-10-20T15:22:00",
+   "date_unixtime": "1792498920",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 242,
+   "type": "message",
+   "date": "2026-10-23T12:09:00",
+   "date_unixtime": "1792746540",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 243,
+   "type": "message",
+   "date": "2026-10-23T13:11:00",
+   "date_unixtime": "1792750260",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 244,
+   "type": "message",
+   "date": "2026-10-24T12:39:00",
+   "date_unixtime": "1792834740",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ]
+  },
+  {
+   "id": 245,
+   "type": "message",
+   "date": "2026-10-24T14:10:00",
+   "date_unixtime": "1792840200",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ]
+  },
+  {
+   "id": 246,
+   "type": "message",
+   "date": "2026-10-26T11:57:00",
+   "date_unixtime": "1793005020",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ]
+  },
+  {
+   "id": 247,
+   "type": "message",
+   "date": "2026-10-26T12:59:00",
+   "date_unixtime": "1793008740",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 242
+  },
+  {
+   "id": 248,
+   "type": "message",
+   "date": "2026-10-26T13:23:00",
+   "date_unixtime": "1793010180",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 244
+  },
+  {
+   "id": 249,
+   "type": "message",
+   "date": "2026-10-26T14:24:00",
+   "date_unixtime": "1793013840",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 250,
+   "type": "message",
+   "date": "2026-10-26T15:38:00",
+   "date_unixtime": "1793018280",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 248
+  },
+  {
+   "id": 251,
+   "type": "message",
+   "date": "2026-10-26T15:45:00",
+   "date_unixtime": "1793018700",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 252,
+   "type": "message",
+   "date": "2026-10-26T15:51:00",
+   "date_unixtime": "1793019060",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ]
+  },
+  {
+   "id": 253,
+   "type": "message",
+   "date": "2026-10-26T15:53:00",
+   "date_unixtime": "1793019180",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 254,
+   "type": "message",
+   "date": "2026-10-26T16:08:00",
+   "date_unixtime": "1793020080",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 251
+  },
+  {
+   "id": 255,
+   "type": "message",
+   "date": "2026-10-28T13:06:00",
+   "date_unixtime": "1793181960",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 256,
+   "type": "message",
+   "date": "2026-10-28T14:30:00",
+   "date_unixtime": "1793187000",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Готово",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Готово"
+    }
+   ],
+   "reply_to_message_id": 252,
+   "edited": "2026-10-28T14:53:00",
+   "edited_unixtime": "1793187600"
+  },
+  {
+   "id": 257,
+   "type": "message",
+   "date": "2026-10-28T15:01:00",
+   "date_unixtime": "1793188860",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 258,
+   "type": "message",
+   "date": "2026-10-28T15:59:00",
+   "date_unixtime": "1793192340",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 259,
+   "type": "message",
+   "date": "2026-10-29T11:25:00",
+   "date_unixtime": "1793262300",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ]
+  },
+  {
+   "id": 260,
+   "type": "message",
+   "date": "2026-10-29T12:26:00",
+   "date_unixtime": "1793265960",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сейчас проверю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сейчас проверю"
+    }
+   ],
+   "reply_to_message_id": 259,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 261,
+   "type": "message",
+   "date": "2026-10-29T12:28:00",
+   "date_unixtime": "1793266080",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  },
+  {
+   "id": 262,
+   "type": "message",
+   "date": "2026-10-29T13:23:00",
+   "date_unixtime": "1793269380",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ]
+  },
+  {
+   "id": 263,
+   "type": "message",
+   "date": "2026-10-29T14:10:00",
+   "date_unixtime": "1793272200",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 264,
+   "type": "message",
+   "date": "2026-10-29T15:00:00",
+   "date_unixtime": "1793275200",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 265,
+   "type": "message",
+   "date": "2026-10-29T15:28:00",
+   "date_unixtime": "1793276880",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Не, у меня всё работает",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Не, у меня всё работает"
+    }
+   ],
+   "reply_to_message_id": 260,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 266,
+   "type": "message",
+   "date": "2026-10-30T12:12:00",
+   "date_unixtime": "1793351520",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ]
+  },
+  {
+   "id": 267,
+   "type": "message",
+   "date": "2026-10-30T13:32:00",
+   "date_unixtime": "1793356320",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 268,
+   "type": "message",
+   "date": "2026-10-30T13:51:00",
+   "date_unixtime": "1793357460",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 269,
+   "type": "message",
+   "date": "2026-10-30T15:23:00",
+   "date_unixtime": "1793362980",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ],
+   "edited": "2026-10-30T15:34:00",
+   "edited_unixtime": "1793363580"
+  },
+  {
+   "id": 270,
+   "type": "message",
+   "date": "2026-10-30T15:57:00",
+   "date_unixtime": "1793365020",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ]
+  },
+  {
+   "id": 271,
+   "type": "message",
+   "date": "2026-10-30T16:21:00",
+   "date_unixtime": "1793366460",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ],
+   "edited": "2026-10-30T16:24:00",
+   "edited_unixtime": "1793367060"
+  },
+  {
+   "id": 272,
+   "type": "message",
+   "date": "2026-10-30T17:27:00",
+   "date_unixtime": "1793370420",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  },
+  {
+   "id": 273,
+   "type": "message",
+   "date": "2026-10-30T18:09:00",
+   "date_unixtime": "1793372940",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 274,
+   "type": "message",
+   "date": "2026-10-31T10:28:00",
+   "date_unixtime": "1793431680",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Для заставки на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Для заставки на защите"
+    }
+   ],
+   "file": "files/Гамма.mp3",
+   "file_size": 48605,
+   "media_type": "audio_file",
+   "mime_type": "audio/mpeg",
+   "performer": "Учебный оркестр",
+   "title": "Гамма до мажор",
+   "duration_seconds": 6
+  },
+  {
+   "id": 275,
+   "type": "message",
+   "date": "2026-10-31T10:33:00",
+   "date_unixtime": "1793431980",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "",
+   "text_entities": [],
+   "file": "animations/gif_1.mp4",
+   "file_size": 47122,
+   "thumbnail": "animations/gif_1.mp4_thumb.jpg",
+   "thumbnail_file_size": 7805,
+   "media_type": "animation",
+   "mime_type": "video/mp4",
+   "duration_seconds": 2,
+   "width": 320,
+   "height": 240
+  },
+  {
+   "id": 276,
+   "type": "message",
+   "date": "2026-10-31T11:54:00",
+   "date_unixtime": "1793436840",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 277,
+   "type": "message",
+   "date": "2026-10-31T12:43:00",
+   "date_unixtime": "1793439780",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 278,
+   "type": "message",
+   "date": "2026-10-31T14:01:00",
+   "date_unixtime": "1793444460",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ]
+  },
+  {
+   "id": 279,
+   "type": "message",
+   "date": "2026-10-31T14:47:00",
+   "date_unixtime": "1793447220",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ]
+  },
+  {
+   "id": 280,
+   "type": "message",
+   "date": "2026-10-31T16:07:00",
+   "date_unixtime": "1793452020",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 281,
+   "type": "message",
+   "date": "2026-11-04T11:54:00",
+   "date_unixtime": "1793782440",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сейчас проверю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сейчас проверю"
+    }
+   ],
+   "reply_to_message_id": 278
+  },
+  {
+   "id": 282,
+   "type": "message",
+   "date": "2026-11-04T12:48:00",
+   "date_unixtime": "1793785680",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Нужно ещё раз прогнать тесты перед показом",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нужно ещё раз прогнать тесты перед показом"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 283,
+   "type": "message",
+   "date": "2026-11-04T14:20:00",
+   "date_unixtime": "1793791200",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "+1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "+1"
+    }
+   ],
+   "reply_to_message_id": 281
+  },
+  {
+   "id": 284,
+   "type": "message",
+   "date": "2026-11-04T14:34:00",
+   "date_unixtime": "1793792040",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ]
+  },
+  {
+   "id": 285,
+   "type": "message",
+   "date": "2026-11-04T15:52:00",
+   "date_unixtime": "1793796720",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ]
+  },
+  {
+   "id": 286,
+   "type": "message",
+   "date": "2026-11-04T16:57:00",
+   "date_unixtime": "1793800620",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 287,
+   "type": "message",
+   "date": "2026-11-04T17:14:00",
+   "date_unixtime": "1793801640",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Готово",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Готово"
+    }
+   ],
+   "reply_to_message_id": 283
+  },
+  {
+   "id": 288,
+   "type": "message",
+   "date": "2026-11-04T18:37:00",
+   "date_unixtime": "1793806620",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 289,
+   "type": "message",
+   "date": "2026-11-04T19:10:00",
+   "date_unixtime": "1793808600",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 290,
+   "type": "message",
+   "date": "2026-11-05T12:59:00",
+   "date_unixtime": "1793872740",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 288,
+   "edited": "2026-11-05T13:25:00",
+   "edited_unixtime": "1793873340"
+  },
+  {
+   "id": 291,
+   "type": "message",
+   "date": "2026-11-05T13:57:00",
+   "date_unixtime": "1793876220",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ]
+  },
+  {
+   "id": 292,
+   "type": "message",
+   "date": "2026-11-05T15:08:00",
+   "date_unixtime": "1793880480",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 293,
+   "type": "message",
+   "date": "2026-11-07T11:00:00",
+   "date_unixtime": "1794038400",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ]
+  },
+  {
+   "id": 294,
+   "type": "message",
+   "date": "2026-11-07T11:39:00",
+   "date_unixtime": "1794040740",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 295,
+   "type": "message",
+   "date": "2026-11-07T12:06:00",
+   "date_unixtime": "1794042360",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 296,
+   "type": "message",
+   "date": "2026-11-07T13:24:00",
+   "date_unixtime": "1794047040",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 297,
+   "type": "message",
+   "date": "2026-11-07T14:09:00",
+   "date_unixtime": "1794049740",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 298,
+   "type": "message",
+   "date": "2026-11-07T14:39:00",
+   "date_unixtime": "1794051540",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 299,
+   "type": "message",
+   "date": "2026-11-07T15:48:00",
+   "date_unixtime": "1794055680",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 300,
+   "type": "message",
+   "date": "2026-11-08T11:31:00",
+   "date_unixtime": "1794126660",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Спасибо!",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Спасибо!"
+    }
+   ],
+   "reply_to_message_id": 294
+  },
+  {
+   "id": 301,
+   "type": "message",
+   "date": "2026-11-08T12:00:00",
+   "date_unixtime": "1794128400",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 302,
+   "type": "message",
+   "date": "2026-11-08T13:29:00",
+   "date_unixtime": "1794133740",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "+1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "+1"
+    }
+   ],
+   "reply_to_message_id": 301,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    }
+   ]
+  },
+  {
+   "id": 303,
+   "type": "message",
+   "date": "2026-11-08T14:21:00",
+   "date_unixtime": "1794136860",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Нужно ещё раз прогнать тесты перед показом",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нужно ещё раз прогнать тесты перед показом"
+    }
+   ]
+  },
+  {
+   "id": 304,
+   "type": "message",
+   "date": "2026-11-08T14:35:00",
+   "date_unixtime": "1794137700",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 303
+  },
+  {
+   "id": 305,
+   "type": "message",
+   "date": "2026-11-08T14:59:00",
+   "date_unixtime": "1794139140",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ]
+  },
+  {
+   "id": 306,
+   "type": "message",
+   "date": "2026-11-08T15:35:00",
+   "date_unixtime": "1794141300",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 307,
+   "type": "service",
+   "date": "2026-11-10T09:43:00",
+   "date_unixtime": "1794292980",
+   "actor": "Марк Зуев",
+   "actor_id": "user1000006",
+   "action": "remove_members",
+   "members": [
+    "Марк Зуев"
+   ],
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 308,
+   "type": "service",
+   "date": "2026-11-10T11:43:00",
+   "date_unixtime": "1794300180",
+   "actor": "Анна Ветрова",
+   "actor_id": "user1000001",
+   "action": "invite_members",
+   "members": [
+    "Марк Зуев"
+   ],
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 309,
+   "type": "message",
+   "date": "2026-11-10T12:05:00",
+   "date_unixtime": "1794301500",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ],
+   "forwarded_from": "Новости факультета",
+   "edited": "2026-11-10T12:07:00",
+   "edited_unixtime": "1794302100"
+  },
+  {
+   "id": 310,
+   "type": "message",
+   "date": "2026-11-10T13:20:00",
+   "date_unixtime": "1794306000",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 311,
+   "type": "message",
+   "date": "2026-11-12T12:55:00",
+   "date_unixtime": "1794477300",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 312,
+   "type": "message",
+   "date": "2026-11-12T12:58:00",
+   "date_unixtime": "1794477480",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ]
+  },
+  {
+   "id": 313,
+   "type": "message",
+   "date": "2026-11-12T13:45:00",
+   "date_unixtime": "1794480300",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ],
+   "forwarded_from": "Новости факультета",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 314,
+   "type": "message",
+   "date": "2026-11-12T14:21:00",
+   "date_unixtime": "1794482460",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Напоминаю: в среду консультация в 16:30",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Напоминаю: в среду консультация в 16:30"
+    }
+   ]
+  },
+  {
+   "id": 315,
+   "type": "message",
+   "date": "2026-11-12T15:37:00",
+   "date_unixtime": "1794487020",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  },
+  {
+   "id": 316,
+   "type": "message",
+   "date": "2026-11-12T16:34:00",
+   "date_unixtime": "1794490440",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 317,
+   "type": "message",
+   "date": "2026-11-12T17:59:00",
+   "date_unixtime": "1794495540",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "edited": "2026-11-12T18:08:00",
+   "edited_unixtime": "1794496140"
+  },
+  {
+   "id": 318,
+   "type": "message",
+   "date": "2026-11-12T18:53:00",
+   "date_unixtime": "1794498780",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 319,
+   "type": "message",
+   "date": "2026-11-12T19:50:00",
+   "date_unixtime": "1794502200",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 313,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 320,
+   "type": "message",
+   "date": "2026-11-13T11:28:00",
+   "date_unixtime": "1794558480",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Не, у меня всё работает",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Не, у меня всё работает"
+    }
+   ],
+   "reply_to_message_id": 317
+  },
+  {
+   "id": 321,
+   "type": "message",
+   "date": "2026-11-13T11:40:00",
+   "date_unixtime": "1794559200",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ]
+  },
+  {
+   "id": 322,
+   "type": "message",
+   "date": "2026-11-13T11:45:00",
+   "date_unixtime": "1794559500",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Нужно ещё раз прогнать тесты перед показом",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нужно ещё раз прогнать тесты перед показом"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 323,
+   "type": "message",
+   "date": "2026-11-13T12:05:00",
+   "date_unixtime": "1794560700",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ],
+   "forwarded_from": "Деканат ФИТ"
+  },
+  {
+   "id": 324,
+   "type": "message",
+   "date": "2026-11-13T13:07:00",
+   "date_unixtime": "1794564420",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 325,
+   "type": "message",
+   "date": "2026-11-13T14:15:00",
+   "date_unixtime": "1794568500",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ],
+   "forwarded_from": "Новости факультета"
+  },
+  {
+   "id": 326,
+   "type": "message",
+   "date": "2026-11-13T15:19:00",
+   "date_unixtime": "1794572340",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Можно подробнее?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно подробнее?"
+    }
+   ],
+   "reply_to_message_id": 321,
+   "edited": "2026-11-13T15:25:00",
+   "edited_unixtime": "1794572940"
+  },
+  {
+   "id": 327,
+   "type": "message",
+   "date": "2026-11-13T16:24:00",
+   "date_unixtime": "1794576240",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 328,
+   "type": "message",
+   "date": "2026-11-14T12:23:00",
+   "date_unixtime": "1794648180",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ]
+  },
+  {
+   "id": 329,
+   "type": "message",
+   "date": "2026-11-14T13:36:00",
+   "date_unixtime": "1794652560",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 323
+  },
+  {
+   "id": 330,
+   "type": "message",
+   "date": "2026-11-17T11:36:00",
+   "date_unixtime": "1794904560",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "edited": "2026-11-17T11:38:00",
+   "edited_unixtime": "1794905160"
+  },
+  {
+   "id": 331,
+   "type": "message",
+   "date": "2026-11-17T12:55:00",
+   "date_unixtime": "1794909300",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 332,
+   "type": "message",
+   "date": "2026-11-17T12:56:00",
+   "date_unixtime": "1794909360",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 333,
+   "type": "message",
+   "date": "2026-11-17T14:23:00",
+   "date_unixtime": "1794914580",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 334,
+   "type": "message",
+   "date": "2026-11-17T15:17:00",
+   "date_unixtime": "1794917820",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Отличная работа, презентация получилась аккуратной",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Отличная работа, презентация получилась аккуратной"
+    }
+   ]
+  },
+  {
+   "id": 335,
+   "type": "message",
+   "date": "2026-11-18T10:33:00",
+   "date_unixtime": "1794987180",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Переименовал ветку, не забудьте сделать pull",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Переименовал ветку, не забудьте сделать pull"
+    }
+   ]
+  },
+  {
+   "id": 336,
+   "type": "message",
+   "date": "2026-11-18T11:47:00",
+   "date_unixtime": "1794991620",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 337,
+   "type": "message",
+   "date": "2026-11-18T12:13:00",
+   "date_unixtime": "1794993180",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ]
+  },
+  {
+   "id": 338,
+   "type": "message",
+   "date": "2026-11-18T12:43:00",
+   "date_unixtime": "1794994980",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 339,
+   "type": "message",
+   "date": "2026-11-18T13:52:00",
+   "date_unixtime": "1794999120",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Не, у меня всё работает",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Не, у меня всё работает"
+    }
+   ],
+   "reply_to_message_id": 334
+  },
+  {
+   "id": 340,
+   "type": "message",
+   "date": "2026-11-18T15:05:00",
+   "date_unixtime": "1795003500",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 341,
+   "type": "message",
+   "date": "2026-11-18T16:05:00",
+   "date_unixtime": "1795007100",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто-нибудь знает, в каком формате сдавать отчёт — docx или pdf?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🙏"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 342,
+   "type": "message",
+   "date": "2026-11-18T16:14:00",
+   "date_unixtime": "1795007640",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "edited": "2026-11-18T16:40:00",
+   "edited_unixtime": "1795008240",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 343,
+   "type": "message",
+   "date": "2026-11-19T12:15:00",
+   "date_unixtime": "1795079700",
+   "from": "Дина Лаптева",
+   "from_id": "user1000005",
+   "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сдача перенесли на пятницу, преподаватель написал в ЛК"
+    }
+   ]
+  },
+  {
+   "id": 344,
+   "type": "message",
+   "date": "2026-11-19T13:00:00",
+   "date_unixtime": "1795082400",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 345,
+   "type": "message",
+   "date": "2026-11-20T12:30:00",
+   "date_unixtime": "1795167000",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Готово",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Готово"
+    }
+   ],
+   "reply_to_message_id": 343,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 346,
+   "type": "message",
+   "date": "2026-11-20T12:32:00",
+   "date_unixtime": "1795167120",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ]
+  },
+  {
+   "id": 347,
+   "type": "message",
+   "date": "2026-11-20T13:18:00",
+   "date_unixtime": "1795169880",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Можно я возьму раздел про тестирование?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Можно я возьму раздел про тестирование?"
+    }
+   ]
+  },
+  {
+   "id": 348,
+   "type": "message",
+   "date": "2026-11-22T12:07:00",
+   "date_unixtime": "1795338420",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Проверил на телефоне — всё открывается, только шрифт мелковат",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Проверил на телефоне — всё открывается, только шрифт мелковат"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🎉"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 349,
+   "type": "message",
+   "date": "2026-11-22T13:31:00",
+   "date_unixtime": "1795343460",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Кто возьмёт введение? Я могу взять обзор аналогов.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кто возьмёт введение? Я могу взять обзор аналогов."
+    }
+   ],
+   "forwarded_from": "Новости факультета"
+  },
+  {
+   "id": 350,
+   "type": "message",
+   "date": "2026-11-22T14:28:00",
+   "date_unixtime": "1795346880",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 351,
+   "type": "message",
+   "date": "2026-11-22T15:42:00",
+   "date_unixtime": "1795351320",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  },
+  {
+   "id": 352,
+   "type": "message",
+   "date": "2026-11-22T17:03:00",
+   "date_unixtime": "1795356180",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Нужно ещё раз прогнать тесты перед показом",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нужно ещё раз прогнать тесты перед показом"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 353,
+   "type": "message",
+   "date": "2026-11-22T18:30:00",
+   "date_unixtime": "1795361400",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 352,
+   "edited": "2026-11-22T18:50:00",
+   "edited_unixtime": "1795362000",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 354,
+   "type": "message",
+   "date": "2026-11-23T12:05:00",
+   "date_unixtime": "1795424700",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 355,
+   "type": "message",
+   "date": "2026-11-23T13:34:00",
+   "date_unixtime": "1795430040",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ]
+  },
+  {
+   "id": 356,
+   "type": "message",
+   "date": "2026-11-23T14:34:00",
+   "date_unixtime": "1795433640",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 357,
+   "type": "message",
+   "date": "2026-11-23T15:10:00",
+   "date_unixtime": "1795435800",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    "\nЦитата из требований, не забываем 🙂 ",
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    " — ",
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    " пятница."
+   ],
+   "text_entities": [
+    {
+     "type": "blockquote",
+     "text": "Проект должен быть целостным, аккуратным и завершённым."
+    },
+    {
+     "type": "plain",
+     "text": "\nЦитата из требований, не забываем 🙂 "
+    },
+    {
+     "type": "underline",
+     "text": "Срок"
+    },
+    {
+     "type": "plain",
+     "text": " — "
+    },
+    {
+     "type": "strikethrough",
+     "text": "четверг"
+    },
+    {
+     "type": "plain",
+     "text": " пятница."
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "👏"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 358,
+   "type": "message",
+   "date": "2026-11-23T15:48:00",
+   "date_unixtime": "1795438080",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 359,
+   "type": "message",
+   "date": "2026-11-23T16:55:00",
+   "date_unixtime": "1795442100",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ]
+  },
+  {
+   "id": 360,
+   "type": "message",
+   "date": "2026-11-23T17:16:00",
+   "date_unixtime": "1795443360",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ]
+  },
+  {
+   "id": 361,
+   "type": "message",
+   "date": "2026-11-24T12:04:00",
+   "date_unixtime": "1795511040",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 360
+  },
+  {
+   "id": 362,
+   "type": "message",
+   "date": "2026-11-24T12:54:00",
+   "date_unixtime": "1795514040",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 363,
+   "type": "message",
+   "date": "2026-11-24T13:21:00",
+   "date_unixtime": "1795515660",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Скинул черновик в общую папку, посмотрите до вечера",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Скинул черновик в общую папку, посмотрите до вечера"
+    }
+   ]
+  },
+  {
+   "id": 364,
+   "type": "message",
+   "date": "2026-11-24T14:18:00",
+   "date_unixtime": "1795519080",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 365,
+   "type": "message",
+   "date": "2026-11-25T11:16:00",
+   "date_unixtime": "1795594560",
+   "from": "Марк Зуев",
+   "from_id": "user1000006",
+   "text": "Нашёл хорошую статью про виртуализацию списков",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Нашёл хорошую статью про виртуализацию списков"
+    }
+   ],
+   "edited": "2026-11-25T11:27:00",
+   "edited_unixtime": "1795595160"
+  },
+  {
+   "id": 366,
+   "type": "message",
+   "date": "2026-11-25T11:24:00",
+   "date_unixtime": "1795595040",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ]
+  },
+  {
+   "id": 367,
+   "type": "message",
+   "date": "2026-11-25T12:16:00",
+   "date_unixtime": "1795598160",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Напоминаю: в среду консультация в 16:30",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Напоминаю: в среду консультация в 16:30"
+    }
+   ]
+  },
+  {
+   "id": 368,
+   "type": "message",
+   "date": "2026-11-25T13:32:00",
+   "date_unixtime": "1795602720",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ]
+  },
+  {
+   "id": 369,
+   "type": "message",
+   "date": "2026-11-25T14:07:00",
+   "date_unixtime": "1795604820",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Переименовал ветку, не забудьте сделать pull",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Переименовал ветку, не забудьте сделать pull"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🔥"
+    }
+   ]
+  },
+  {
+   "id": 370,
+   "type": "message",
+   "date": "2026-11-26T10:32:00",
+   "date_unixtime": "1795678320",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Кофе кто-нибудь будет? Иду в столовую",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Кофе кто-нибудь будет? Иду в столовую"
+    }
+   ]
+  },
+  {
+   "id": 371,
+   "type": "message",
+   "date": "2026-11-26T10:37:00",
+   "date_unixtime": "1795678620",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": [
+    "Важно: ",
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    ", подробности — ",
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    " и ",
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Важно: "
+    },
+    {
+     "type": "bold",
+     "text": "сдача в пятницу"
+    },
+    {
+     "type": "plain",
+     "text": ", подробности — "
+    },
+    {
+     "type": "text_link",
+     "text": "в объявлении",
+     "href": "https://example.com/news/sdacha"
+    },
+    {
+     "type": "plain",
+     "text": " и "
+    },
+    {
+     "type": "link",
+     "text": "https://example.org/rules"
+    }
+   ]
+  },
+  {
+   "id": 372,
+   "type": "message",
+   "date": "2026-11-27T12:11:00",
+   "date_unixtime": "1795770660",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Сегодня не успеваю, завтра с утра доделаю раздел",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Сегодня не успеваю, завтра с утра доделаю раздел"
+    }
+   ]
+  },
+  {
+   "id": 373,
+   "type": "message",
+   "date": "2026-11-27T12:31:00",
+   "date_unixtime": "1795771860",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ]
+  },
+  {
+   "id": 374,
+   "type": "message",
+   "date": "2026-11-28T10:58:00",
+   "date_unixtime": "1795852680",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": "Встречаемся в 14:00 в коворкинге на втором этаже",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Встречаемся в 14:00 в коворкинге на втором этаже"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "🤔"
+    },
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "🎉"
+    }
+   ]
+  },
+  {
+   "id": 375,
+   "type": "message",
+   "date": "2026-11-28T11:34:00",
+   "date_unixtime": "1795854840",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Я поправил таблицу требований, теперь всё сходится",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Я поправил таблицу требований, теперь всё сходится"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 2,
+     "emoji": "🔥"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "😁"
+    },
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": 376,
+   "type": "message",
+   "date": "2026-11-28T13:02:00",
+   "date_unixtime": "1795860120",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "У меня сборка падает на Windows, кто-нибудь сталкивался?"
+    }
+   ]
+  },
+  {
+   "id": 377,
+   "type": "message",
+   "date": "2026-11-28T13:27:00",
+   "date_unixtime": "1795861620",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    "Запуск так: ",
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    "\nа полностью:\n",
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Запуск так: "
+    },
+    {
+     "type": "code",
+     "text": "teletome stats ./chat"
+    },
+    {
+     "type": "plain",
+     "text": "\nа полностью:\n"
+    },
+    {
+     "type": "pre",
+     "text": "dotnet build\ndotnet test",
+     "language": "bash"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 5,
+     "emoji": "❤"
+    },
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 378,
+   "type": "message",
+   "date": "2026-11-28T14:35:00",
+   "date_unixtime": "1795865700",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Давайте распределим вопросы на защите",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давайте распределим вопросы на защите"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "🙏"
+    }
+   ]
+  },
+  {
+   "id": 379,
+   "type": "message",
+   "date": "2026-11-28T15:13:00",
+   "date_unixtime": "1795867980",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Переименовал ветку, не забудьте сделать pull",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Переименовал ветку, не забудьте сделать pull"
+    }
+   ]
+  },
+  {
+   "id": 380,
+   "type": "message",
+   "date": "2026-11-28T16:10:00",
+   "date_unixtime": "1795871400",
+   "from": "Глеб Орлов",
+   "from_id": "user1000004",
+   "text": "Беру",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Беру"
+    }
+   ],
+   "reply_to_message_id": 378,
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 381,
+   "type": "message",
+   "date": "2026-11-28T17:11:00",
+   "date_unixtime": "1795875060",
+   "from": "Вера Соколова",
+   "from_id": "user1000003",
+   "text": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    " глянь, пожалуйста, ",
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    " ",
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    " ",
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "mention",
+     "text": "@vera_s"
+    },
+    {
+     "type": "plain",
+     "text": " глянь, пожалуйста, "
+    },
+    {
+     "type": "italic",
+     "text": "раздел 2"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "hashtag",
+     "text": "#отчёт"
+    },
+    {
+     "type": "plain",
+     "text": " "
+    },
+    {
+     "type": "spoiler",
+     "text": "там опечатка в заголовке"
+    }
+   ]
+  },
+  {
+   "id": 382,
+   "type": "message",
+   "date": "2026-11-28T18:23:00",
+   "date_unixtime": "1795879380",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": [
+    "Почта для вопросов: ",
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    ", телефон старосты ",
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    ", бот ",
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Почта для вопросов: "
+    },
+    {
+     "type": "email",
+     "text": "group@example.com"
+    },
+    {
+     "type": "plain",
+     "text": ", телефон старосты "
+    },
+    {
+     "type": "phone",
+     "text": "+7 900 000-00-00"
+    },
+    {
+     "type": "plain",
+     "text": ", бот "
+    },
+    {
+     "type": "bot_command",
+     "text": "/schedule"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "🤔"
+    }
+   ]
+  },
+  {
+   "id": 383,
+   "type": "message",
+   "date": "2026-12-01T10:54:00",
+   "date_unixtime": "1796111640",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "А где лежат исходники макета?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "А где лежат исходники макета?"
+    }
+   ],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 4,
+     "emoji": "👍"
+    },
+    {
+     "type": "emoji",
+     "count": 3,
+     "emoji": "😁"
+    }
+   ]
+  },
+  {
+   "id": 384,
+   "type": "message",
+   "date": "2026-12-01T11:10:00",
+   "date_unixtime": "1796112600",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Давай после пар",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Давай после пар"
+    }
+   ],
+   "reply_to_message_id": 381
+  },
+  {
+   "id": 385,
+   "type": "message",
+   "date": "2026-12-01T12:37:00",
+   "date_unixtime": "1796117820",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Получилось сохранить состояние в файл и открыть заново",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Получилось сохранить состояние в файл и открыть заново"
+    }
+   ]
+  },
+  {
+   "id": 386,
+   "type": "message",
+   "date": "2026-12-01T12:58:00",
+   "date_unixtime": "1796119080",
+   "from": "Анна Ветрова",
+   "from_id": "user1000001",
+   "text": "Ок, посмотрю",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ок, посмотрю"
+    }
+   ],
+   "reply_to_message_id": 384
+  },
+  {
+   "id": 387,
+   "type": "message",
+   "date": "2026-12-01T13:45:00",
+   "date_unixtime": "1796121900",
+   "from": "Борис Ким",
+   "from_id": "user1000002",
+   "text": "Добавил горячие клавиши и справку по F1",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Добавил горячие клавиши и справку по F1"
+    }
+   ]
+  }
+ ]
+}

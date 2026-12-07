@@ -1,0 +1,538 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Teletome.App.ViewModels"
+             xmlns:c="using:Teletome.App.Controls"
+             xmlns:app="using:Teletome.App"
+             xmlns:v="using:Teletome.App.Views"
+             xmlns:m="using:Teletome.Core.Model"
+             x:Class="Teletome.App.Views.ChatView"
+             x:DataType="vm:ChatViewModel">
+  <!-- Открытый чат: шапка (или строка поиска поверх неё), лента на узорном фоне, шкала по неделям, календарь и просмотр
+       фото поверх. Макет — docs/design/mockup, разделы 1–3 -->
+  <UserControl.Styles>
+    <Style Selector="TextBlock.sel"><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="Border.bubble.marked"><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /><Setter Property="BorderThickness" Value="0,0,3,0" /></Style>
+    <Style Selector="Border.pill.seam"><Setter Property="Background" Value="#D93390EC" /></Style>
+    <Style Selector="Border.pill.hole"><Setter Property="Background" Value="#73000000" /></Style>
+    <Style Selector="Button.schip">
+      <Setter Property="Height" Value="30" /><Setter Property="CornerRadius" Value="15" /><Setter Property="Padding" Value="12,0" /><Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="{DynamicResource Tile}" /><Setter Property="FontSize" Value="13.5" /><Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.schip:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource TileHover}" /></Style>
+    <Style Selector="Button.schip.on /template/ ContentPresenter, Button.schip.on:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="Button.schip.on"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="Button.schip.on TextBlock"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="Button.schip.on c|Icon"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="Button.speed">
+      <Setter Property="Height" Value="18" /><Setter Property="MinWidth" Value="30" /><Setter Property="Padding" Value="5,0" /><Setter Property="CornerRadius" Value="9" />
+      <Setter Property="FontSize" Value="11.5" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="{DynamicResource Quote}" /><Setter Property="Foreground" Value="{DynamicResource Accent}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.bubble.out Button.speed"><Setter Property="Background" Value="{DynamicResource QuoteOut}" /><Setter Property="Foreground" Value="{DynamicResource OutAccent}" /></Style>
+    <Style Selector="Button.pinbar">
+      <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="16,6" />
+      <Setter Property="CornerRadius" Value="0" /><Setter Property="Background" Value="{DynamicResource Bg}" /><Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="Button.pinbar:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Hover}" /></Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="56,*,Auto">
+
+    <!-- шапка -->
+    <Border Grid.Row="0" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="8,0,8,0">
+        <Button Grid.Column="0" Classes="icon" Name="BackButton" IsVisible="False" ToolTip.Tip="К списку чатов">
+          <c:Icon Data="{StaticResource IcBack}" Foreground="{DynamicResource Accent}" />
+        </Button>
+        <Border Grid.Column="1" Classes="ava s" Margin="6,0,12,0" c:Paint.AvatarColor="{Binding Avatar.Color}">
+          <TextBlock Text="{Binding Avatar.Initials}" />
+        </Border>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+          <TextBlock Classes="title" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="muted" FontSize="13.5" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2">
+          <Button Classes="icon" Command="{Binding Search.OpenCommand}" ToolTip.Tip="Поиск по чату (Ctrl+F)"><c:Icon Data="{StaticResource IcSearch}" /></Button>
+          <Button Classes="icon" Command="{Binding Calendar.OpenCommand}" ToolTip.Tip="Перейти к дате (Ctrl+G)"><c:Icon Data="{StaticResource IcCalendar}" /></Button>
+          <Button Classes="icon" Name="StatsButton" Classes.on="{Binding IsStatsOpen}" Command="{Binding ToggleStatsCommand}" ToolTip.Tip="Статистика"><c:Icon Data="{StaticResource IcChart}" /></Button>
+          <Button Classes="icon" Name="InfoButton" ToolTip.Tip="Информация"><c:Icon Data="{StaticResource IcInfo}" /></Button>
+          <!-- телефон: остальное — в меню ⋮, как в макете -->
+          <Button Classes="icon" Name="MoreButton" IsVisible="False" ToolTip.Tip="Ещё">
+            <c:Icon Data="{StaticResource IcMore}" />
+            <Button.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedRight">
+                <MenuItem Header="Информация" Tag="info" Click="More" />
+                <MenuItem Header="Статистика" Tag="stats" Click="More" />
+                <MenuItem Header="Добавить выгрузку" Tag="add" Click="More" />
+                <MenuItem Header="Сохранить сессию" Tag="save" Click="More" />
+                <MenuItem Header="Закрыть чат" Tag="close" Click="More" />
+                <Separator />
+                <MenuItem Header="Светлая / тёмная тема" Tag="theme" Click="More" />
+                <MenuItem Header="Настройки" Tag="settings" Click="More" />
+                <MenuItem Header="Справка" Tag="help" Click="More" />
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- строка поиска поверх шапки -->
+    <Border Grid.Row="0" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1"
+            IsVisible="{Binding Search.IsOpen}">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" Margin="12,0,8,0">
+        <Panel VerticalAlignment="Center">
+          <TextBox Classes="field" Name="SearchBox" Text="{Binding Search.Text}" PlaceholderText="Поиск в чате" Padding="38,9,44,9" />
+          <c:Icon Data="{StaticResource IcSearch}" Width="19" Height="19" HorizontalAlignment="Left" Margin="12,0,0,0" IsHitTestVisible="False" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,6,0" Spacing="6">
+            <!-- автор и период — кнопками под строкой поиска; здесь только регулярное выражение -->
+            <Button Classes="icon" Width="30" Height="30" Classes.on="{Binding Search.Regex}" ToolTip.Tip="Регулярное выражение">
+              <c:Icon Data="{StaticResource IcSliders}" Width="18" Height="18" />
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight">
+                  <StackPanel Width="260" Spacing="6" Margin="4">
+                    <CheckBox IsChecked="{Binding Search.Regex}" Content="Регулярное выражение" />
+                    <TextBlock Classes="muted" FontSize="12.5" TextWrapping="Wrap" Text="Например, \d{1,2}:\d{2} найдёт время. «е» и «ё», формы слова и регистр — в настройках" />
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+          </StackPanel>
+        </Panel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Classes="muted" FontSize="14" Margin="10,0,6,0" VerticalAlignment="Center" Text="{Binding Search.CountText}" />
+          <Button Classes="icon soft" Classes.on="{Binding Search.ShowResults}" Command="{Binding Search.ToggleResultsCommand}" ToolTip.Tip="Список найденного"><c:Icon Data="{StaticResource IcMenu}" /></Button>
+        </StackPanel>
+        <Button Grid.Column="2" Classes="icon soft" Command="{Binding Search.PreviousCommand}" ToolTip.Tip="Раньше (Shift+Enter)" Margin="2,0"><c:Icon Data="{StaticResource IcUp}" /></Button>
+        <Button Grid.Column="3" Classes="icon soft" Command="{Binding Search.NextCommand}" ToolTip.Tip="Позже (Enter)" Margin="2,0"><c:Icon Data="{StaticResource IcDown}" /></Button>
+        <Button Grid.Column="4" Classes="icon soft" Command="{Binding Search.CloseCommand}" ToolTip.Tip="Закрыть (Esc)" Margin="2,0"><c:Icon Data="{StaticResource IcClose}" /></Button>
+      </Grid>
+    </Border>
+
+    <!-- лента -->
+    <DockPanel Grid.Row="1">
+    <!-- закреплённое сообщение и плашка «это я» над лентой; при открытом поиске закреплённое прячется -->
+    <StackPanel DockPanel.Dock="Top">
+      <Button Classes="pinbar" Command="{Binding GoToPinnedCommand}" IsVisible="{Binding ShowPinned}" ToolTip.Tip="Перейти к закреплённому">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Border Width="2" Background="{DynamicResource Accent}" CornerRadius="1" Margin="0,0,10,0" />
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Закреплённое сообщение" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" />
+            <TextBlock Text="{Binding PinnedText}" FontSize="13.5" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <c:Icon Grid.Column="2" Data="{StaticResource IcPinned}" Width="20" Height="20" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="10,0,0,0" />
+        </Grid>
+      </Button>
+      <Border Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,6" IsVisible="{Binding MeText, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <TextBlock Classes="muted" FontSize="13" Text="{Binding MeText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          <Button Classes="ghost" Height="30" Padding="10,0" Command="{Binding ClearMeCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{StaticResource IcClose}" Width="14" Height="14" /><TextBlock Text="Сбросить" FontSize="13.5" /></StackPanel>
+          </Button>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+    <Panel>
+      <c:Wallpaper Background="{DynamicResource Wall}" Dots="{DynamicResource WallDot}" Pattern="{DynamicResource WallPattern}" Name="Wall" />
+      <ListBox Name="Feed" Classes="feed" ItemsSource="{Binding Feed}" SelectionMode="Single" Padding="0,6,0,10"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+        <ListBox.DataTemplates>
+          <DataTemplate DataType="vm:DayItem">
+            <Border Classes="pill"><TextBlock Text="{Binding Title}" /></Border>
+          </DataTemplate>
+          <DataTemplate DataType="vm:NoteItem">
+            <Border Classes="pill" Classes.hole="{Binding IsHole}" Classes.seam="{Binding !IsHole}" MaxWidth="560"><TextBlock Text="{Binding Text}" /></Border>
+          </DataTemplate>
+          <DataTemplate DataType="vm:ServiceItem">
+            <Border Classes="pill" Classes.target="{Binding IsTarget}" MaxWidth="520"><TextBlock Text="{Binding Text}" /></Border>
+          </DataTemplate>
+          <DataTemplate DataType="vm:MessageItem">
+            <Grid ColumnDefinitions="Auto,*" HorizontalAlignment="Stretch" Margin="{Binding GroupStart, Converter={x:Static app:Conv.GroupMargin}}">
+              <Panel Grid.Column="0" Width="42" IsVisible="{Binding AvatarSpace}" VerticalAlignment="Bottom">
+                <Border Classes="ava s" IsVisible="{Binding ShowAvatar}" HorizontalAlignment="Left" Margin="0,0,0,2"
+                        c:Paint.AvatarColor="{Binding Avatar.Color, FallbackValue=5}">
+                  <TextBlock Text="{Binding Avatar.Initials}" />
+                </Border>
+              </Panel>
+              <Border Grid.Column="1" Classes="bubble" Classes.out="{Binding IsOut}" Classes.marked="{Binding IsBookmarked}" Classes.tail="{Binding Tail}" Classes.target="{Binding IsTarget}"
+                      Classes.bare="{Binding Media, Converter={x:Static app:Conv.IsBareMedia}}"
+                      HorizontalAlignment="{Binding IsOut, Converter={x:Static app:Conv.OutAlign}}" MaxWidth="{Binding BubbleMaxWidth}" Width="{Binding BubbleWidth}">
+                <Border.ContextMenu>
+                  <ContextMenu>
+                    <MenuItem Header="Закладка" Command="{Binding Owner.ToggleBookmarkCommand}" CommandParameter="{Binding}" InputGesture="Ctrl+D" />
+                    <MenuItem Header="Копировать текст" Click="CopyText" />
+                    <MenuItem Header="Перейти к ответу" Command="{Binding Owner.OpenReplyCommand}" CommandParameter="{Binding Reply}" IsVisible="{Binding Reply, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </ContextMenu>
+                </Border.ContextMenu>
+                <StackPanel>
+                  <TextBlock Margin="10,6,10,0" Text="{Binding AuthorName}" FontWeight="SemiBold" IsVisible="{Binding ShowName}"
+                             c:Paint.NameColor="{Binding NameColor}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Margin="10,4,10,0" IsVisible="{Binding Forwarded, Converter={x:Static ObjectConverters.IsNotNull}}"
+                             Foreground="{DynamicResource Accent}" FontSize="13.5" TextWrapping="Wrap">
+                    <Run Text="Переслано от " /><Run Text="{Binding Forwarded}" FontWeight="SemiBold" />
+                  </TextBlock>
+                  <Button Classes="bare" Margin="10,4,10,0" Command="{Binding Owner.OpenReplyCommand}" CommandParameter="{Binding Reply}"
+                          IsVisible="{Binding Reply, Converter={x:Static ObjectConverters.IsNotNull}}" HorizontalAlignment="Stretch">
+                    <Border Classes="quote" c:Paint.AccentColor="{Binding Reply.Color, FallbackValue=5}">
+                      <StackPanel>
+                        <TextBlock Text="{Binding Reply.Author}" FontWeight="SemiBold" FontSize="13.5" c:Paint.NameColor="{Binding Reply.Color, FallbackValue=5}" />
+                        <TextBlock Text="{Binding Reply.Text}" FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="400" HorizontalAlignment="Left" />
+                      </StackPanel>
+                    </Border>
+                  </Button>
+                  <ContentControl Content="{Binding Media}" IsVisible="{Binding Media, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <Panel IsVisible="{Binding HasText}" Margin="10,2,10,6">
+                    <c:RichText Spans="{Binding Spans}" Highlights="{Binding Highlights}" CurrentHit="{Binding IsCurrentHit}" Meta="{Binding MetaSpacer}"
+                                LinkCommand="{Binding Owner.OpenLinkCommand}" FontSize="{DynamicResource FeedFontSize}" LineHeight="{DynamicResource FeedLineHeight}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Spacing="3" Margin="0,0,0,-2">
+                      <TextBlock Classes="meta" Text="{Binding MetaText}" />
+                      <c:Icon Classes="meta" Data="{StaticResource IcTick2}" Width="15" Height="15" StrokeThickness="2.2" IsVisible="{Binding IsOut}" />
+                    </StackPanel>
+                  </Panel>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="3" Margin="10,0,10,6"
+                              IsVisible="{Binding HasText, Converter={x:Static BoolConverters.Not}}">
+                    <TextBlock Classes="meta" Text="{Binding MetaText}" />
+                    <c:Icon Classes="meta" Data="{StaticResource IcTick2}" Width="15" Height="15" StrokeThickness="2.2" IsVisible="{Binding IsOut}" />
+                  </StackPanel>
+                  <ItemsControl ItemsSource="{Binding Reactions}" IsVisible="{Binding HasReactions}" Margin="10,0,10,4">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:ReactionChip">
+                        <Border Classes="react" c:Lazy.Load="True" ToolTip.Tip="{Binding IsCustom, Converter={x:Static app:Conv.CustomTip}}">
+                          <StackPanel Orientation="Horizontal" Spacing="4">
+                            <Image Source="{Binding Image}" Width="18" Height="18" IsVisible="{Binding !ShowEmoji}" />
+                            <TextBlock Text="{Binding Emoji}" IsVisible="{Binding ShowEmoji}" />
+                            <TextBlock Text="{Binding CountText}" />
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <ItemsControl ItemsSource="{Binding Buttons}" IsVisible="{Binding HasButtons}" Margin="6,0,6,6">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <ItemsControl ItemsSource="{Binding}">
+                          <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="m:InlineButton">
+                              <Button Classes="ghost" Height="34" Margin="2" HorizontalAlignment="Stretch" Content="{Binding Text}" CommandParameter="{Binding Url}"
+                                      Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenLinkCommand}" />
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </DataTemplate>
+
+          <!-- вложения -->
+          <DataTemplate DataType="vm:PictureVm">
+            <Button Classes="bare" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenMediaCommand}"
+                    CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
+              <Panel Width="{Binding DisplayWidth}" Height="{Binding DisplayHeight}" HorizontalAlignment="Left" c:Lazy.Load="True">
+                <Border Background="{DynamicResource Bg2}" CornerRadius="{Binding IsRound, Converter={x:Static app:Conv.RoundCorner}}" ClipToBounds="True"
+                        IsVisible="{Binding IsSticker, Converter={x:Static BoolConverters.Not}}">
+                  <Panel>
+                    <Image Source="{Binding Image}" Stretch="UniformToFill" Effect="{Binding IsBlurred, Converter={x:Static app:Conv.Blur}}" />
+                    <Image Source="{Binding Live}" Stretch="UniformToFill" IsVisible="{Binding IsLive}" />
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8" IsVisible="{Binding IsMissing}" Margin="20" MaxWidth="320">
+                      <Border Width="52" Height="52" CornerRadius="26" BorderBrush="{DynamicResource Muted}" BorderThickness="1.5" HorizontalAlignment="Center">
+                        <c:Icon Data="{Binding IsVideo, Converter={x:Static app:Conv.MissingIcon}}" Width="24" Height="24" />
+                      </Border>
+                      <TextBlock Text="{Binding MissingTitle}" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
+                      <TextBlock Classes="muted" Text="{Binding MissingText}" TextWrapping="Wrap" TextAlignment="Center" />
+                    </StackPanel>
+                  </Panel>
+                </Border>
+                <Image Source="{Binding Image}" Stretch="Uniform" IsVisible="{Binding IsSticker}" />
+                <Border Classes="circle" Background="#66000000" IsVisible="{Binding ShowPlay}" Opacity="{Binding IsLive, Converter={x:Static app:Conv.LiveFade}}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="52" Height="52" CornerRadius="26">
+                  <c:Icon Data="{StaticResource IcPlay}" Filled="True" Foreground="White" Width="22" Height="22" />
+                </Border>
+                <Border Background="#73000000" CornerRadius="10" Padding="7,1" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top"
+                        IsVisible="{Binding Badge, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <TextBlock Text="{Binding Badge}" Foreground="White" FontSize="12" />
+                </Border>
+              </Panel>
+            </Button>
+          </DataTemplate>
+          <DataTemplate DataType="vm:AudioVm">
+            <Button Classes="bare" Margin="10,8,10,2" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenMediaCommand}"
+                    CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
+              <Grid ColumnDefinitions="Auto,*" MinWidth="250">
+                <Border Classes="circle" Classes.missing="{Binding IsMissing}">
+                  <c:Icon Data="{Binding IsPlaying, Converter={x:Static app:Conv.PlayPause}}" Filled="True" Width="20" Height="20" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="2">
+                  <c:Waveform Values="{Binding Wave}" Progress="{Binding Progress}" Fill="{DynamicResource Accent}" IsVisible="{Binding IsVoice}" HorizontalAlignment="Left" />
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold" IsVisible="{Binding IsVoice, Converter={x:Static BoolConverters.Not}}" TextTrimming="CharacterEllipsis" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Classes="meta" FontSize="12.5" TextWrapping="Wrap" VerticalAlignment="Center">
+                      <Run Text="{Binding Line}" />
+                    </TextBlock>
+                    <!-- скорость голосового: 1×, 1,5×, 2× по кругу; начальная — из настроек -->
+                    <Button Classes="speed" IsVisible="{Binding IsVoice}" ToolTip.Tip="Скорость воспроизведения"
+                            Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.CycleSpeedCommand}"
+                            Content="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.Player.Rate, Converter={x:Static app:Conv.Speed}}" />
+                  </StackPanel>
+                </StackPanel>
+              </Grid>
+            </Button>
+          </DataTemplate>
+          <DataTemplate DataType="vm:FileVm">
+            <Button Classes="bare" Margin="10,8,10,2" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenMediaCommand}"
+                    CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
+              <Grid ColumnDefinitions="Auto,*" MinWidth="250">
+                <Border Classes="circle" Classes.missing="{Binding IsMissing}"><c:Icon Data="{StaticResource IcFile}" /></Border>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="meta" FontSize="13" Text="{Binding Info}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Grid>
+            </Button>
+          </DataTemplate>
+          <DataTemplate DataType="vm:PollVm">
+            <StackPanel Margin="10,8,10,4" MinWidth="280">
+              <TextBlock Text="{Binding Poll.Question}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
+              <TextBlock Classes="meta" FontSize="13" Text="{Binding Status}" />
+              <ItemsControl ItemsSource="{Binding Rows}" Margin="0,4,0,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="0,8,0,0">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Text="{Binding Percent}" FontWeight="SemiBold" Width="44" IsVisible="{Binding HasResults}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="2" Text="✓" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,0,0,0" IsVisible="{Binding Chosen}" />
+                      </Grid>
+                      <Border Height="4" CornerRadius="2" Background="{DynamicResource Accent}" Width="{Binding BarWidth}" HorizontalAlignment="Left" Margin="44,4,0,0" IsVisible="{Binding HasResults}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+          <DataTemplate DataType="vm:LocationVm">
+            <Button Classes="bare" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenLocationCommand}"
+                    CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
+              <StackPanel Width="300">
+                <Panel Height="140" Background="#E8E3D7">
+                  <c:Icon Data="{StaticResource IcPin}" Width="40" Height="40" Foreground="#E5393F" StrokeThickness="2.4" />
+                </Panel>
+                <StackPanel Margin="10,6,10,2">
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" Text="{Binding Address}" TextWrapping="Wrap" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+          <DataTemplate DataType="vm:ContactVm">
+            <Grid ColumnDefinitions="Auto,*" Margin="10,8,10,2" MinWidth="240">
+              <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+              <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                <TextBlock Classes="muted" Text="{Binding Phone}" />
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+        </ListBox.DataTemplates>
+      </ListBox>
+
+      <Button Classes="icon" Width="48" Height="48" CornerRadius="24" Background="{DynamicResource Bg}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+              Margin="0,0,20,16" Command="{Binding GoToEndCommand}" ToolTip.Tip="К последнему сообщению (End)" Name="DownButton">
+        <c:Icon Data="{StaticResource IcDown}" />
+      </Button>
+
+      <!-- совпадения поиска; над ними — фильтры «фишками» (участник, период), щелчок по фишке — убрать фильтр -->
+      <!-- список совпадений занимает всю ленту (как в Telegram): обрезанная наполовину лента под ним выглядела сломанной;
+           щелчок по совпадению закрывает список и показывает сообщение в ленте -->
+      <Border Classes="results" Classes.full="{Binding Search.ShowResults}" VerticalAlignment="Top" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1"
+              BoxShadow="0 6 14 0 #1F000000" IsVisible="{Binding Search.IsOpen}">
+        <Border.Styles><Style Selector="Border.results.full"><Setter Property="VerticalAlignment" Value="Stretch" /><Setter Property="BoxShadow" Value="none" /></Style></Border.Styles>
+        <DockPanel>
+          <!-- фильтры кнопками под строкой поиска (макет): автор и период — меню, виды сообщений — включить или выключить -->
+          <ScrollViewer DockPanel.Dock="Top" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Margin="12,8,12,6">
+            <StackPanel Orientation="Horizontal" Spacing="6" DataContext="{Binding Search}">
+              <Button Classes="schip" Classes.on="{Binding HasAuthor}">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{StaticResource IcUsers}" Width="14" Height="14" /><TextBlock Text="{Binding AuthorText}" /></StackPanel>
+                <Button.Flyout>
+                  <MenuFlyout Placement="BottomEdgeAlignedLeft" ItemsSource="{Binding Participants}">
+                    <MenuFlyout.ItemContainerTheme>
+                      <ControlTheme TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}" x:DataType="m:Participant">
+                        <Setter Property="Header" Value="{Binding Name}" />
+                        <Setter Property="Command" Value="{Binding $parent[UserControl].((vm:ChatViewModel)DataContext).Search.PickAuthorCommand}" />
+                        <Setter Property="CommandParameter" Value="{Binding}" />
+                      </ControlTheme>
+                    </MenuFlyout.ItemContainerTheme>
+                  </MenuFlyout>
+                </Button.Flyout>
+              </Button>
+              <Button Classes="schip" Classes.on="{Binding HasPeriod}">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{StaticResource IcCalendar}" Width="14" Height="14" /><TextBlock Text="{Binding PeriodText}" /></StackPanel>
+                <Button.Flyout>
+                  <Flyout Placement="BottomEdgeAlignedLeft">
+                    <StackPanel Width="260" Spacing="8" Margin="4">
+                      <TextBlock Classes="head" Text="С" />
+                      <CalendarDatePicker SelectedDate="{Binding Since, Converter={x:Static app:Conv.DateOffset}}" HorizontalAlignment="Stretch" />
+                      <TextBlock Classes="head" Text="По" />
+                      <CalendarDatePicker SelectedDate="{Binding Until, Converter={x:Static app:Conv.DateOffset}}" HorizontalAlignment="Stretch" />
+                      <Button Classes="bare" HorizontalAlignment="Left" Command="{Binding ClearPeriodCommand}"><TextBlock Text="Сбросить период" Foreground="{DynamicResource Accent}" Margin="2,6" /></Button>
+                    </StackPanel>
+                  </Flyout>
+                </Button.Flyout>
+              </Button>
+              <Button Classes="schip" Classes.on="{Binding IsPhoto}" Content="Фото" Command="{Binding SetKindCommand}" CommandParameter="photo" />
+              <Button Classes="schip" Classes.on="{Binding IsVideo}" Content="Видео" Command="{Binding SetKindCommand}" CommandParameter="video" />
+              <Button Classes="schip" Classes.on="{Binding IsFile}" Content="Файлы" Command="{Binding SetKindCommand}" CommandParameter="file" />
+              <Button Classes="schip" Classes.on="{Binding IsVoice}" Content="Голосовые" Command="{Binding SetKindCommand}" CommandParameter="voice" />
+              <Button Classes="schip" Classes.on="{Binding IsLink}" Content="Ссылки" Command="{Binding SetKindCommand}" CommandParameter="link" />
+              <Button Classes="schip" Classes.on="{Binding IsPoll}" Content="Опросы" Command="{Binding SetKindCommand}" CommandParameter="poll" />
+            </StackPanel>
+          </ScrollViewer>
+          <TextBlock DockPanel.Dock="Top" Classes="head" Text="{Binding Search.FoundText}" Margin="16,10,16,4" IsVisible="{Binding Search.ShowResults}" />
+        <ListBox ItemsSource="{Binding Search.Results}" Background="Transparent" Name="Results" IsVisible="{Binding Search.ShowResults}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Button Classes="flat" CornerRadius="0" Command="{Binding $parent[UserControl].((vm:ChatViewModel)DataContext).Search.PickCommand}" CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="Auto,*,Auto" Margin="16,7">
+                  <Border Classes="ava s" c:Paint.AvatarColor="{Binding Avatar.Color, FallbackValue=5}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+                  <StackPanel Grid.Column="1" Margin="12,0">
+                    <TextBlock Text="{Binding Author}" FontWeight="SemiBold" />
+                    <TextBlock Classes="muted" FontSize="14" TextTrimming="CharacterEllipsis">
+                      <Run Text="{Binding Before}" /><Run Text="{Binding Match}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" /><Run Text="{Binding After}" />
+                    </TextBlock>
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Date}" />
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        </DockPanel>
+      </Border>
+      <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="20,0,20,16" Classes="pill" MaxWidth="560" IsVisible="{Binding PlayerProblem, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <TextBlock Text="{Binding PlayerProblem}" />
+      </Border>
+      <Border VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,10" Classes="pill" IsVisible="{Binding Search.Error, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <TextBlock Text="{Binding Search.Error}" />
+      </Border>
+
+      <!-- перейти к дате -->
+      <Panel Background="#59000000" IsVisible="{Binding Calendar.IsOpen}" Name="CalendarOverlay">
+        <Border Classes="panel" Width="330" Padding="16,14,16,12" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <StackPanel DataContext="{Binding Calendar}">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8">
+              <Button Classes="icon" Command="{Binding PreviousMonthCommand}"><c:Icon Data="{StaticResource IcLeft}" Foreground="{DynamicResource Accent}" /></Button>
+              <TextBlock Grid.Column="1" Text="{Binding MonthTitle}" Classes="title" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <Button Grid.Column="2" Classes="icon" Command="{Binding NextMonthCommand}"><c:Icon Data="{StaticResource IcRight}" Foreground="{DynamicResource Accent}" /></Button>
+            </Grid>
+            <UniformGrid Columns="7" Margin="0,0,0,2">
+              <TextBlock Classes="head" Text="пн" HorizontalAlignment="Center" /><TextBlock Classes="head" Text="вт" HorizontalAlignment="Center" />
+              <TextBlock Classes="head" Text="ср" HorizontalAlignment="Center" /><TextBlock Classes="head" Text="чт" HorizontalAlignment="Center" />
+              <TextBlock Classes="head" Text="пт" HorizontalAlignment="Center" /><TextBlock Classes="head" Text="сб" HorizontalAlignment="Center" />
+              <TextBlock Classes="head" Text="вс" HorizontalAlignment="Center" />
+            </UniformGrid>
+            <ItemsControl ItemsSource="{Binding Cells}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Classes="bare" Height="40" HorizontalAlignment="Stretch" Command="{Binding $parent[ItemsControl].((vm:CalendarViewModel)DataContext).PickCommand}" CommandParameter="{Binding}">
+                    <Panel>
+                      <Ellipse Width="38" Height="38" Fill="{DynamicResource Accent}" IsVisible="{Binding IsSelected}" />
+                      <TextBlock Text="{Binding Text}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15"
+                                 Opacity="{Binding HasMessages, Converter={x:Static app:Conv.DayOpacity}}"
+                                 FontWeight="{Binding HasMessages, Converter={x:Static app:Conv.DayWeight}}"
+                                 Classes.sel="{Binding IsSelected}" />
+                      <Ellipse Width="4" Height="4" Fill="{DynamicResource Accent}" VerticalAlignment="Bottom" Margin="0,0,0,5" IsVisible="{Binding Dot}" />
+                    </Panel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+              <Button Classes="bare" Command="{Binding FirstCommand}"><TextBlock Text="К первому сообщению" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,8" /></Button>
+              <Button Grid.Column="2" Classes="bare" Command="{Binding CloseCommand}"><TextBlock Text="Закрыть" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,8" /></Button>
+            </Grid>
+            <TextBlock Classes="muted" FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" Text="Точка — день с сообщениями; щелчок переходит к нему" />
+          </StackPanel>
+        </Border>
+      </Panel>
+    </Panel>
+    </DockPanel>
+
+    <!-- шкала по неделям -->
+    <Border Grid.Row="2" Height="62" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="16,0,12,0">
+        <StackPanel VerticalAlignment="Center" Width="130">
+          <TextBlock Text="{Binding VisibleMonth}" FontWeight="SemiBold" />
+          <TextBlock Classes="muted" Text="шкала по неделям" />
+        </StackPanel>
+        <c:WeekBars Grid.Column="1" Height="36" Margin="10,0" Weeks="{Binding Weeks}" Current="{Binding CurrentWeek}" Fill="{DynamicResource Accent}"
+                    Command="{Binding GoToWeekCommand}" />
+        <Button Grid.Column="2" Classes="icon soft" Command="{Binding Calendar.OpenCommand}" ToolTip.Tip="Перейти к дате"><c:Icon Data="{StaticResource IcCalendar}" /></Button>
+      </Grid>
+    </Border>
+
+    <!-- статистика вместо ленты -->
+    <v:StatsView Grid.Row="0" Grid.RowSpan="3" DataContext="{Binding Stats}" IsVisible="{Binding $parent[UserControl].((vm:ChatViewModel)DataContext).IsStatsOpen}" />
+
+    <!-- встроенный плеер видео -->
+    <Grid Grid.RowSpan="3" Background="Black" IsVisible="{Binding Video, Converter={x:Static ObjectConverters.IsNotNull}}" RowDefinitions="Auto,*,Auto,Auto">
+      <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="10" DataContext="{Binding Video}">
+        <Button Classes="icon" Command="{Binding CloseCommand}"><c:Icon Data="{StaticResource IcBack}" Foreground="White" /></Button>
+        <StackPanel Grid.Column="1" Margin="10,0">
+          <TextBlock Text="{Binding Author}" Foreground="White" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Info}" Foreground="#AAAAAA" FontSize="13" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Button Grid.Column="2" Classes="icon" Command="{Binding ShowInChatCommand}" ToolTip.Tip="Показать в чате"><c:Icon Data="{StaticResource IcChat}" Foreground="White" /></Button>
+        <Button Grid.Column="3" Classes="icon" Command="{Binding OpenExternalCommand}" ToolTip.Tip="Открыть в системном плеере"><c:Icon Data="{StaticResource IcExternal}" Foreground="White" /></Button>
+        <Button Grid.Column="4" Classes="icon" Command="{Binding CloseCommand}" ToolTip.Tip="Закрыть (Esc)"><c:Icon Data="{StaticResource IcClose}" Foreground="White" /></Button>
+      </Grid>
+      <Button Grid.Row="1" Classes="bare" Command="{Binding Video.ToggleCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+        <Panel>
+          <Border CornerRadius="{Binding Video.IsRound, Converter={x:Static app:Conv.RoundCorner}, FallbackValue=0}" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Source="{Binding Video.Player.Frame}" Stretch="Uniform" MaxWidth="{Binding $parent[Button].Bounds.Width}" MaxHeight="{Binding $parent[Button].Bounds.Height}" />
+          </Border>
+          <Border Classes="circle" Background="#80000000" Width="72" Height="72" CornerRadius="36" HorizontalAlignment="Center" VerticalAlignment="Center"
+                  IsVisible="{Binding !Video.Player.IsPlaying, FallbackValue=False}">
+            <c:Icon Data="{StaticResource IcPlay}" Filled="True" Foreground="White" Width="30" Height="30" />
+          </Border>
+          <TextBlock Text="{Binding Video.Player.Error}" Foreground="#FFB4A0" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20" TextWrapping="Wrap" />
+        </Panel>
+      </Button>
+      <TextBlock Grid.Row="2" Text="{Binding Video.Caption}" Foreground="White" FontSize="15" Margin="20,6" TextWrapping="Wrap" HorizontalAlignment="Center"
+                 IsVisible="{Binding Video.HasCaption, FallbackValue=False}" />
+      <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="16,8,16,18" DataContext="{Binding Video}">
+        <Button Classes="icon" Command="{Binding ToggleCommand}"><c:Icon Data="{Binding Player.IsPlaying, Converter={x:Static app:Conv.PlayPause}}" Filled="True" Foreground="White" /></Button>
+        <c:SeekBar Grid.Column="1" Margin="12,0" Value="{Binding Player.Position}" Command="{Binding SeekCommand}" Fill="White" Track="#55FFFFFF" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" Text="{Binding Player.TimeText}" Foreground="White" VerticalAlignment="Center" FontSize="13" />
+      </Grid>
+    </Grid>
+
+    <!-- просмотр фото -->
+    <Grid Grid.RowSpan="3" Background="Black" IsVisible="{Binding Viewer, Converter={x:Static ObjectConverters.IsNotNull}}" RowDefinitions="Auto,*,Auto">
+      <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="10" DataContext="{Binding Viewer}">
+        <Button Classes="icon" Command="{Binding CloseCommand}"><c:Icon Data="{StaticResource IcBack}" Foreground="White" /></Button>
+        <StackPanel Grid.Column="1" Margin="10,0">
+          <TextBlock Text="{Binding Author}" Foreground="White" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Info}" Foreground="#AAAAAA" FontSize="13" />
+        </StackPanel>
+        <Button Grid.Column="2" Classes="icon" Command="{Binding ShowInChatCommand}" ToolTip.Tip="Показать в чате"><c:Icon Data="{StaticResource IcChat}" Foreground="White" /></Button>
+        <Button Grid.Column="3" Classes="icon" Command="{Binding OpenExternalCommand}" ToolTip.Tip="Открыть в системе"><c:Icon Data="{StaticResource IcExternal}" Foreground="White" /></Button>
+        <Button Grid.Column="4" Classes="icon" Command="{Binding CloseCommand}" ToolTip.Tip="Закрыть (Esc)"><c:Icon Data="{StaticResource IcClose}" Foreground="White" /></Button>
+      </Grid>
+      <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" DataContext="{Binding Viewer}">
+        <Button Classes="icon" Margin="10" Command="{Binding PreviousCommand}"><c:Icon Data="{StaticResource IcLeft}" Foreground="White" Width="28" Height="28" /></Button>
+        <Image Grid.Column="1" Source="{Binding Image}" Stretch="Uniform" />
+        <TextBlock Grid.Column="1" Text="Фото не выгружено при экспорте" Foreground="#AAAAAA" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsMissing}" />
+        <Button Grid.Column="2" Classes="icon" Margin="10" Command="{Binding NextCommand}"><c:Icon Data="{StaticResource IcRight}" Foreground="White" Width="28" Height="28" /></Button>
+      </Grid>
+      <TextBlock Grid.Row="2" Text="{Binding Viewer.Caption}" Foreground="White" FontSize="15" Margin="20,10,20,20" TextWrapping="Wrap" HorizontalAlignment="Center"
+                 IsVisible="{Binding Viewer.HasCaption, FallbackValue=False}" />
+    </Grid>
+  </Grid>
+</UserControl>

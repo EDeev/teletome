@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Teletome для телефона (Android 8+). Сети не нужно: чат читается из выбранной папки или архива -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <ApplicationId>ru.lightearth.teletome</ApplicationId>
+    <ApplicationTitle>Teletome</ApplicationTitle>
+    <!-- versionCode из версии: 0.1.0 → 100, 1.2.3 → 10203 (как у Rynda) -->
+    <ApplicationVersion Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(Version)', '^\d{1,2}\.\d{1,2}\.\d{1,2}$'))">$([MSBuild]::Add($([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse('$(Version)').Major), 10000)), $([MSBuild]::Multiply($([System.Version]::Parse('$(Version)').Minor), 100)))), $([System.Version]::Parse('$(Version)').Build)))</ApplicationVersion>
+    <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">1</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <!-- libvlc 3.6.5 из VideoLAN.LibVLC.Android собрана под страницы 4 КБ; устройства Android 16 со страницами 16 КБ потребуют
+         новую сборку libvlc. Телефоны владельца — 4 КБ; предупреждение известно, следить за выходом libvlc 4 -->
+    <NoWarn>$(NoWarn);XA0141</NoWarn>
+  </PropertyGroup>
+  <Target Name="CheckVersionForAndroid" BeforeTargets="BeforeBuild">
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(Version)', '^\d{1,2}\.\d{1,2}\.\d{1,2}$'))"
+           Text="Версия «$(Version)» не подходит для Android: нужна X.Y.Z, каждое число от 0 до 99" />
+  </Target>
+  <ItemGroup>
+    <AndroidResource Include="Icon.png">
+      <Link>Resources\drawable\Icon.png</Link>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" />
+    <PackageReference Include="VideoLAN.LibVLC.Android" />
+    <ProjectReference Include="..\Teletome.App\Teletome.App.csproj" />
+  </ItemGroup>
+</Project>

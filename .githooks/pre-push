@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Перед push в main — проверки Teletome. Ставится: ./checks.sh --install-hook. Обойти разово: git push --no-verify
+#
+# checks.sh собирает то, что лежит на диске. Чтобы «зелёное» относилось ровно к тому, что уходит, перед ним требуем:
+# уходит текущий коммит (HEAD) и в рабочей папке нет ничего незакоммиченного — иначе забытый в git add файл
+# локально соберётся, а в репозиторий уйдёт без него, и проверить это дальше некому (CI только здесь).
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [[ "$remote_ref" == "refs/heads/main" ]] || continue
+  [[ "$local_sha" =~ ^0+$ ]] && continue   # удаление ветки — проверять нечего
+
+  if [[ "$local_sha" != "$(git rev-parse HEAD)" ]]; then
+    echo "✗ В main уходит не текущий коммит ($local_sha), а проверки собирают рабочую папку (HEAD)."
+    echo "  Переключитесь на отправляемую ветку и повторите push."
+    exit 1
+  fi
+  if [[ -n "$(git -C "$root" status --porcelain)" ]]; then
+    echo "✗ В рабочей папке есть незакоммиченное — проверки прошли бы не на том, что уходит:"
+    git -C "$root" status --short | head -20
+    echo "  Закоммитьте или уберите (git stash -u) и повторите push."
+    exit 1
+  fi
+  exec "$root/checks.sh"
+done

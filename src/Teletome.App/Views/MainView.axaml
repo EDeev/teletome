@@ -1,0 +1,537 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Teletome.App.ViewModels"
+             xmlns:c="using:Teletome.App.Controls"
+             xmlns:v="using:Teletome.App.Views"
+             xmlns:app="using:Teletome.App"
+             x:Class="Teletome.App.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             Background="{DynamicResource Bg}" DragDrop.AllowDrop="True">
+  <!-- Оболочка. Широко (окно): список чатов | лента | «Информация». Узко (телефон): одна колонка — старт или список,
+       чат с разделами внизу. Раскладку выбирает MainView.axaml.cs по ширине -->
+  <UserControl.Styles>
+    <Style Selector="Button.crx">
+      <Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" /><Setter Property="Margin" Value="0,-4,-6,-4" />
+      <Setter Property="Padding" Value="0" /><Setter Property="CornerRadius" Value="8" /><Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" /><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="Opacity" Value="0" />
+      <Setter Property="IsHitTestVisible" Value="False" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.crx c|Icon"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></Style>
+    <Style Selector="Button.crx:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#33808C99" /></Style>
+    <Style Selector="Button.row:pointerover Button.crx"><Setter Property="Opacity" Value="1" /><Setter Property="IsHitTestVisible" Value="True" /></Style>
+    <Style Selector="Button.row.open:pointerover TextBlock.date"><Setter Property="Opacity" Value="0" /></Style>
+    <Style Selector="Button.row.on Button.crx c|Icon"><Setter Property="Foreground" Value="{DynamicResource OnActiveMuted}" /></Style>
+    <!-- сегменты в настройках: тема, масштаб, размер текста, скорость -->
+    <Style Selector="Border.segs"><Setter Property="Background" Value="{DynamicResource Bg2}" /><Setter Property="CornerRadius" Value="10" /><Setter Property="Padding" Value="3" /></Style>
+    <Style Selector="RadioButton.seg">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="b" CornerRadius="8" Background="Transparent" Height="30" Padding="10,0" Margin="1,0">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Setter Property="FontSize" Value="13.5" /><Setter Property="Cursor" Value="Hand" /><Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="RadioButton.seg:pointerover /template/ Border#b"><Setter Property="Background" Value="#29808C99" /></Style>
+    <Style Selector="RadioButton.seg:checked /template/ Border#b"><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="RadioButton.seg:checked /template/ ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="RadioButton.seg:checked TextBlock"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="TextBlock.sec"><Setter Property="Foreground" Value="{DynamicResource Accent}" /><Setter Property="FontSize" Value="13.5" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,16,0,2" /></Style>
+    <Style Selector="Grid.set"><Setter Property="Margin" Value="0,8" /></Style>
+    <Style Selector="Border.navpill"><Setter Property="Padding" Value="18,3" /><Setter Property="CornerRadius" Value="14" /></Style>
+    <Style Selector="RadioButton.nav:checked Border.navpill"><Setter Property="Background" Value="{DynamicResource AccentSoft}" /></Style>
+    <Style Selector="Border.hero"><Setter Property="CornerRadius" Value="18" /><Setter Property="Padding" Value="18,20,18,16" /><Setter Property="Background" Value="{DynamicResource MeCard}" /></Style>
+    <Style Selector="Border.how"><Setter Property="CornerRadius" Value="16" /><Setter Property="Padding" Value="14,12,14,10" /><Setter Property="Background" Value="{DynamicResource Tile}" /></Style>
+    <Style Selector="Border.step"><Setter Property="Width" Value="22" /><Setter Property="Height" Value="22" /><Setter Property="CornerRadius" Value="11" /><Setter Property="Background" Value="{DynamicResource Accent}" /><Setter Property="Margin" Value="0,-1,10,0" /><Setter Property="VerticalAlignment" Value="Top" /></Style>
+    <Style Selector="Border.step TextBlock"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /><Setter Property="FontSize" Value="12" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+    <Style Selector="Grid.set TextBlock.t"><Setter Property="FontSize" Value="15" /></Style>
+    <Style Selector="Grid.set TextBlock.d"><Setter Property="FontSize" Value="13" /><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  </UserControl.Styles>
+
+  <UserControl.Resources>
+    <DataTemplate x:Key="ChatRow" x:DataType="vm:ChatListItem">
+      <Grid ColumnDefinitions="Auto,*" Margin="9">
+        <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
+            <!-- закрыть чат: крестик появляется при наведении на месте даты и не перекрывает превью -->
+            <Panel Grid.Column="1" Margin="8,0,0,0">
+              <TextBlock Classes="muted date" FontSize="12.5" Text="{Binding Date}" VerticalAlignment="Center" />
+              <Button Classes="crx" IsVisible="{Binding IsOpen}" ToolTip.Tip="Закрыть чат (средняя кнопка мыши)"
+                      Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).CloseChatCommand}" CommandParameter="{Binding}">
+                <c:Icon Data="{StaticResource IcClose}" Width="16" Height="16" />
+              </Button>
+            </Panel>
+          </Grid>
+          <TextBlock Classes="muted" FontSize="14.5" Text="{Binding Preview}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <LayoutTransformControl Name="ZoomBox">
+  <Panel>
+    <Grid Name="Columns" ColumnDefinitions="320,*,Auto">
+
+      <!-- список чатов -->
+      <Border Name="Side" Grid.Column="0" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" Height="56" ColumnDefinitions="Auto,*,Auto" Margin="8,0">
+            <Button Classes="icon" ToolTip.Tip="Меню" Command="{Binding ToggleMenuCommand}"><c:Icon Data="{StaticResource IcMenu}" /></Button>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="6,0">
+              <v:Logo Width="26" Height="26" />
+              <TextBlock Text="Teletome" Classes="title" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button Grid.Column="2" Classes="icon" Command="{Binding ToggleSideCommand}" ToolTip.Tip="Свернуть список"><c:Icon Data="{StaticResource IcCollapse}" /></Button>
+          </Grid>
+          <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,8,*" Margin="12,10,12,14">
+            <Button Classes="ghost" Command="{Binding OpenFolderCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть папку выгрузки (Ctrl+O)">
+              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Папка" /></StackPanel>
+            </Button>
+            <Button Grid.Column="2" Classes="ghost" Command="{Binding OpenArchiveCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть архив выгрузки">
+              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив .zip" /></StackPanel>
+            </Button>
+          </Grid>
+          <ScrollViewer>
+            <StackPanel Margin="8,0">
+              <TextBlock Classes="head" Text="Открытые" Margin="4,8,4,4" IsVisible="{Binding HasChat}" />
+              <ItemsControl ItemsSource="{Binding OpenChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="flat row open" Classes.on="{Binding IsSelected}" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}"
+                            CommandParameter="{Binding}" ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
+                      <Button.ContextMenu>
+                        <ContextMenu>
+                          <MenuItem Header="Закрыть чат" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).CloseChatCommand}" CommandParameter="{Binding}" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="head" Text="Недавние" Margin="4,12,4,4" IsVisible="{Binding HasRecent}" />
+              <ItemsControl ItemsSource="{Binding RecentChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <!-- список свёрнут в полоску: аватары чатов, внизу «Папка», «Архив», «Развернуть» -->
+      <Border Name="SideMini" Grid.Column="0" IsVisible="False" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+        <DockPanel>
+          <Button DockPanel.Dock="Top" Classes="icon" Height="56" HorizontalAlignment="Center" ToolTip.Tip="Меню" Command="{Binding ToggleMenuCommand}"><c:Icon Data="{StaticResource IcMenu}" /></Button>
+          <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,8,0,12" Spacing="2">
+            <Button Classes="icon" Command="{Binding OpenFolderCommand}" ToolTip.Tip="Открыть папку выгрузки (Ctrl+O)"><c:Icon Data="{StaticResource IcFolder}" /></Button>
+            <Button Classes="icon" Command="{Binding OpenArchiveCommand}" ToolTip.Tip="Открыть архив выгрузки"><c:Icon Data="{StaticResource IcZip}" /></Button>
+            <Button Classes="icon" Command="{Binding ToggleSideCommand}" ToolTip.Tip="Развернуть список"><c:Icon Data="{StaticResource IcExpand}" /></Button>
+          </StackPanel>
+          <ScrollViewer>
+            <StackPanel Margin="6,6,6,0" Spacing="2">
+              <ItemsControl ItemsSource="{Binding OpenChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ChatListItem">
+                    <Button Classes="flat row open" Classes.on="{Binding IsSelected}" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="{Binding Name}"
+                            Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}">
+                      <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Border Height="1" Background="{DynamicResource Line}" Margin="8,4" IsVisible="{Binding HasRecent}" />
+              <ItemsControl ItemsSource="{Binding RecentChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ChatListItem">
+                    <Button Classes="flat row" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="{Binding Name}"
+                            Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}">
+                      <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <!-- середина: чат или пустое состояние -->
+      <Panel Grid.Column="1" Name="Middle">
+        <c:Wallpaper Name="EmptyWall" Background="{DynamicResource Wall}" Dots="{DynamicResource WallDot}" IsVisible="{Binding !HasChat}" />
+        <ScrollViewer Name="EmptyScroll" IsVisible="{Binding !HasChat}">
+          <StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" MaxWidth="380" Margin="22">
+            <v:Logo Width="92" Height="92" HorizontalAlignment="Center" />
+            <TextBlock Text="Teletome" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock Classes="muted" FontSize="15" TextAlignment="Center" TextWrapping="Wrap"
+                       Text="Листайте экспорт чата Telegram как книгу: лента, поиск, даты, медиа и участники. Без сети и без аккаунта." />
+            <Button Classes="primary" Height="50" HorizontalAlignment="Stretch" Command="{Binding OpenFolderCommand}" Margin="0,8,0,0">
+              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Открыть папку экспорта" FontSize="16" /></StackPanel>
+            </Button>
+            <Button Classes="ghost" Height="50" HorizontalAlignment="Stretch" Command="{Binding OpenArchiveCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Открыть архив .zip" FontSize="16" /></StackPanel>
+            </Button>
+            <Button Classes="bare" HorizontalAlignment="Center" Command="{Binding OpenDemoCommand}">
+              <TextBlock Text="Посмотреть демо" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="15" Margin="8" />
+            </Button>
+            <StackPanel Name="PhoneRecent" IsVisible="False" Margin="0,10,0,0">
+              <TextBlock Classes="head" Text="Открытые" Margin="2,0,0,4" IsVisible="{Binding HasOpen}" />
+              <ItemsControl ItemsSource="{Binding OpenChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="flat" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="head" Text="Недавние" Margin="2,8,0,4" IsVisible="{Binding HasRecent}" />
+              <ItemsControl ItemsSource="{Binding RecentChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="flat" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+        <!-- телефон, стартовый экран: открытые, карточка «Откройте выгрузку чата», недавние, шаги выгрузки (решение 37) -->
+        <DockPanel Name="PhoneStart" IsVisible="False" Background="{DynamicResource Bg}">
+          <Grid DockPanel.Dock="Top" Height="56" ColumnDefinitions="Auto,*" Margin="8,0">
+            <Button Classes="icon" ToolTip.Tip="Меню" Command="{Binding ToggleMenuCommand}"><c:Icon Data="{StaticResource IcMenu}" /></Button>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="6,0">
+              <v:Logo Width="26" Height="26" />
+              <TextBlock Text="Teletome" Classes="title" VerticalAlignment="Center" />
+            </StackPanel>
+          </Grid>
+          <ScrollViewer>
+            <StackPanel Margin="8,0,8,16">
+              <TextBlock Classes="head" Text="Открытые" Margin="4,8,4,4" IsVisible="{Binding HasOpen}" />
+              <ItemsControl ItemsSource="{Binding OpenChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Border Classes="hero" Margin="4,8,4,6">
+                <StackPanel Spacing="4" HorizontalAlignment="Stretch">
+                  <v:Logo Width="56" Height="56" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                  <TextBlock Text="Откройте выгрузку чата" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                  <TextBlock Classes="muted" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="280" HorizontalAlignment="Center"
+                             Text="Папка или архив .zip из Telegram Desktop. Несколько выгрузок одного чата склеятся в одну ленту" />
+                  <Grid ColumnDefinitions="*,8,*" Margin="0,14,0,0">
+                    <Button Classes="primary" HorizontalAlignment="Stretch" Command="{Binding OpenFolderCommand}">
+                      <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Папка" /></StackPanel>
+                    </Button>
+                    <Button Grid.Column="2" Classes="ghost" HorizontalAlignment="Stretch" Command="{Binding OpenArchiveCommand}">
+                      <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив .zip" /></StackPanel>
+                    </Button>
+                  </Grid>
+                </StackPanel>
+              </Border>
+              <TextBlock Classes="head" Text="Недавние" Margin="4,12,4,4" IsVisible="{Binding HasRecent}" />
+              <ItemsControl ItemsSource="{Binding RecentChats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Border Classes="how" Margin="4,14,4,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="Как выгрузить чат" FontSize="14" FontWeight="SemiBold" />
+                  <Grid ColumnDefinitions="Auto,*"><Border Classes="step"><TextBlock Text="1" /></Border>
+                    <TextBlock Grid.Column="1" TextWrapping="Wrap" FontSize="13.5"><Run Text="Telegram Desktop" FontWeight="SemiBold" /><Run Text=" на компьютере: откройте чат, ⋮, «Экспорт истории чата»" /></TextBlock></Grid>
+                  <Grid ColumnDefinitions="Auto,*"><Border Classes="step"><TextBlock Text="2" /></Border>
+                    <TextBlock Grid.Column="1" TextWrapping="Wrap" FontSize="13.5"><Run Text="Формат " /><Run Text="JSON" FontWeight="SemiBold" /><Run Text=", отметьте фото, видео и файлы, которые нужны" /></TextBlock></Grid>
+                  <Grid ColumnDefinitions="Auto,*"><Border Classes="step"><TextBlock Text="3" /></Border>
+                    <TextBlock Grid.Column="1" TextWrapping="Wrap" FontSize="13.5" Text="Перенесите папку или архив на телефон и откройте здесь" /></Grid>
+                  <Button Classes="bare" HorizontalAlignment="Left" Margin="22,0,0,0" Command="{Binding OpenDemoCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="2" Margin="6,4">
+                      <TextBlock Text="Посмотреть на примере" Foreground="{DynamicResource Accent}" FontWeight="Medium" FontSize="13.5" />
+                      <c:Icon Data="{StaticResource IcRight}" Width="16" Height="16" Foreground="{DynamicResource Accent}" />
+                    </StackPanel>
+                  </Button>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+
+        <DockPanel IsVisible="{Binding HasChat}">
+          <!-- телефон: разделы внизу -->
+          <Border DockPanel.Dock="Bottom" Name="PhoneNav" IsVisible="False" Height="64" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+            <UniformGrid Rows="1">
+              <RadioButton Classes="nav" GroupName="nav" IsChecked="{Binding PhoneTab, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}">
+                <StackPanel Spacing="2"><Border Classes="navpill" HorizontalAlignment="Center"><c:Icon Data="{StaticResource IcChat}" /></Border><TextBlock Text="Лента" FontSize="11.5" HorizontalAlignment="Center" /></StackPanel>
+              </RadioButton>
+              <RadioButton Classes="nav" GroupName="nav" IsChecked="{Binding PhoneTab, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}">
+                <StackPanel Spacing="2"><Border Classes="navpill" HorizontalAlignment="Center"><c:Icon Data="{StaticResource IcImage}" /></Border><TextBlock Text="Медиа" FontSize="11.5" HorizontalAlignment="Center" /></StackPanel>
+              </RadioButton>
+              <RadioButton Classes="nav" GroupName="nav" IsChecked="{Binding PhoneTab, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}">
+                <StackPanel Spacing="2"><Border Classes="navpill" HorizontalAlignment="Center"><c:Icon Data="{StaticResource IcUsers}" /></Border><TextBlock Text="Участники" FontSize="11.5" HorizontalAlignment="Center" /></StackPanel>
+              </RadioButton>
+              <RadioButton Classes="nav" GroupName="nav" IsChecked="{Binding PhoneTab, Converter={x:Static app:Conv.TabIs}, ConverterParameter=3}">
+                <StackPanel Spacing="2"><Border Classes="navpill" HorizontalAlignment="Center"><c:Icon Data="{StaticResource IcChart}" /></Border><TextBlock Text="Статистика" FontSize="11.5" HorizontalAlignment="Center" /></StackPanel>
+              </RadioButton>
+            </UniformGrid>
+          </Border>
+          <Panel>
+            <v:ChatView Name="Chat" DataContext="{Binding Current}" />
+            <v:InfoView Name="PhoneInfo" DataContext="{Binding Current}" IsVisible="False" />
+          </Panel>
+        </DockPanel>
+      </Panel>
+
+      <!-- «Информация» -->
+      <Border Grid.Column="2" Name="InfoColumn" Width="340" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
+        <v:InfoView Name="Info" DataContext="{Binding Current}" />
+      </Border>
+    </Grid>
+
+    <!-- загрузка -->
+    <Panel Background="#59000000" IsVisible="{Binding IsLoading}">
+      <Border Classes="panel" Width="320" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="10">
+          <TextBlock Text="{Binding LoadText}" TextWrapping="Wrap" />
+          <ProgressBar Value="{Binding LoadProgress}" Maximum="1" Foreground="{DynamicResource Accent}" />
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- ошибка -->
+    <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="16,0,16,90" MaxWidth="560" Classes="panel" Padding="16,12"
+            IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="{Binding Error}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="icon" Command="{Binding DismissErrorCommand}" Margin="8,0,0,0"><c:Icon Data="{StaticResource IcClose}" /></Button>
+      </Grid>
+    </Border>
+
+    <!-- настройки: разделами, как в макете; листаются, если не помещаются -->
+    <Panel Background="#59000000" IsVisible="{Binding IsSettingsOpen}">
+      <Border Classes="panel" Name="SettingsPanel" Width="600" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,24">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" Height="52" ColumnDefinitions="*,Auto" Margin="20,0,8,0">
+            <TextBlock Text="Настройки" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="icon" Command="{Binding CloseSettingsCommand}"><c:Icon Data="{StaticResource IcClose}" /></Button>
+          </Grid>
+          <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="20,12,20,14">
+            <Grid ColumnDefinitions="*,Auto" DataContext="{Binding SettingsPage}">
+              <TextBlock Classes="muted" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center"
+                         Text="«Кто я в чате»: нажмите на участника → «Это я». Ваши сообщения будут справа, как в Telegram." />
+              <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" Margin="16,0,0,0" Content="Сбросить всё" Command="{Binding ResetCommand}" />
+            </Grid>
+          </Border>
+          <ScrollViewer>
+          <StackPanel Margin="20,0,20,8" DataContext="{Binding SettingsPage}">
+            <TextBlock Classes="sec" Text="Вид" Margin="0,4,0,2" />
+            <StackPanel Margin="0,8" Spacing="8">
+              <StackPanel><TextBlock Text="Тема" FontSize="15" /></StackPanel>
+              <Border Classes="segs"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="ThemeIndex" Content="Светлая" IsChecked="{Binding ThemeIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="ThemeIndex" Content="Тёмная" IsChecked="{Binding ThemeIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /><RadioButton Classes="seg" GroupName="ThemeIndex" Content="Как в системе" IsChecked="{Binding ThemeIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /></UniformGrid></Border>
+            </StackPanel>
+            <StackPanel Margin="0,8" Spacing="8">
+              <StackPanel><TextBlock Text="Масштаб интерфейса" FontSize="15" /><TextBlock Classes="muted" FontSize="13" TextWrapping="Wrap" Text="Ctrl + колёсико мыши, Ctrl + «+» и «−», Ctrl + 0 возвращает 100 %" /></StackPanel>
+              <Border Classes="segs"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="ZoomIndex" Content="80 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="90 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="100 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="110 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=3}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="125 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=4}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="150 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=5}" /></UniformGrid></Border>
+            </StackPanel>
+            <StackPanel Margin="0,8" Spacing="8">
+              <StackPanel><TextBlock Text="Размер текста в ленте" FontSize="15" /></StackPanel>
+              <Border Classes="segs"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="TextScaleIndex" Content="Мелкий" IsChecked="{Binding TextScaleIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /><RadioButton Classes="seg" GroupName="TextScaleIndex" Content="Обычный" IsChecked="{Binding TextScaleIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="TextScaleIndex" Content="Крупный" IsChecked="{Binding TextScaleIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /><RadioButton Classes="seg" GroupName="TextScaleIndex" Content="Огромный" IsChecked="{Binding TextScaleIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=3}" /></UniformGrid></Border>
+            </StackPanel>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Узор на фоне ленты" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Wallpaper}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock Classes="sec" Text="Лента" />
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Время в 24-часовом формате" /><TextBlock Classes="d" Text="применится к вновь открытым чатам" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Time24}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <StackPanel Margin="0,8" Spacing="8">
+              <StackPanel><TextBlock Text="Формат даты" FontSize="15" /><TextBlock Classes="muted" FontSize="13" TextWrapping="Wrap" Text="в «Информации», разделах медиа, поиске и карточке участника" /></StackPanel>
+              <Border Classes="segs"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="DateFormatIndex" Content="1 декабря 2026" IsChecked="{Binding DateFormatIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /><RadioButton Classes="seg" GroupName="DateFormatIndex" Content="01.12.2026" IsChecked="{Binding DateFormatIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="DateFormatIndex" Content="2026-12-01" IsChecked="{Binding DateFormatIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /></UniformGrid></Border>
+            </StackPanel>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Показывать скрытый текст сразу" /><TextBlock Classes="d" Text="без щелчка по каждому" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowSpoilers}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Открывать последний чат при запуске" /><TextBlock Classes="d" Text="и место, где остановились" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding OpenLast}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock Classes="sec" Text="Поиск" />
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Не различать «е» и «ё»" /><TextBlock Classes="d" Text="«еще» находит и «ещё»" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding SearchFoldYo}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Искать другие формы слова" /><TextBlock Classes="d" Text="«отчёт» находит «отчёта» и «отчёты»" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding SearchWordForms}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Различать заглавные и строчные" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding SearchMatchCase}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock Classes="sec" Text="Медиа и файлы" />
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Скорость голосовых" /><TextBlock Classes="d" Text="с какой начинать" /></StackPanel>
+              <Border Grid.Column="1" Classes="segs" VerticalAlignment="Center"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="SpeedIndex" Content="1×" IsChecked="{Binding SpeedIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /><RadioButton Classes="seg" GroupName="SpeedIndex" Content="1,5×" IsChecked="{Binding SpeedIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="SpeedIndex" Content="2×" IsChecked="{Binding SpeedIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /></UniformGrid></Border>
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Воспроизводить кружки и GIF сами" /><TextBlock Classes="d" Text="без звука, пока они на экране" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Autoplay}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Спрашивать перед открытием файлов" /><TextBlock Classes="d" Text="в других программах; программы и скрипты из выгрузки не открываются вовсе" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding ConfirmOpen}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Папка для сохранений" /><TextBlock Classes="d" Text="{Binding SaveFolderText}" FontFamily="JetBrains Mono, DejaVu Sans Mono, Consolas, monospace" FontSize="12.5" /></StackPanel>
+              <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" VerticalAlignment="Center" Content="Изменить…" Command="{Binding PickSaveFolderCommand}" />
+            </Grid>
+            <TextBlock Classes="sec" Text="История" />
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Помнить недавние выгрузки" /><TextBlock Classes="d" Text="список на стартовом экране" /></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding RememberRecent}" OnContent="" OffContent="" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Забыть недавние и места в чатах" /></StackPanel>
+              <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" VerticalAlignment="Center" Content="Очистить" Command="{Binding ClearHistoryCommand}" />
+            </Grid>
+          </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Panel>
+
+    <!-- справка F1 -->
+    <Panel Background="#59000000" IsVisible="{Binding IsHelpOpen}">
+      <Border Classes="panel" Width="720" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" Height="52" ColumnDefinitions="*,Auto" Margin="20,0,8,0">
+            <TextBlock Text="Справка" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="icon" Command="{Binding CloseHelpCommand}"><c:Icon Data="{StaticResource IcClose}" /></Button>
+          </Grid>
+          <ScrollViewer MaxHeight="560">
+            <StackPanel Margin="20,4,20,18" Spacing="4">
+              <TextBlock Classes="head" Text="КЛАВИШИ" Margin="0,6,0,4" />
+              <ItemsControl ItemsSource="{x:Static v:Help.Keys}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="v:HelpKey">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,4,24,4">
+                      <TextBlock Text="{Binding What}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <Border Grid.Column="1" Background="{DynamicResource Bg2}" BorderBrush="{DynamicResource Line}" BorderThickness="1,1,1,2" CornerRadius="5" Padding="6,1"
+                              VerticalAlignment="Center" Margin="10,0,0,0">
+                        <TextBlock Text="{Binding Keys}" FontWeight="SemiBold" FontSize="12" />
+                      </Border>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="head" Text="КОМАНДНАЯ СТРОКА" Margin="0,14,0,4" />
+              <Border Background="{DynamicResource Bg2}" CornerRadius="8" Padding="12,8">
+                <ItemsControl ItemsSource="{x:Static v:Help.Cli}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="v:HelpKey">
+                      <StackPanel Margin="0,4">
+                        <TextBlock Text="{Binding Keys}" FontFamily="JetBrains Mono, DejaVu Sans Mono, Consolas, monospace" FontSize="12.5" TextWrapping="Wrap" />
+                        <TextBlock Classes="muted" Text="{Binding What}" FontSize="12.5" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+              <TextBlock Classes="muted" Margin="0,10,0,0" TextWrapping="Wrap" Text="{x:Static v:Help.About}" />
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Panel>
+
+    <!-- боковое меню, как в Telegram -->
+    <Panel IsVisible="{Binding IsMenuOpen}">
+      <Border Background="#66000000" PointerPressed="CloseMenu" />
+      <Border Width="300" HorizontalAlignment="Left" Background="{DynamicResource Bg}" BoxShadow="4 0 24 0 #40000000">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Padding="20,22,20,16" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+            <StackPanel Spacing="10">
+              <v:Logo Width="54" Height="54" HorizontalAlignment="Left" />
+              <TextBlock Text="Teletome" FontSize="18" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" Text="навигатор по выгрузкам чатов Telegram" />
+            </StackPanel>
+          </Border>
+          <TextBlock DockPanel.Dock="Bottom" Classes="muted" Margin="20,12,20,16" TextWrapping="Wrap" Text="{x:Static v:Help.Version}" />
+          <ScrollViewer>
+            <StackPanel Margin="8,8">
+              <StackPanel.Styles>
+                <Style Selector="Button.item"><Setter Property="Height" Value="44" /><Setter Property="Padding" Value="12,0" /><Setter Property="HorizontalAlignment" Value="Stretch" />
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Background" Value="Transparent" /><Setter Property="CornerRadius" Value="10" /><Setter Property="BorderThickness" Value="0" /></Style>
+                <Style Selector="Button.item:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Hover}" /></Style>
+                <Style Selector="Button.item TextBlock"><Setter Property="FontSize" Value="15" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+                <Style Selector="Button.item TextBlock.key"><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="FontSize" Value="12.5" /><Setter Property="Margin" Value="10,0,0,0" /></Style>
+              </StackPanel.Styles>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="folder"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcFolder}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть папку" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+O" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="zip"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcZip}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть архив .zip" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="add" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcHistory}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Добавить выгрузку" ToolTip.Tip="Ещё одна выгрузка этого же чата — склеится в одну ленту" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="stats" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcChart}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Статистика чата" /></Grid></Button>
+              <Border Height="1" Background="{DynamicResource Line}" Margin="8,6" />
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="save" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcBookmark}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Сохранить сессию" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+S" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="session"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcFile}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть сессию" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+Shift+O" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="demo"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcChat}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Демо-чат" /></Grid></Button>
+              <Border Height="1" Background="{DynamicResource Line}" Margin="8,6" />
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="theme"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcTheme}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Светлая / тёмная тема" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="settings"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcGear}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Настройки" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="help"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcHelp}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Справка" /><TextBlock Grid.Column="2" Classes="key" Text="F1" /></Grid></Button>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Panel>
+
+    <!-- «склеить?» -->
+    <Panel Background="#59000000" IsVisible="{Binding MergeQuestion, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Classes="panel" Width="460" Padding="22,20" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Склеить выгрузки?" FontSize="17" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding MergeQuestion}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Classes="ghost" Content="Открыть отдельно" Command="{Binding AnswerMergeCommand}" CommandParameter="no" />
+            <Button Classes="primary" Content="Склеить" Command="{Binding AnswerMergeCommand}" CommandParameter="yes" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- «открыть в другой программе?» -->
+    <Panel Background="#59000000" IsVisible="{Binding OpenQuestion, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Classes="panel" Width="440" Padding="22,20" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Открыть файл?" FontSize="17" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding OpenQuestion}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" FontSize="13" TextWrapping="Wrap" Text="Программы и скрипты из выгрузки Teletome не открывает. Вопрос отключается в настройках." />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Classes="ghost" Content="Отмена" Command="{Binding AnswerOpenCommand}" CommandParameter="no" />
+            <Button Classes="primary" Content="Открыть" Command="{Binding AnswerOpenCommand}" CommandParameter="yes" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- перетаскивание -->
+    <Border Name="DropHint" IsVisible="False" Background="#D93390EC" Margin="12" CornerRadius="16" BorderBrush="White" BorderThickness="2">
+      <TextBlock Text="Отпустите — откроется одним чатом" Foreground="White" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Panel>
+  </LayoutTransformControl>
+</UserControl>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Тесты Teletome (xUnit v3): разбор экспорта, модель, указатели, поиск, сессия, командная строка -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Маленькие обезличенные образцы экспорта и синтетический групповой чат -->
+    <None Include="Data\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <ProjectReference Include="..\..\src\Teletome.Core\Teletome.Core.csproj" />
+    <ProjectReference Include="..\..\src\Teletome.Cli\Teletome.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Teletome.App\Teletome.App.csproj" />
+  </ItemGroup>
+</Project>
