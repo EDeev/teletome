@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Teletome · макет картинки статистики 16:9</title>
+<style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2116,U+2212}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF}
+@font-face{font-family:Inter;src:url(inter-cyrillic.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-045F,U+0490-0491}
+*{box-sizing:border-box}
+body{margin:0;background:#2b2f36;font-family:Inter,system-ui,sans-serif;color:#e8eaed}
+/* панель макета (на картинку не идёт) */
+.mk{position:sticky;top:0;z-index:5;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:#1f2329;font-size:13px}
+.mk b{font-size:14px}
+.seg{display:flex;background:#2c3038;border-radius:8px;padding:2px}
+.seg button{border:0;background:none;color:#c8cdd3;padding:5px 10px;border-radius:6px;font:inherit;cursor:pointer}
+.seg button.on{background:#3390EC;color:#fff}
+.mk .note{flex-basis:100%;color:#9aa3ad;line-height:18px}
+.frame{padding:24px;display:flex;justify-content:center}
+.scaler{width:1280px;height:720px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.scaler.full{width:1920px;height:1080px}
+
+/* ---------- сама картинка: 1920 × 1080, сохраняется как 2560 × 1440 ---------- */
+.poster{--bg:#0E1621;--card:#17212B;--text:#F5F5F5;--muted:#92A1B1;--accent:#5EB5F7;--track:rgba(94,181,247,.14);--chip:#202B38;--cell0:rgba(94,181,247,.07);
+  width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);color:var(--text);padding:44px 48px 48px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:22px}
+.poster.light{--bg:#F4F4F5;--card:#FFFFFF;--text:#000;--muted:#6B7074;--accent:#2871BA;--track:rgba(40,113,186,.12);--chip:#F1F3F5;--cell0:rgba(40,113,186,.07)}
+.hd{display:flex;align-items:flex-start;gap:24px}
+.hd .t{flex:1;min-width:0}
+.hd .k{font-size:18px;color:var(--muted)}
+.hd h1{margin:2px 0 4px;font-size:40px;line-height:46px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .p{font-size:20px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600}
+.brand svg{width:46px;height:46px}
+.hd .r{text-align:right}
+.hd .r .when{margin-top:10px;font-size:15px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:22px}
+.kpi{background:var(--card);border-radius:18px;padding:18px 22px}
+.kpi .v{font-size:34px;line-height:40px;font-weight:700}
+.kpi .l{font-size:16px;color:var(--muted);margin-top:2px}
+.kpi .n{font-size:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .d{font-size:15px;color:var(--accent);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:22px;min-height:0}
+.card{background:var(--card);border-radius:18px;padding:20px 24px 22px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.card h3{margin:0;font-size:20px;line-height:24px;font-weight:600}
+.card .s{font-size:15px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .b{flex:1;min-height:0;margin-top:16px;display:flex;flex-direction:column}
+.w5{grid-column:span 5}.w4{grid-column:span 4}.w3{grid-column:span 3}.w6{grid-column:span 6}.w7{grid-column:span 7}
+/* столбцы: занимают всю высоту блока */
+.bars{flex:1;min-height:0;display:flex;align-items:flex-end;gap:3px;position:relative;padding-top:22px}
+.bars i{flex:1;background:var(--accent);opacity:.7;border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars i.pk{opacity:1}
+.bars i.pk::before{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);font-size:14px;font-weight:700;white-space:nowrap;color:var(--text)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+/* тепловая карта: клетки тянутся на всю ширину и высоту */
+.heat{flex:1;min-height:0;display:grid;grid-template-columns:28px repeat(24,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));gap:4px}
+.heat span{font-size:13px;color:var(--muted);align-self:center}
+.heat i{border-radius:4px;background:var(--accent)}
+.hx{display:grid;grid-template-columns:28px repeat(24,minmax(0,1fr));gap:4px;font-size:13px;color:var(--muted);margin-top:8px}
+/* кто сколько пишет: строк столько, сколько помещается, распределены по высоте */
+.rows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:5px;align-items:center;font-size:16px}
+.row .ava{grid-row:span 2;width:34px;height:34px}
+.row .mb{grid-column:2 / 4}
+.ava{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.mb i{display:block;height:100%;border-radius:5px;background:var(--accent)}
+.row .v{font-size:15px;color:var(--muted);text-align:right;white-space:nowrap}
+/* календарь: годами, клетки на всю ширину блока */
+.cal{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.yr{flex:1;min-height:0;display:flex;flex-direction:column}
+.yr .y{font-size:13px;color:var(--muted);margin-bottom:4px}
+.days{flex:1;min-height:0;display:grid;grid-template-rows:repeat(7,minmax(0,1fr));grid-auto-flow:column;gap:3px}
+.days i{border-radius:3px;background:var(--accent)}
+.days i.e{background:transparent}
+.months{flex:1;min-height:0;display:grid;gap:22px}
+.mo{display:flex;flex-direction:column;min-height:0}
+.mo .y{font-size:14px;color:var(--muted);margin-bottom:6px}
+.mdays{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:4px}
+.mdays i{border-radius:5px;position:relative;background:color-mix(in srgb,var(--accent) calc(var(--o,0) * 100%),var(--chip))}
+.mdays i.e{background:transparent}
+.mdays i b{position:absolute;left:6px;top:4px;font-size:12px;font-weight:600;color:var(--text);opacity:.8}
+.mdays i.o b{color:var(--muted);opacity:.5}
+.leg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);justify-content:flex-end}
+.leg i{width:14px;height:14px;border-radius:3px;background:var(--accent);display:inline-block}
+/* реакции и сообщения с реакциями */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:16px;padding:5px 12px;font-size:17px;font-weight:600}
+.top{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:10px}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center}
+.msg .tx{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .mt{font-size:14px;color:var(--muted)}
+.msg .c{font-size:17px;font-weight:700}
+/* частые слова: размер подбирается так, чтобы облако заняло всё место */
+.cloud{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:space-evenly;gap:6px 16px;line-height:1.1;overflow:hidden}
+.cloud span{color:var(--accent);font-weight:700;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags .chip{font-size:15px;font-weight:600;padding:4px 10px}
+.foot{position:absolute}
+</style>
+</head>
+<body>
+<div class="mk">
+  <b>Teletome · картинка статистики 16:9</b>
+  <div>Тема <span class="seg" data-g="theme"><button data-v="dark">Тёмная</button><button data-v="light">Светлая</button></span></div>
+  <div>Чат <span class="seg" data-g="chat"><button data-v="long">Группа, 2 года</button><button data-v="short">Группа, 3 месяца</button><button data-v="channel">Канал</button></span></div>
+  <div>Масштаб <span class="seg" data-g="zoom"><button data-v="fit">По окну</button><button data-v="full">1:1</button></span></div>
+  <div class="note">Картинка 1920 × 1080, сохраняется как 2560 × 1440 (в 4/3 раза крупнее). Каждый блок свёрстан под свою ячейку и заполняет её целиком: столбцы и тепловая карта тянутся по высоте, участников столько строк, сколько помещается, календарь на всю ширину (длинный чат — последние два года), облако слов подбирает размер под место. Данные вымышленные.</div>
+</div>
+<div class="frame"><div class="scaler" id="scaler"><div class="poster" id="poster"></div></div></div>
+
+<script>
+// ---------- данные: вымышленные, по зерну ----------
+function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32; }
+const N = n => n.toLocaleString('ru-RU');
+const PALETTE = ['#FF516A', '#FFA85C', '#665FFF', '#54CB68', '#28C9B7', '#2A9EF1', '#D669ED'];
+const NAMES = ['Анна Ветрова', 'Борис Ким', 'Глеб Орлов', 'Вера Соколова', 'Дина Лаптева', 'Марк Зуев', 'Игорь Смирнов', 'Ольга Белова', 'Пётр Котов', 'Нина Орлова',
+  'Сергей Лебедев', 'Юлия Морозова', 'Кирилл Павлов', 'Лена Жукова', 'Тимур Фёдоров', 'Ксения Киселёва', 'Роман Волков', 'Алина Соловьёва'];
+const ini = n => n.split(' ').map(x => x[0]).join('').slice(0, 2);
+const MS = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const dfmt = d => `${d.getDate()} ${MG[d.getMonth()]} ${d.getFullYear()}`;
+
+function makeChat(kind) {
+  const r = rng(kind === 'long' ? 241327 : kind === 'short' ? 380 : 208);
+  const long = kind !== 'short';
+  const days = kind === 'long' ? 832 : kind === 'short' ? 92 : 724;
+  const start = new Date(kind === 'long' ? 2024 : kind === 'short' ? 2026 : 2024, kind === 'long' ? 7 : kind === 'short' ? 8 : 11, kind === 'long' ? 31 : kind === 'short' ? 1 : 2);
+  const byDay = [];
+  for (let i = 0; i < days; i++) {
+    const d = new Date(+start + i * 864e5), m = d.getMonth();
+    const season = kind === 'channel' ? 0.35 : (m === 6 || m === 7) ? 0.05 : (m === 8 || m === 1) ? 1.6 : 1;
+    const busy = r() < (kind === 'channel' ? 0.3 : 0.7) ? Math.round(r() * r() * (kind === 'long' ? 90 : kind === 'short' ? 9 : 2) * season) : 0;
+    byDay.push({d, n: busy});
+  }
+  if (kind === 'long') { byDay[8].n = 613; byDay[17].n = 380; }
+  const total = byDay.reduce((a, b) => a + b.n, 0);
+  const weeks = []; for (let i = 0; i < days; i += 7) weeks.push(byDay.slice(i, i + 7).reduce((a, b) => a + b.n, 0));
+  const heat = Array.from({length: 7}, (_, d) => Array.from({length: 24}, (_, h) => {
+    const day = h < 7 ? 0.05 : h < 9 ? 0.4 : h < 19 ? 1 : 0.6; return Math.round(r() * 40 * day * (d > 4 ? 0.6 : 1)); }));
+  const people = (kind === 'long' ? NAMES : NAMES.slice(0, 6)).map((n, i) => ({n, c: Math.round(total * (0.3 / (i + 1) ** 0.9) * (0.8 + r() * 0.4)), color: PALETTE[i % 7]}))
+    .sort((a, b) => b.c - a.c);
+  const months = []; { let cur = null; for (const x of byDay) { const k = x.d.getFullYear() * 12 + x.d.getMonth(); if (!cur || cur.k !== k) months.push(cur = {k, d: x.d, n: 0}); cur.n += x.n; } }
+  const hours = Array.from({length: 24}, (_, h) => h >= 9 && h <= 21 ? Math.round(r() * 30 + (h === 10 ? 25 : 0)) : Math.round(r() * 3));
+  return {kind, start, end: new Date(+start + (days - 1) * 864e5), days, byDay, total, weeks, heat, people, months, hours,
+    name: kind === 'channel' ? 'Заметки о C#' : kind === 'short' ? 'Курсовой проект · защита' : 'Группа 101-202',
+    words: ['раздел', 'завтра', 'день', 'сегодня', 'пары', 'группы', 'делать', 'лабы', 'лекции', 'всем', 'отчёт', 'сдача', 'вопросы', 'макет', 'проект', 'ссылка', 'зачёт', 'пятницу', 'утра', 'общую', 'черновик', 'файл', 'успеваю', 'доделаю'],
+    tags: kind === 'channel' ? ['#csharp 41', '#linq 18', '#async 12', '#perf 9', '#новости 7'] : ['#отчёт 11', '#сети 6', '#general 3', '#python 2', '@vera_s 11', '@ankа_v 6'],
+    reacts: [['❤', 891], ['🔥', 844], ['👍', 416], ['⭐', 240], ['💯', 181], ['🤩', 170], ['🙏', 135], ['😁', 124]].map(([e, n]) => [e, kind === 'short' ? Math.round(n / 9) : n]),
+    topMsgs: [['поставьте реакцию, кто был на паре', 36], ['перенос занятия на пятницу, аудитория та же', 26], ['лабы принимают до конца недели, не забудьте отчёт', 26], ['ссылка на общую папку с материалами', 21], ['кто идёт на консультацию в среду?', 18]]};
+}
+
+// ---------- вёрстка ----------
+const LOGO = '<svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EB5F7"/><stop offset="1" stop-color="#2A8BE0"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g)"/><rect x="34" y="18" width="66" height="44" rx="14" fill="#fff" opacity=".35"/><rect x="26" y="32" width="66" height="44" rx="14" fill="#fff" opacity=".6"/><path fill="#fff" d="M32,46 H84 A14,14 0 0 1 98,60 V82 A14,14 0 0 1 84,96 H46 L28,106 V95 A14,14 0 0 1 18,82 V60 A14,14 0 0 1 32,46 Z"/><circle cx="42" cy="71" r="5" fill="#2A8BE0"/><circle cx="58" cy="71" r="5" fill="#2A8BE0"/><circle cx="74" cy="71" r="5" fill="#2A8BE0"/></svg>';
+const card = (w, h, s, body) => `<div class="card ${w}"><h3>${h}</h3><div class="s">${s}</div><div class="b">${body}</div></div>`;
+const ava = p => `<span class="ava" style="background:${p.color}">${ini(p.n)}</span>`;
+
+function barsCard(w, title, vals, labelsFn, unit) {
+  const max = Math.max(...vals), pk = vals.indexOf(max);
+  return card(w, title, `больше всего — ${labelsFn.peak(pk)}, ${N(max)}`,
+    `<div class="bars">${vals.map((v, i) => `<i class="${i === pk ? 'pk' : ''}" data-v="${N(v)}" style="height:${Math.max(1, v / max * 100)}%"></i>`).join('')}</div>
+     <div class="axis">${labelsFn.axis.map(x => `<span>${x}</span>`).join('')}</div>`);
+}
+function heatCard(w, c) {
+  const max = Math.max(...c.heat.flat()); let best = [0, 0];
+  c.heat.forEach((r, d) => r.forEach((v, h) => { if (v > c.heat[best[0]][best[1]]) best = [d, h]; }));
+  const D = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'], DA = ['понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу', 'воскресенье'];
+  const cells = c.heat.map((r, d) => `<span>${D[d]}</span>` + r.map(v => `<i style="opacity:${v ? .16 + .84 * v / max : .07}"></i>`).join('')).join('');
+  const ax = ['<span></span>', ...Array.from({length: 24}, (_, h) => `<span>${h % 6 === 0 || h === 23 ? h : ''}</span>`)].join('');
+  return card(w, 'Когда пишут', `чаще всего — ${DA[best[0]]} в ${best[1]}:00`, `<div class="heat">${cells}</div><div class="hx">${ax}</div>`);
+}
+function writersCard(w, c) {
+  const tot = c.people.reduce((a, b) => a + b.c, 0), max = c.people[0].c;
+  // строк — сколько помещается (подставляется после вёрстки, см. fit())
+  // две линии: имя и число сверху, полоска на всю ширину снизу
+  const rows = c.people.map(p => `<div class="row">${ava(p)}<span class="nm">${p.n}</span><span class="v">${N(p.c)} · ${Math.round(p.c / tot * 100)} %</span><span class="mb"><i style="width:${p.c / max * 100}%"></i></span></div>`).join('');
+  return card(w, 'Кто сколько пишет', `в среднем 42 знака в сообщении<span class="shown"></span>`, `<div class="rows" data-fit>${rows}</div>`);
+}
+function calendarCard(w, c) {
+  if (c.days <= 190) return monthsCard(w, c);
+  // последние 2 года (длинный чат) или весь чат; неделя — столбец, дни — строки
+  const end = c.end, years = c.days > 400 ? 2 : 1, blocks = [];
+  for (let y = years - 1; y >= 0; y--) {
+    const to = new Date(+end - y * 364 * 864e5), from = new Date(+to - (c.days > 400 ? 363 : c.days - 1) * 864e5);
+    const first = new Date(+from - ((from.getDay() + 6) % 7) * 864e5);
+    const map = new Map(c.byDay.map(x => [x.d.toDateString(), x.n]));
+    const max = Math.max(...c.byDay.map(x => x.n));
+    const cells = []; for (let t = +first; t <= +to; t += 864e5) { const d = new Date(t), v = map.get(d.toDateString());
+      cells.push(d < from || v == null ? '<i class="e"></i>' : `<i style="opacity:${v ? .2 + .8 * Math.min(1, v / (max * .5)) : .07}"></i>`); }
+    blocks.push(`<div class="yr"><div class="y">${MS[from.getMonth()]} ${from.getFullYear()} — ${MS[to.getMonth()]} ${to.getFullYear()}</div><div class="days" style="grid-template-columns:repeat(${Math.ceil(cells.length / 7)},minmax(0,1fr))">${cells.join('')}</div></div>`);
+  }
+  const rec = c.byDay.reduce((a, b) => b.n > a.n ? b : a), empty = c.byDay.filter(x => !x.n).length;
+  return card(w, 'Календарь активности', `рекорд — ${dfmt(rec.d)}, ${N(rec.n)}; пустых дней — ${N(empty)}`,
+    `<div class="cal">${blocks.join('')}<div class="leg">меньше <i style="opacity:.1"></i><i style="opacity:.35"></i><i style="opacity:.6"></i><i></i> больше</div></div>`);
+}
+// до полугода: месяцы рядом, в клетке номер дня; клетки заполняют блок и не растягиваются в полоски
+function monthsCard(w, c) {
+  const map = new Map(c.byDay.map(x => [x.d.toDateString(), x.n])), max = Math.max(...c.byDay.map(x => x.n));
+  const blocks = c.months.map(m => {
+    const y = m.d.getFullYear(), mo = m.d.getMonth(), first = new Date(y, mo, 1), dim = new Date(y, mo + 1, 0).getDate();
+    const pad = (first.getDay() + 6) % 7, cells = [];
+    for (let i = 0; i < pad; i++) cells.push('<i class="e"></i>');
+    for (let d = 1; d <= dim; d++) { const v = map.get(new Date(y, mo, d).toDateString());
+      cells.push(v == null ? `<i class="e o"><b>${d}</b></i>` : `<i style="--o:${v ? .25 + .75 * v / max : .07}"><b>${d}</b></i>`); }
+    while (cells.length < 42) cells.push('<i class="e"></i>');
+    return `<div class="mo"><div class="y">${['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'][mo]} ${y}</div><div class="mdays">${cells.join('')}</div></div>`;
+  });
+  const rec = c.byDay.reduce((a, b) => b.n > a.n ? b : a), empty = c.byDay.filter(x => !x.n).length;
+  return card(w, 'Календарь активности', `рекорд — ${dfmt(rec.d)}, ${N(rec.n)}; пустых дней — ${N(empty)}`,
+    `<div class="months" style="grid-template-columns:repeat(${blocks.length},minmax(0,1fr))">${blocks.join('')}</div>`);
+}
+function reactsCard(w, c) {
+  const tot = c.reacts.reduce((a, b) => a + b[1], 0);
+  return card(w, 'Реакции', `всего ${N(tot)}`, `<div class="chips">${c.reacts.map(([e, n]) => `<span class="chip">${e} ${N(n)}</span>`).join('')}</div>
+    <div class="top" data-fit>${c.topMsgs.map(([t, n], i) => `<div class="msg">${ava(c.people[i % c.people.length])}<div style="min-width:0"><div class="tx">${t}</div><div class="mt">${c.people[i % c.people.length].n}</div></div><span class="c">${n}</span></div>`).join('')}</div>`);
+}
+function wordsCard(w, c) {
+  return card(w, 'Частые слова', 'без служебных слов', `<div class="cloud" data-cloud>${c.words.map((x, i) => `<span data-w="${(1 - i / c.words.length) ** 1.4}">${x}</span>`).join('')}</div>
+    <div class="tags">${c.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>`);
+}
+
+function render() {
+  const c = makeChat(S.chat), P = document.getElementById('poster');
+  P.className = 'poster ' + (S.theme === 'light' ? 'light' : '');
+  const ch = c.kind === 'channel';
+  const kpis = [[N(c.total), ch ? 'постов' : 'сообщений', ch ? '+ 1 служебное' : '+ 82 служебных'],
+    [`${N(c.byDay.filter(x => x.n).length)} / ${N(c.days)}`, 'дней с сообщениями', `в среднем ${(c.total / c.byDay.filter(x => x.n).length).toFixed(1).replace('.', ',')} в день`],
+    [ch ? '3 дня' : '58 дней', 'самая длинная серия', ch ? 'подряд: 26 мая — 28 мая' : 'подряд: 31 авг. — 27 окт.'],
+    [ch ? '7 д 10 ч' : '24 д 22 ч', 'самая долгая тишина', ch ? '13 мар. — 20 мар.' : '21 июл. — 15 авг.'],
+    ch ? [N(9457), 'реакций', '👏 1 749 · 👍 1 658'] : ['1 мин', 'медиана ответа', 'по 2 931 ответу']];
+  const wl = c.weeks.length, wkAxis = [0, .25, .5, .75, 1].map(f => { const d = new Date(+c.start + Math.round(f * (wl - 1)) * 7 * 864e5); return `${MS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`; });
+  const wkPeak = i => { const d = new Date(+c.start + i * 7 * 864e5); return `неделя с ${d.getDate()} ${MG[d.getMonth()]}`; };
+  let cards;
+  if (ch) {
+    const mv = c.months.map(m => m.n), mAx = [0, .5, 1].map(f => { const m = c.months[Math.round(f * (c.months.length - 1))]; return `${MS[m.d.getMonth()]} ${String(m.d.getFullYear()).slice(2)}`; });
+    cards = [barsCard('w5', 'Посты по месяцам', mv, {peak: i => `${MS[c.months[i].d.getMonth()]} ${c.months[i].d.getFullYear()}`, axis: mAx}),
+      barsCard('w4', 'Во сколько публикуют', c.hours, {peak: i => `в ${i}:00`, axis: ['0', '6', '12', '18', '23']}),
+      wordsCard('w3', c).replace('Частые слова', 'Рубрики и слова'),
+      calendarCard('w6', c), reactsCard('w6', c)];
+  } else {
+    cards = [barsCard('w5', 'Сообщения по неделям', c.weeks, {peak: wkPeak, axis: wkAxis}), heatCard('w4', c), writersCard('w3', c),
+      calendarCard('w6', c), reactsCard('w3', c), wordsCard('w3', c)];
+  }
+  P.innerHTML = `<div class="hd"><div class="t"><div class="k">Статистика</div><h1>${c.name}</h1><div class="p">${dfmt(c.start).replace(/ \d{4}$/, c.start.getFullYear() === c.end.getFullYear() ? '' : ' ' + c.start.getFullYear())} — ${dfmt(c.end)} · ${ch ? 'весь канал' : 'все участники'}</div></div>
+    <div class="r"><div class="brand">${LOGO}Teletome</div><div class="when">сохранено 10 декабря 2026</div></div></div>
+    <div class="kpis" style="--n:${kpis.length}">${kpis.map(([v, l, n]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="n">${n}</div></div>`).join('')}</div>
+    <div class="grid">${cards.join('')}</div>`;
+  requestAnimationFrame(fit);
+}
+
+// после вёрстки: лишние строки участников и сообщений убираются, облако слов подгоняется под своё место
+function fit() {
+  for (const box of document.querySelectorAll('[data-fit]')) {
+    const kids = [...box.children]; kids.forEach(k => k.style.display = '');
+    const gapMin = box.classList.contains('rows') ? 8 : 10;
+    while (kids.filter(k => k.style.display !== 'none').length > 1) {
+      const vis = kids.filter(k => k.style.display !== 'none');
+      const need = vis.reduce((a, k) => a + k.offsetHeight, 0) + gapMin * (vis.length - 1);
+      if (need <= box.clientHeight) break;
+      vis.at(-1).style.display = 'none';
+    }
+    const shown = box.closest('.card').querySelector('.shown');
+    const n = kids.filter(k => k.style.display !== 'none').length;
+    if (shown) shown.textContent = n < kids.length ? `; показаны ${n} из ${kids.length}` : '';
+  }
+  for (const cl of document.querySelectorAll('[data-cloud]')) {
+    const spans = [...cl.children];
+    let lo = 8, hi = 80;
+    const apply = k => spans.forEach(s => s.style.fontSize = (14 + k * +s.dataset.w) + 'px');
+    for (let i = 0; i < 16; i++) { const mid = (lo + hi) / 2; apply(mid); (cl.scrollHeight <= cl.clientHeight + 1 && spans.at(-1).offsetTop + spans.at(-1).offsetHeight <= cl.clientHeight + 2) ? lo = mid : hi = mid; }
+    apply(lo);
+  }
+  const sc = document.getElementById('scaler'), P = document.getElementById('poster');
+  P.style.transform = S.zoom === 'full' ? '' : 'scale(' + (1280 / 1920) + ')';
+  sc.classList.toggle('full', S.zoom === 'full');
+  window.__ready = true;
+}
+
+const S = Object.assign({theme: 'dark', chat: 'long', zoom: 'fit'}, Object.fromEntries(new URLSearchParams(location.search)));
+function sync() { document.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', S[g.dataset.g] === b.dataset.v))); }
+document.querySelectorAll('.seg').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[g.dataset.g] = b.dataset.v; sync(); render(); }));
+sync(); document.fonts.ready.then(render);
+</script>
+</body>
+</html>

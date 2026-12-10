@@ -61,10 +61,11 @@
       </Grid>
     </DataTemplate>
     <DataTemplate x:Key="RankRowT" x:DataType="vm:RankRow">
-      <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,4">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,4">
         <Border Classes="ava xs" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
-        <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-        <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="8,0" Width="110" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <c:Meter Grid.Column="2" Value="{Binding Bar}" IsVisible="{Binding HasBar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" Margin="0,0,8,0" />
+        <TextBlock Grid.Column="3" Text="{Binding Value}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" />
       </Grid>
     </DataTemplate>
   </UserControl.Resources>
@@ -246,11 +247,11 @@
             <ItemsControl ItemsSource="{Binding Pairs}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:PairRow">
-                  <Grid ColumnDefinitions="Auto,Auto,Auto,*" Margin="0,4" ToolTip.Tip="{Binding Tip}">
+                  <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,4" ToolTip.Tip="{Binding Tip}">
                     <Border Classes="ava xs" c:Paint.AvatarColor="{Binding From.Color}"><TextBlock Text="{Binding From.Initials}" /></Border>
-                    <TextBlock Grid.Column="1" Text="→" Classes="muted" Margin="6,0" VerticalAlignment="Center" />
-                    <Border Grid.Column="2" Classes="ava xs" c:Paint.AvatarColor="{Binding To.Color}"><TextBlock Text="{Binding To.Initials}" /></Border>
-                    <TextBlock Grid.Column="3" Text="{Binding Count}" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding Names}" Width="130" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <c:Meter Grid.Column="2" Value="{Binding Bar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="3" Text="{Binding Count}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0" />
                   </Grid>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
@@ -281,7 +282,9 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TextRow">
                   <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
-                    <Grid ColumnDefinitions="*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" /><TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" /></Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="130" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                      <c:Meter Grid.Column="1" Value="{Binding Bar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" Margin="8,0" />
+                      <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
                   </Button>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
@@ -291,7 +294,9 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TextRow">
                   <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
-                    <Grid ColumnDefinitions="*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" /><TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" /></Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="130" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                      <c:Meter Grid.Column="1" Value="{Binding Bar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" Margin="8,0" />
+                      <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
                   </Button>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>

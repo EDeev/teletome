@@ -278,7 +278,10 @@ public sealed partial class StatsViewModel : ViewModelBase
         return list.Take(8).Select(p => new PersonBar(new Avatar(p.Who.Initials, p.Who.ColorIndex), p.Who.Name, (double)value(p) / max, text(p))).ToList();
     }
 
-    public IReadOnlyList<PairRow> Pairs => Ready ? S.ReplyPairs.Take(5).Select(p => new PairRow(new Avatar(p.From.Initials, p.From.ColorIndex), new Avatar(p.To.Initials, p.To.ColorIndex), $"{p.From.Name} → {p.To.Name}", N(p.Count))).ToList() : [];
+    /* Пары с полоской (макет, решение 25): доля от самой частой пары */
+    public IReadOnlyList<PairRow> Pairs => !Ready ? [] : S.ReplyPairs.Take(5).Select(p => new PairRow(new Avatar(p.From.Initials, p.From.ColorIndex), new Avatar(p.To.Initials, p.To.ColorIndex),
+        $"{p.From.Name} → {p.To.Name}", N(p.Count), $"{First(p.From.Name)} → {First(p.To.Name)}", (double)p.Count / Math.Max(1, S.ReplyPairs[0].Count))).ToList();
+    static string First(string name) => name.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? name;
     public string SelfReplies => Ready ? N(S.SelfReplies) : "";
 
     public IReadOnlyList<SparkRow> Sparks
@@ -297,16 +300,21 @@ public sealed partial class StatsViewModel : ViewModelBase
     public string RepliesNote => Ready ? $"время до ответа на чужое сообщение, {Plural.Of(S.RepliesToOthers, "ответ", "ответа", "ответов")}" : "";
     public IReadOnlyList<RankRow> Fastest => Ready ? S.Participants.Where(p => p.MedianReply is not null).OrderBy(p => p.MedianReply).Take(2).Select(p => Rank(p.Who, Span(p.MedianReply!.Value))).ToList() : [];
     public IReadOnlyList<RankRow> Slowest => Ready ? S.Participants.Where(p => p.MedianReply is not null).OrderByDescending(p => p.MedianReply).Take(2).Select(p => Rank(p.Who, Span(p.MedianReply!.Value))).ToList() : [];
-    public IReadOnlyList<RankRow> Larks => Ready ? S.Participants.Where(p => p.Early > 0).OrderByDescending(p => p.Early).Take(3).Select(p => Rank(p.Who, N(p.Early))).ToList() : [];
-    public IReadOnlyList<RankRow> Owls => Ready ? S.Participants.Where(p => p.Late > 0).OrderByDescending(p => p.Late).Take(3).Select(p => Rank(p.Who, N(p.Late))).ToList() : [];
+    /* Жаворонки и совы: полоски по общей шкале обоих списков, чтобы их можно было сравнить */
+    int LarkOwlMax => Ready ? Math.Max(1, S.Participants.Select(p => Math.Max(p.Early, p.Late)).DefaultIfEmpty(1).Max()) : 1;
+    public IReadOnlyList<RankRow> Larks => Ready ? S.Participants.Where(p => p.Early > 0).OrderByDescending(p => p.Early).Take(3).Select(p => Rank(p.Who, N(p.Early), (double)p.Early / LarkOwlMax)).ToList() : [];
+    public IReadOnlyList<RankRow> Owls => Ready ? S.Participants.Where(p => p.Late > 0).OrderByDescending(p => p.Late).Take(3).Select(p => Rank(p.Who, N(p.Late), (double)p.Late / LarkOwlMax)).ToList() : [];
     public string Opener => Ready && S.Participants.MaxBy(p => p.DaysOpened) is { } o ? $"{o.Who.Name} · {Plural.Of(o.DaysOpened, "раз", "раза", "раз")}" : "";
 
-    static RankRow Rank(Participant p, string v) => new(new Avatar(p.Initials, p.ColorIndex), p.Name, v);
+    static RankRow Rank(Participant p, string v, double bar = -1) => new(new Avatar(p.Initials, p.ColorIndex), p.Name, v, bar);
 
     // ---- дни, паузы, длина ----
 
-    public IReadOnlyList<TextRow> TopDays => Ready ? S.TopDays.Take(3).Select(d => new TextRow(d.Day.ToString("d MMMM, ddd", Ru), N(d.Count), d.Day)).ToList() : [];
-    public IReadOnlyList<TextRow> Pauses => Ready ? S.LongestPauses.Select(p => new TextRow($"{p.Start:d MMM} — {p.End:d MMM}", Span(p.End - p.Start), DateOnly.FromDateTime(p.End))).ToList() : [];
+    /* Рекордные дни и паузы с полосками: доля от самого большого */
+    public IReadOnlyList<TextRow> TopDays => !Ready ? [] : S.TopDays.Take(3).Select(d => new TextRow(d.Day.ToString("d MMMM, ddd", Ru), N(d.Count), d.Day,
+        (double)d.Count / Math.Max(1, S.TopDays[0].Count))).ToList();
+    public IReadOnlyList<TextRow> Pauses => !Ready ? [] : S.LongestPauses.Select(p => new TextRow($"{p.Start:d MMM} — {p.End:d MMM}", Span(p.End - p.Start), DateOnly.FromDateTime(p.End),
+        (p.End - p.Start).TotalSeconds / Math.Max(1, S.LongestPauses.Max(x => (x.End - x.Start).TotalSeconds)))).ToList();
     public IReadOnlyList<int> LengthBuckets => Ready ? S.LengthBuckets : [];
     public IReadOnlyList<string> LengthTitles { get; } = ChatStats.LengthBucketTitles.Select(t => t + " зн.").ToList();
 
@@ -432,9 +440,16 @@ public sealed record MonthYear(string Year, IReadOnlyList<MonthChip> Months);
 public sealed record PersonChip(PersonPick Pick, Avatar Avatar, string Name, bool IsOn);
 public sealed record PersonBar(Avatar Avatar, string Name, double Value, string Text);
 public sealed record NamedBar(string Name, double Value, string Text);
-public sealed record PairRow(Avatar From, Avatar To, string Tip, string Count);
+public sealed record PairRow(Avatar From, Avatar To, string Tip, string Count, string Names, double Bar);
 public sealed record SparkRow(Avatar Avatar, string Name, IReadOnlyList<int> Values, int Scale, string Peak);
-public sealed record RankRow(Avatar Avatar, string Name, string Value);
-public sealed record TextRow(string Name, string Value, DateOnly? Day);
+/* Bar - доля для полоски 0…1; отрицательная - строка без полоски */
+public sealed record RankRow(Avatar Avatar, string Name, string Value, double Bar = -1)
+{
+    public bool HasBar => Bar >= 0;
+}
+public sealed record TextRow(string Name, string Value, DateOnly? Day, double Bar = -1)
+{
+    public bool HasBar => Bar >= 0;
+}
 public sealed record TopMessage(Message Message, Avatar Avatar, string Text, string Info, string Count);
 public sealed record WordChip(string Text, double Size, bool Accent, string Tip);
