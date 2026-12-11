@@ -6,7 +6,7 @@ Teletome opens a chat export from Telegram Desktop and shows the conversation mu
 jump to date, media, members and statistics. The name joins «tele» and «tome»: a chat archive as a book you can page
 through.
 
-**Status:** coursework project (topic 20, Mobile Application Development, 2026), release 1.0.0 · project page [lightearth.ru/teletome](https://lightearth.ru/teletome)
+**Status:** coursework project (topic 20, Mobile Application Development, 2026), release 1.0.2 · project page [lightearth.ru/teletome](https://lightearth.ru/teletome)
 
 ![Teletome on desktop: group feed and the Info panel](docs/screenshots/app-desktop.png)
 
@@ -39,7 +39,7 @@ Ready-made files are in the [releases](https://github.com/EDeev/teletome/release
 Windows installer and an APK for Android 8+. Each has a SHA-256, all sums are in `SHA256SUMS`.
 
 ```sh
-sudo apt install ./teletome_1.0.0_amd64.deb    # Linux: the app in the menu and the teletome command
+sudo apt install ./teletome_1.0.2_amd64.deb    # Linux: the app in the menu and the teletome command
 teletome info <folder or .zip>                 # chat summary
 teletome search <folder> "text" --from Anna --since 2026-10-01
 teletome <folder or .zip>                      # open in the window

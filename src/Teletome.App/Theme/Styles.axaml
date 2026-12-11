@@ -303,6 +303,18 @@
   <Style Selector="ListBox.feed ListBoxItem:pointerover /template/ ContentPresenter, ListBox.feed ListBoxItem:selected /template/ ContentPresenter, ListBox.feed ListBoxItem:selected:pointerover /template/ ContentPresenter, ListBox.feed ListBoxItem:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
   </Style>
+  <!-- Всплывающие меню (⋮ в шапке, меню по нажатию) — в стиле приложения, а не серые квадраты Fluent -->
+  <Style Selector="MenuFlyoutPresenter, ContextMenu">
+    <Setter Property="Background" Value="{DynamicResource Bg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="6" />
+  </Style>
+  <Style Selector="MenuFlyoutPresenter MenuItem, ContextMenu MenuItem">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,9" />
+  </Style>
   <Style Selector="Border.panel">
     <Setter Property="Background" Value="{DynamicResource Bg}" />
     <Setter Property="CornerRadius" Value="14" />

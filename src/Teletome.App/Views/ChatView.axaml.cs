@@ -13,6 +13,10 @@ public partial class ChatView : UserControl
 {
     ChatViewModel? vm;
     bool scrolling;
+    /* Лента только что получила другой чат: строки ещё не разложены, а прокрутка стоит там, где была в прежнем чате.
+       ScrollIntoView в таком состоянии заставляет виртуализацию создать строки для огромной части ленты (на чате в 77 тысяч
+       сообщений память росла на 150 МБ в секунду, пока не кончалась) — прокручиваем только после первой раскладки */
+    bool fresh;
 
     public ChatView()
     {
@@ -50,15 +54,22 @@ public partial class ChatView : UserControl
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);
-        if (vm is not null) vm.PropertyChanged -= OnVm;
+        if (vm is not null) { vm.PropertyChanged -= OnVm; vm.Search.PropertyChanged -= OnSearch; }
         vm = DataContext as ChatViewModel;
+        fresh = true;
+        if (Feed.Scroll is ScrollViewer sv) sv.Offset = default;   // положение в прежнем чате к новому не относится
         if (vm is null) return;
         vm.PropertyChanged += OnVm;
-        vm.Search.PropertyChanged += (_, a) =>
-        {
-            if (a.PropertyName == nameof(SearchViewModel.IsOpen) && vm.Search.IsOpen) Dispatcher.UIThread.Post(() => SearchBox.Focus());
-        };
+        vm.Search.PropertyChanged += OnSearch;
+        // после первой раскладки нового чата лента снова отслеживает видимое сообщение, даже если переход к нему не просили
+        var opened = vm;
+        Dispatcher.UIThread.Post(() => { if (vm == opened) fresh = false; }, DispatcherPriority.Background);
         if (vm.ScrollTarget >= 0) ScrollTo(vm.ScrollTarget);
+    }
+
+    void OnSearch(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SearchViewModel.IsOpen) && vm?.Search.IsOpen == true) Dispatcher.UIThread.Post(() => SearchBox.Focus());
     }
 
     void OnVm(object? sender, PropertyChangedEventArgs e)
@@ -71,10 +82,16 @@ public partial class ChatView : UserControl
     void ScrollTo(int row, int attempt = 0)
     {
         if (row < 0) return;
-        // Лента только что получила новый чат — строки появятся после раскладки
-        if (row >= Feed.ItemCount || Feed.Scroll is null)
+        // Лента только что получила новый чат — строки появятся после раскладки; Background идёт после неё
+        if (fresh || row >= Feed.ItemCount || Feed.Scroll is null)
         {
-            if (attempt < 20) Dispatcher.UIThread.Post(() => ScrollTo(row, attempt + 1), DispatcherPriority.Background);
+            var target = vm;
+            if (attempt < 20) Dispatcher.UIThread.Post(() =>
+            {
+                if (vm != target) return;   // пока ждали, открыли другой чат — у него своя прокрутка
+                fresh = false;
+                ScrollTo(row, attempt + 1);
+            }, DispatcherPriority.Background);
             return;
         }
         scrolling = true;
@@ -97,7 +114,7 @@ public partial class ChatView : UserControl
     {
         if (vm is null || Feed.Scroll is not ScrollViewer sv) return;
         DownButton.IsVisible = sv.Offset.Y < sv.Extent.Height - sv.Viewport.Height - 200;
-        if (scrolling) return;
+        if (scrolling || fresh) return;   // пока лента не разложена, в ней ещё строки прежнего чата
         var mid = sv.Viewport.Height / 2;
         PictureVm? auto = null;
         var bestDist = double.MaxValue;

@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using Teletome.App.ViewModels;
 
 namespace Teletome.App.Views;
@@ -62,6 +63,63 @@ public partial class MainView : UserControl
 
     void CloseMenu(object? sender, PointerPressedEventArgs e) { if (vm is not null) vm.IsMenuOpen = false; }
 
+    /* Системная кнопка «Назад» на Android: закрывает то, что открыто сверху (как Esc), потом раздел, потом чат.
+       Без обработчика Android закрывал приложение с любого экрана вместе с открытым чатом */
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (TopLevel.GetTopLevel(this) is { } top) top.BackRequested += OnBackRequested;
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is { } top) top.BackRequested -= OnBackRequested;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    void OnBackRequested(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => e.Handled = vm is not null && Back(vm);
+
+    /* Открытые всплывающие окна (меню ⋮, меню сообщения): «Назад» на Android до них само не доходит, а в дереве окна
+       их не найти — они живут отдельно, поэтому учитываются по смене Popup.IsOpen */
+    static readonly HashSet<Avalonia.Controls.Primitives.Popup> openPopups = [];
+
+    static MainView() => Avalonia.Controls.Primitives.Popup.IsOpenProperty.Changed.AddClassHandler<Avalonia.Controls.Primitives.Popup>((p, _) =>
+    {
+        if (p.IsOpen) openPopups.Add(p); else openPopups.Remove(p);
+    });
+
+    static bool CloseMenus()
+    {
+        var open = openPopups.ToList();
+        foreach (var p in open) p.Close();
+        return open.Count > 0;
+    }
+
+    bool Back(MainViewModel m)
+    {
+        if (CloseMenus()) return true;   // открытое меню ⋮ или меню сообщения — первым, а не чат под ним
+        var chat = m.Current;
+        var phone = IsPhone;
+        // Раздел телефона («Медиа», «Участники», «Информация») закрывается раньше того, что осталось в ленте за ним:
+        // иначе Escape молча сбросил бы скрытый поиск, а раздел остался бы на экране
+        var overlay = m.IsMenuOpen || m.MergeQuestion is not null || m.OpenQuestion is not null || m.IsHelpOpen || m.IsSettingsOpen
+                      || chat is { Viewer: not null } or { Video: not null };
+        if (!overlay && phone && chat is not null && m.PhoneTab is 1 or 2 or 4)
+        {
+            if (chat.Info.Tab != 0) chat.Info.Tab = 0;   // раздел или карточка участника — к обзору
+            else m.PhoneTab = 0;
+            return true;
+        }
+        if (m.Escape()) return true;
+        if (chat is null) return false;   // стартовый экран: «Назад» выходит из приложения, как обычно
+        // Широкая раскладка (планшет): вложенный раздел «Информации» справа — к её обзору
+        if (!phone && m.IsInfoOpen && chat.Info.Tab != 0) { chat.Info.Tab = 0; return true; }
+        if (!phone && !Device.IsTouch) return false;   // мышь с кнопкой «назад» на компьютере чат не закрывает
+        if (m.PhoneTab != 0) { m.PhoneTab = 0; return true; }
+        m.Current = null;   // из ленты — к списку чатов
+        return true;
+    }
+
     double zoom = 1;
 
     /* Ширина в единицах интерфейса: при масштабе 125 % окну 1280 точек достаётся 1024 — раскладка как у узкого окна */
@@ -98,7 +156,10 @@ public partial class MainView : UserControl
         if (watched is not null) watched.PropertyChanged += OnChat;
     }
 
-    void OnChat(object? sender, System.ComponentModel.PropertyChangedEventArgs e) { if (e.PropertyName == nameof(ChatViewModel.IsStatsOpen)) Layout(); }
+    void OnChat(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(ChatViewModel.IsStatsOpen) or nameof(ChatViewModel.Viewer) or nameof(ChatViewModel.Video)) Layout();
+    }
 
     void OnVm(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -122,7 +183,8 @@ public partial class MainView : UserControl
         InfoColumn.IsVisible = !phone && hasChat && vm.IsInfoOpen && vm.Current is { IsStatsOpen: false } && w >= InfoWidth;
         Chat.Back.IsVisible = phone;
         Chat.IsPhone = phone;
-        PhoneNav.IsVisible = phone && hasChat;
+        // Нижние вкладки прячутся у экранов со своим крестиком: «Информация» из меню ⋮, просмотр фото и видео
+        PhoneNav.IsVisible = phone && hasChat && vm.PhoneTab != 4 && vm.Current is { Viewer: null, Video: null };
         PhoneRecent.IsVisible = false;
         PhoneStart.IsVisible = phone && !hasChat;
         EmptyScroll.IsVisible = EmptyWall.IsVisible = !phone && !hasChat;
@@ -169,6 +231,13 @@ public partial class MainView : UserControl
     }
 }
 
+/* Устройство: на телефоне нет клавиатуры и мыши — подсказки про Ctrl и F1 там не показываются */
+public static class Device
+{
+    public static bool IsTouch { get; } = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS();
+    public static bool HasKeyboard => !IsTouch;
+}
+
 /* Справка F1: клавиши и команды */
 public sealed record HelpKey(string What, string Keys);
 
@@ -185,6 +254,17 @@ public static class Help
         new("Справка", "F1"),
     ];
 
+    /* Телефон: что где находится */
+    public static IReadOnlyList<HelpKey> Phone { get; } =
+    [
+        new("Поиск по чату", "лупа в шапке чата; фильтры по автору, периоду и виду сообщений под строкой поиска"),
+        new("Перейти к дате", "кнопка календаря справа от шкалы по неделям; нажатие на столбик шкалы переходит к этой неделе"),
+        new("Медиа, участники, статистика", "вкладки внизу экрана"),
+        new("Информация о чате, сессия, закрыть чат", "меню ⋮ в шапке чата"),
+        new("Исходное сообщение", "нажмите на цитату в ответе"),
+        new("Назад", "системная кнопка закрывает поиск, просмотр и разделы, потом возвращает к списку чатов"),
+    ];
+
     /* Команды строками «команда — что делает»: выравнивание пробелами разъезжается, если в шрифте нет кириллицы нужной ширины */
     public static IReadOnlyList<HelpKey> Cli { get; } =
     [
@@ -197,9 +277,9 @@ public static class Help
         new("все команды и опции", "teletome --help"),
     ];
 
-    public static string Version => $"Teletome {typeof(Help).Assembly.GetName().Version?.ToString(3)} · не официальное приложение Telegram";
+    public static string Version => $"Teletome {typeof(Help).Assembly.GetName().Version?.ToString(3)} · неофициальное приложение Telegram";
 
     public static string About =>
         $"Teletome {typeof(Help).Assembly.GetName().Version?.ToString(3)} — навигатор по экспортам чатов Telegram Desktop (result.json). " +
-        "Работает без сети и без аккаунта; не официальное приложение Telegram.";
+        "Работает без сети и без аккаунта; неофициальное приложение Telegram.";
 }

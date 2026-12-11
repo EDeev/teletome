@@ -208,8 +208,10 @@ public sealed partial class SearchRow(SearchHit hit, int index) : ObservableObje
             var text = ChatSearch.Searchable(Hit.Message).Replace('\n', ' ');
             if (Hit.Ranges.Count == 0) return (Hit.Message.Preview.Replace('\n', ' '), "", "");
             var (s, l) = Hit.Ranges[0];
-            var from = Math.Max(0, s - 30);
-            return ((from > 0 ? "…" : "") + text[from..s], text.Substring(s, l), text[(s + l)..Math.Min(text.Length, s + l + 80)]);
+            // Немного слов до совпадения, с границы слова: при 30 знаках на телефоне само совпадение уходило за многоточие
+            var from = Math.Max(0, s - 20);
+            if (from > 0 && text.IndexOf(' ', from, s - from) is var space and >= 0) from = space + 1;
+            return ((from > 0 ? "…" : "") + text[from..s], text.Substring(s, l), text[(s + l)..Math.Min(text.Length, s + l + 120)]);
         }
     }
 
@@ -313,7 +315,7 @@ public sealed partial class InfoViewModel : ViewModelBase
         get
         {
             var n = chat.Chat.Messages.OfType<MediaMessage>().Count(m => m.File.IsMissing);
-            return n == 0 ? "все файлы на месте" : Plural.Of(n, "файл", "файла", "файлов") + " не выгружено при экспорте";
+            return n == 0 ? "все файлы на месте" : Plural.Of(n, "файл", "файла", "файлов") + " " + Plural.Word(n, "не выгружен", "не выгружены", "не выгружено") + " при экспорте";
         }
     }
 
@@ -576,7 +578,7 @@ public sealed partial class InfoViewModel : ViewModelBase
 
     public int MissingCount => chat.Chat.Messages.OfType<MediaMessage>().Count(m => m.File.IsMissing);
     public bool HasMissing => MissingCount > 0;
-    public string MissingTitle => Plural.Of(MissingCount, "файл", "файла", "файлов") + " не выгружено";
+    public string MissingTitle => Plural.Of(MissingCount, "файл", "файла", "файлов") + " " + Plural.Word(MissingCount, "не выгружен", "не выгружены", "не выгружено");
 
     /* Участники: сортировка «больше пишут», «недавно писали», «по имени»; у каждого доля сообщений полоской */
     [ObservableProperty] public partial string PeopleSort { get; set; } = "count";
@@ -651,6 +653,9 @@ public sealed partial class ThumbTile(ChatViewModel chat, MediaMessage m) : Medi
     [ObservableProperty] public partial Bitmap? Image { get; set; }
     public string? Badge => m.DurationSeconds is { } d && m.Kind != MessageKind.Photo ? Duration.Format(d) : null;
     public bool IsMissing => (m.Kind == MessageKind.Photo ? m.File : m.Thumbnail ?? m.File).IsMissing;
+    /* Значок на месте невыгруженного файла: у видео — «воспроизвести», у фото — картинка */
+    public Avalonia.Media.Geometry? MissingIcon =>
+        Avalonia.Application.Current is { } app && app.TryGetResource(m.Kind == MessageKind.Photo ? "IcImage" : "IcPlay", null, out var g) ? g as Avalonia.Media.Geometry : null;
 
     public async void EnsureLoaded()
     {

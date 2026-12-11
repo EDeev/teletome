@@ -55,7 +55,6 @@
         </StackPanel>
         <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2">
           <Button Classes="icon" Command="{Binding Search.OpenCommand}" ToolTip.Tip="Поиск по чату (Ctrl+F)"><c:Icon Data="{StaticResource IcSearch}" /></Button>
-          <Button Classes="icon" Command="{Binding Calendar.OpenCommand}" ToolTip.Tip="Перейти к дате (Ctrl+G)"><c:Icon Data="{StaticResource IcCalendar}" /></Button>
           <Button Classes="icon" Name="StatsButton" Classes.on="{Binding IsStatsOpen}" Command="{Binding ToggleStatsCommand}" ToolTip.Tip="Статистика"><c:Icon Data="{StaticResource IcChart}" /></Button>
           <Button Classes="icon" Name="InfoButton" ToolTip.Tip="Информация"><c:Icon Data="{StaticResource IcInfo}" /></Button>
           <!-- телефон: остальное — в меню ⋮, как в макете -->
@@ -64,7 +63,6 @@
             <Button.Flyout>
               <MenuFlyout Placement="BottomEdgeAlignedRight">
                 <MenuItem Header="Информация" Tag="info" Click="More" />
-                <MenuItem Header="Статистика" Tag="stats" Click="More" />
                 <MenuItem Header="Добавить выгрузку" Tag="add" Click="More" />
                 <MenuItem Header="Сохранить сессию" Tag="save" Click="More" />
                 <MenuItem Header="Закрыть чат" Tag="close" Click="More" />
@@ -176,10 +174,11 @@
                   </TextBlock>
                   <Button Classes="bare" Margin="10,4,10,0" Command="{Binding Owner.OpenReplyCommand}" CommandParameter="{Binding Reply}"
                           IsVisible="{Binding Reply, Converter={x:Static ObjectConverters.IsNotNull}}" HorizontalAlignment="Stretch">
-                    <Border Classes="quote" c:Paint.AccentColor="{Binding Reply.Color, FallbackValue=5}">
+                    <!-- Контекст цитаты - сам ответ: у сообщений без ответа он null, и привязки молчат, а не пишут в журнал ошибку на каждую строку -->
+                    <Border Classes="quote" DataContext="{Binding Reply}" c:Paint.AccentColor="{Binding Color, FallbackValue=5}">
                       <StackPanel>
-                        <TextBlock Text="{Binding Reply.Author}" FontWeight="SemiBold" FontSize="13.5" c:Paint.NameColor="{Binding Reply.Color, FallbackValue=5}" />
-                        <TextBlock Text="{Binding Reply.Text}" FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="400" HorizontalAlignment="Left" />
+                        <TextBlock Text="{Binding Author}" FontWeight="SemiBold" FontSize="13.5" c:Paint.NameColor="{Binding Color, FallbackValue=5}" />
+                        <TextBlock Text="{Binding Text}" FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="400" HorizontalAlignment="Left" />
                       </StackPanel>
                     </Border>
                   </Button>
@@ -402,7 +401,7 @@
                   <Border Classes="ava s" c:Paint.AvatarColor="{Binding Avatar.Color, FallbackValue=5}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
                   <StackPanel Grid.Column="1" Margin="12,0">
                     <TextBlock Text="{Binding Author}" FontWeight="SemiBold" />
-                    <TextBlock Classes="muted" FontSize="14" TextTrimming="CharacterEllipsis">
+                    <TextBlock Classes="muted" FontSize="14" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis">
                       <Run Text="{Binding Before}" /><Run Text="{Binding Match}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" /><Run Text="{Binding After}" />
                     </TextBlock>
                   </StackPanel>
@@ -457,7 +456,7 @@
               <Button Classes="bare" Command="{Binding FirstCommand}"><TextBlock Text="К первому сообщению" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,8" /></Button>
               <Button Grid.Column="2" Classes="bare" Command="{Binding CloseCommand}"><TextBlock Text="Закрыть" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,8" /></Button>
             </Grid>
-            <TextBlock Classes="muted" FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" Text="Точка — день с сообщениями; щелчок переходит к нему" />
+            <TextBlock Classes="muted" FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" Text="Точкой отмечены дни с сообщениями. Нажмите на день, чтобы перейти к нему" />
           </StackPanel>
         </Border>
       </Panel>
@@ -473,7 +472,7 @@
         </StackPanel>
         <c:WeekBars Grid.Column="1" Height="36" Margin="10,0" Weeks="{Binding Weeks}" Current="{Binding CurrentWeek}" Fill="{DynamicResource Accent}"
                     Command="{Binding GoToWeekCommand}" />
-        <Button Grid.Column="2" Classes="icon soft" Command="{Binding Calendar.OpenCommand}" ToolTip.Tip="Перейти к дате"><c:Icon Data="{StaticResource IcCalendar}" /></Button>
+        <Button Grid.Column="2" Classes="icon soft" Command="{Binding Calendar.OpenCommand}" ToolTip.Tip="Перейти к дате (Ctrl+G)"><c:Icon Data="{StaticResource IcCalendar}" /></Button>
       </Grid>
     </Border>
 

@@ -6,7 +6,7 @@ Teletome открывает экспорт чата из Telegram Desktop и п�
 переходом к дате, медиа, участниками и статистикой. Название складывается из «tele» и «tome» (том, фолиант): архив чата
 как книга, которую можно листать.
 
-**Статус:** учебный проект (тема № 20, «Разработка мобильных приложений», 2026), выпуск 1.0.0 · страница проекта [lightearth.ru/teletome](https://lightearth.ru/teletome)
+**Статус:** учебный проект (тема № 20, «Разработка мобильных приложений», 2026), выпуск 1.0.2 · страница проекта [lightearth.ru/teletome](https://lightearth.ru/teletome)
 
 ![Teletome на компьютере: лента группы и панель «Информация»](docs/screenshots/app-desktop.png)
 
@@ -38,7 +38,7 @@ Teletome открывает экспорт чата из Telegram Desktop и п�
 Windows и APK для Android 8+. У каждого есть SHA-256, все суммы собраны в `SHA256SUMS`.
 
 ```sh
-sudo apt install ./teletome_1.0.0_amd64.deb    # Linux: приложение в меню и команда teletome
+sudo apt install ./teletome_1.0.2_amd64.deb    # Linux: приложение в меню и команда teletome
 teletome info <папка или .zip>                 # кратко о чате
 teletome search <папка> "текст" --from Анна --since 2026-10-01
 teletome <папка или .zip>                      # открыть в окне
@@ -93,7 +93,6 @@ python3 tools/make-sample/make_sample.py tests/Teletome.Tests/Data   # пере�
 ```
 
 Настоящие чаты в репозиторий не кладутся, только синтетические.
-
 
 ## Лицензия
 

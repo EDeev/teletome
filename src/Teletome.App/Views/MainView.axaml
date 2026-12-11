@@ -26,7 +26,7 @@
     <Style Selector="RadioButton.seg">
       <Setter Property="Template">
         <ControlTemplate>
-          <Border Name="b" CornerRadius="8" Background="Transparent" Height="30" Padding="10,0" Margin="1,0">
+          <Border Name="b" CornerRadius="8" Background="Transparent" Height="30" Padding="4,0" Margin="1,0">
             <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
         </ControlTemplate>
@@ -320,7 +320,7 @@
 
     <!-- настройки: разделами, как в макете; листаются, если не помещаются -->
     <Panel Background="#59000000" IsVisible="{Binding IsSettingsOpen}">
-      <Border Classes="panel" Name="SettingsPanel" Width="600" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,24">
+      <Border Classes="panel" Name="SettingsPanel" MaxWidth="600" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="12,24">
         <DockPanel>
           <Grid DockPanel.Dock="Top" Height="52" ColumnDefinitions="*,Auto" Margin="20,0,8,0">
             <TextBlock Text="Настройки" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
@@ -329,7 +329,7 @@
           <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="20,12,20,14">
             <Grid ColumnDefinitions="*,Auto" DataContext="{Binding SettingsPage}">
               <TextBlock Classes="muted" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center"
-                         Text="«Кто я в чате»: нажмите на участника → «Это я». Ваши сообщения будут справа, как в Telegram." />
+                         Text="«Кто я в чате»: нажмите на участника и выберите «Это я». Ваши сообщения будут справа, как в Telegram." />
               <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" Margin="16,0,0,0" Content="Сбросить всё" Command="{Binding ResetCommand}" />
             </Grid>
           </Border>
@@ -341,7 +341,7 @@
               <Border Classes="segs"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="ThemeIndex" Content="Светлая" IsChecked="{Binding ThemeIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="ThemeIndex" Content="Тёмная" IsChecked="{Binding ThemeIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /><RadioButton Classes="seg" GroupName="ThemeIndex" Content="Как в системе" IsChecked="{Binding ThemeIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /></UniformGrid></Border>
             </StackPanel>
             <StackPanel Margin="0,8" Spacing="8">
-              <StackPanel><TextBlock Text="Масштаб интерфейса" FontSize="15" /><TextBlock Classes="muted" FontSize="13" TextWrapping="Wrap" Text="Ctrl + колёсико мыши, Ctrl + «+» и «−», Ctrl + 0 возвращает 100 %" /></StackPanel>
+              <StackPanel><TextBlock Text="Масштаб интерфейса" FontSize="15" /><TextBlock Classes="muted" FontSize="13" TextWrapping="Wrap" Text="Ctrl + колёсико мыши, Ctrl + «+» и «−», Ctrl + 0 возвращает 100 %" IsVisible="{x:Static v:Device.HasKeyboard}" /></StackPanel>
               <Border Classes="segs"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="ZoomIndex" Content="80 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="90 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="100 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="110 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=3}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="125 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=4}" /><RadioButton Classes="seg" GroupName="ZoomIndex" Content="150 %" IsChecked="{Binding ZoomIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=5}" /></UniformGrid></Border>
             </StackPanel>
             <StackPanel Margin="0,8" Spacing="8">
@@ -362,7 +362,7 @@
               <Border Classes="segs"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="DateFormatIndex" Content="1 декабря 2026" IsChecked="{Binding DateFormatIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /><RadioButton Classes="seg" GroupName="DateFormatIndex" Content="01.12.2026" IsChecked="{Binding DateFormatIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /><RadioButton Classes="seg" GroupName="DateFormatIndex" Content="2026-12-01" IsChecked="{Binding DateFormatIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=2}" /></UniformGrid></Border>
             </StackPanel>
             <Grid Classes="set" ColumnDefinitions="*,Auto">
-              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Показывать скрытый текст сразу" /><TextBlock Classes="d" Text="без щелчка по каждому" /></StackPanel>
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Показывать скрытый текст сразу" /><TextBlock Classes="d" Text="не нужно раскрывать каждый по отдельности" /></StackPanel>
               <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowSpoilers}" OnContent="" OffContent="" VerticalAlignment="Center" />
             </Grid>
             <Grid Classes="set" ColumnDefinitions="*,Auto">
@@ -416,7 +416,7 @@
 
     <!-- справка F1 -->
     <Panel Background="#59000000" IsVisible="{Binding IsHelpOpen}">
-      <Border Classes="panel" Width="720" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+      <Border Classes="panel" MaxWidth="720" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="12">
         <DockPanel>
           <Grid DockPanel.Dock="Top" Height="52" ColumnDefinitions="*,Auto" Margin="20,0,8,0">
             <TextBlock Text="Справка" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
@@ -424,8 +424,22 @@
           </Grid>
           <ScrollViewer MaxHeight="560">
             <StackPanel Margin="20,4,20,18" Spacing="4">
-              <TextBlock Classes="head" Text="КЛАВИШИ" Margin="0,6,0,4" />
-              <ItemsControl ItemsSource="{x:Static v:Help.Keys}">
+              <!-- телефон: где что лежит, без клавиш и командной строки -->
+              <StackPanel IsVisible="{x:Static v:Device.IsTouch}" Spacing="4">
+                <TextBlock Classes="head" Text="ГДЕ ЧТО" Margin="0,6,0,4" />
+                <ItemsControl ItemsSource="{x:Static v:Help.Phone}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="v:HelpKey">
+                      <StackPanel Margin="0,5">
+                        <TextBlock Text="{Binding What}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Classes="muted" Text="{Binding Keys}" FontSize="13.5" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+              <TextBlock Classes="head" Text="КЛАВИШИ" Margin="0,6,0,4" IsVisible="{x:Static v:Device.HasKeyboard}" />
+              <ItemsControl ItemsSource="{x:Static v:Help.Keys}" IsVisible="{x:Static v:Device.HasKeyboard}">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="v:HelpKey">
@@ -439,8 +453,8 @@
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-              <TextBlock Classes="head" Text="КОМАНДНАЯ СТРОКА" Margin="0,14,0,4" />
-              <Border Background="{DynamicResource Bg2}" CornerRadius="8" Padding="12,8">
+              <TextBlock Classes="head" Text="КОМАНДНАЯ СТРОКА" Margin="0,14,0,4" IsVisible="{x:Static v:Device.HasKeyboard}" />
+              <Border Background="{DynamicResource Bg2}" CornerRadius="8" Padding="12,8" IsVisible="{x:Static v:Device.HasKeyboard}">
                 <ItemsControl ItemsSource="{x:Static v:Help.Cli}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="v:HelpKey">
@@ -478,21 +492,23 @@
                 <Style Selector="Button.item"><Setter Property="Height" Value="44" /><Setter Property="Padding" Value="12,0" /><Setter Property="HorizontalAlignment" Value="Stretch" />
                   <Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Background" Value="Transparent" /><Setter Property="CornerRadius" Value="10" /><Setter Property="BorderThickness" Value="0" /></Style>
                 <Style Selector="Button.item:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Hover}" /></Style>
+                <Style Selector="Button.item:disabled /template/ ContentPresenter"><Setter Property="Background" Value="Transparent" /></Style>
+                <Style Selector="Button.item:disabled"><Setter Property="Opacity" Value="0.4" /></Style>
                 <Style Selector="Button.item TextBlock"><Setter Property="FontSize" Value="15" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
                 <Style Selector="Button.item TextBlock.key"><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="FontSize" Value="12.5" /><Setter Property="Margin" Value="10,0,0,0" /></Style>
               </StackPanel.Styles>
-              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="folder"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcFolder}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть папку" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+O" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="folder"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcFolder}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть папку" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+O" IsVisible="{x:Static v:Device.HasKeyboard}" /></Grid></Button>
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="zip"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcZip}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть архив .zip" /></Grid></Button>
-              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="add" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcHistory}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Добавить выгрузку" ToolTip.Tip="Ещё одна выгрузка этого же чата — склеится в одну ленту" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="add" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcPlus}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Добавить выгрузку" ToolTip.Tip="Ещё одна выгрузка этого же чата — склеится в одну ленту" /></Grid></Button>
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="stats" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcChart}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Статистика чата" /></Grid></Button>
               <Border Height="1" Background="{DynamicResource Line}" Margin="8,6" />
-              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="save" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcBookmark}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Сохранить сессию" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+S" /></Grid></Button>
-              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="session"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcFile}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть сессию" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+Shift+O" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="save" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcBookmark}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Сохранить сессию" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+S" IsVisible="{x:Static v:Device.HasKeyboard}" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="session"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcFile}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть сессию" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+Shift+O" IsVisible="{x:Static v:Device.HasKeyboard}" /></Grid></Button>
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="demo"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcChat}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Демо-чат" /></Grid></Button>
               <Border Height="1" Background="{DynamicResource Line}" Margin="8,6" />
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="theme"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcTheme}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Светлая / тёмная тема" /></Grid></Button>
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="settings"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcGear}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Настройки" /></Grid></Button>
-              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="help"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcHelp}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Справка" /><TextBlock Grid.Column="2" Classes="key" Text="F1" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="help"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcHelp}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Справка" /><TextBlock Grid.Column="2" Classes="key" Text="F1" IsVisible="{x:Static v:Device.HasKeyboard}" /></Grid></Button>
             </StackPanel>
           </ScrollViewer>
         </DockPanel>

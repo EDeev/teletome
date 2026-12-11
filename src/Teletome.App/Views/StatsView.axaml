@@ -103,7 +103,7 @@
                 <StackPanel>
                   <TextBlock Text="{Binding Value}" FontSize="22" FontWeight="Bold" TextWrapping="Wrap" />
                   <TextBlock Classes="muted" Text="{Binding Title}" />
-                  <TextBlock Classes="muted" Text="{Binding Note}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="muted" Text="{Binding Note}" TextWrapping="Wrap" />
                   <TextBlock Text="{Binding Delta}" Foreground="{DynamicResource Accent}" FontSize="12.5" IsVisible="{Binding HasDelta}" />
                 </StackPanel>
               </Border>
@@ -174,7 +174,7 @@
         <Border Classes="card" c:FlowGrid.Span="7" IsVisible="{Binding IsChannel}">
           <StackPanel>
             <TextBlock Classes="h5" Text="Постов по годам" />
-            <TextBlock Classes="sub" Text="щелчок по столбику — подсказка" />
+            <TextBlock Classes="sub" Text="нажмите на столбик, чтобы увидеть число" />
             <c:Bars Height="140" Values="{Binding YearValues}" Tips="{Binding YearTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
             <ItemsControl ItemsSource="{Binding YearLabels}" Margin="0,6,0,0">
               <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
@@ -277,12 +277,12 @@
         <Border Classes="card" c:FlowGrid.Span="4">
           <StackPanel>
             <TextBlock Classes="h5" Text="Рекордные дни" />
-            <TextBlock Classes="sub" Text="щелчок — к этому дню" />
+            <TextBlock Classes="sub" Text="нажмите на день, чтобы перейти к нему" />
             <ItemsControl ItemsSource="{Binding TopDays}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TextRow">
                   <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
-                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="130" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="150" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                       <c:Meter Grid.Column="1" Value="{Binding Bar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" Margin="8,0" />
                       <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
                   </Button>
@@ -294,7 +294,7 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TextRow">
                   <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
-                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="130" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="150" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                       <c:Meter Grid.Column="1" Value="{Binding Bar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" Margin="8,0" />
                       <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
                   </Button>
@@ -338,7 +338,7 @@
         <Border Classes="card" c:FlowGrid.Span="4">
           <StackPanel>
             <TextBlock Classes="h5" Text="Частые слова" />
-            <TextBlock Classes="sub" Text="без служебных слов; щелчок — поиск" />
+            <TextBlock Classes="sub" Text="без служебных слов; нажмите на слово, чтобы найти его" />
             <ItemsControl ItemsSource="{Binding Words}">
               <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
               <ItemsControl.ItemTemplate>
@@ -395,7 +395,8 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TextRow">
                   <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,7">
-                    <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding Name}" Classes="muted" FontSize="14" /><TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="320" /></Grid>
+                    <!-- подпись своей ширины, значение справа переносится: на телефоне длинное «8 · Новости факультета, …» налезало на подпись -->
+                    <Grid ColumnDefinitions="Auto,*"><TextBlock Text="{Binding Name}" Classes="muted" FontSize="14" VerticalAlignment="Top" /><TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Right" Margin="12,0,0,0" /></Grid>
                   </Border>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
@@ -429,7 +430,7 @@
       </c:Board>
     </ScrollViewer>
     <!-- фильтры: плавающая кнопка в правом верхнем углу, раскрывается карточкой (решение 29) -->
-    <Panel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,17,16,0">
+    <Panel Name="FilterHost" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,17,16,0">
       <Border CornerRadius="19" BoxShadow="0 2 10 0 #24000000" IsVisible="{Binding !IsFilterOpen}" HorizontalAlignment="Right" VerticalAlignment="Top">
       <Button Classes="sfpill" Classes.act="{Binding HasActiveFilters}" Command="{Binding ToggleFilterCommand}" ToolTip.Tip="Период, участник, сравнение">
         <StackPanel Orientation="Horizontal" Spacing="8">
