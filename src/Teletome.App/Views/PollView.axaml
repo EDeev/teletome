@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Teletome.App.ViewModels"
+             xmlns:c="using:Teletome.App.Controls"
+             x:Class="Teletome.App.Views.PollView"
+             x:DataType="vm:PollVm">
+  <!-- Опрос с вариантами и голосами: в ленте и в избранном -->
+  <StackPanel>
+    <c:SelText Text="{Binding Poll.Question}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
+    <TextBlock Classes="meta" FontSize="13" Text="{Binding Status}" TextWrapping="Wrap" />
+    <ItemsControl ItemsSource="{Binding Rows}" Margin="0,4,0,0">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:PollRow">
+          <StackPanel Margin="0,8,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <TextBlock Text="{Binding Percent}" FontWeight="SemiBold" Width="44" IsVisible="{Binding HasResults}" />
+              <c:SelText Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
+              <TextBlock Grid.Column="2" Text="✓" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,0,0,0" IsVisible="{Binding Chosen}" />
+            </Grid>
+            <c:FillWidth IsOn="True" MaxWidth="220" HorizontalAlignment="Left" Margin="44,4,0,0" IsVisible="{Binding HasResults}">
+              <c:Meter Height="4" Value="{Binding BarShare}" Fill="{DynamicResource Accent}" Track="Transparent" />
+            </c:FillWidth>
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

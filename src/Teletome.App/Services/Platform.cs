@@ -40,6 +40,12 @@ public interface IPlatform
     /* Открыть файл экспорта системой (видео, документ): с диска — как есть, из архива — через временную копию */
     Task OpenFileAsync(Chat chat, MediaFile file);
 
+    /* Открыть системой файл из папки программы (вложение избранного) */
+    Task OpenLocalAsync(string path);
+
+    /* Выбрать картинку для своего вида чата или папки; null - отменили */
+    Task<Stream?> PickImageAsync();
+
     /* Сохранить файл (сессия): поток для записи и путь на диске, если он есть; null — отменили */
     Task<(Stream Stream, string? Path)?> PickSaveAsync(string title, string suggestedName, string extension);
 
@@ -125,6 +131,18 @@ public sealed class TopLevelPlatform(Func<TopLevel?> topLevel) : IPlatform
             FileTypeFilter = [new FilePickerFileType("Сессия Teletome") { Patterns = ["*" + extension] }],
         });
         return picked.Count == 0 ? null : (await picked[0].OpenReadAsync(), picked[0].TryGetLocalPath());
+    }
+
+    public async Task OpenLocalAsync(string path)
+    {
+        if (topLevel()?.Launcher is { } l && File.Exists(path)) await l.LaunchFileInfoAsync(new FileInfo(path));
+    }
+
+    public async Task<Stream?> PickImageAsync()
+    {
+        if (topLevel()?.StorageProvider is not { CanOpen: true } sp) return null;
+        var picked = await sp.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "Картинка", AllowMultiple = false, FileTypeFilter = [FilePickerFileTypes.ImageAll] });
+        return picked.Count == 0 ? null : await picked[0].OpenReadAsync();
     }
 
     public async Task OpenFileAsync(Chat chat, MediaFile file)

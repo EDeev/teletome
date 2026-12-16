@@ -12,6 +12,7 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Teletome.Tests" />
+    <InternalsVisibleTo Include="Teletome.Snap" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" />

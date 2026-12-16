@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Teletome.App.ViewModels"
+             xmlns:c="using:Teletome.App.Controls"
+             xmlns:v="using:Teletome.App.Views"
+             x:Class="Teletome.App.Views.SideView"
+             x:DataType="vm:MainViewModel">
+  <!-- Список чатов: избранное, поиск по названию, папки. Слева на компьютере и стартовым экраном на телефоне.
+       Макет - docs/design/folders -->
+  <UserControl.Styles>
+    <Style Selector="Button.crx">
+      <Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" /><Setter Property="Margin" Value="0,-4,-6,-4" />
+      <Setter Property="Padding" Value="0" /><Setter Property="CornerRadius" Value="8" /><Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" /><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="Opacity" Value="0" />
+      <Setter Property="IsHitTestVisible" Value="False" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.crx c|Icon"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></Style>
+    <Style Selector="Button.crx:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#33808C99" /></Style>
+    <Style Selector="Button.row:pointerover Button.crx"><Setter Property="Opacity" Value="1" /><Setter Property="IsHitTestVisible" Value="True" /></Style>
+    <Style Selector="Button.row.open:pointerover TextBlock.date"><Setter Property="Opacity" Value="0" /></Style>
+    <Style Selector="Button.row.on Button.crx c|Icon"><Setter Property="Foreground" Value="{DynamicResource OnActiveMuted}" /></Style>
+    <Style Selector="Button.row.on c|Icon.mark"><Setter Property="Foreground" Value="{DynamicResource OnActiveMuted}" /></Style>
+    <Style Selector="c|Icon.mark"><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="Width" Value="14" /><Setter Property="Height" Value="14" /><Setter Property="Margin" Value="5,1,0,0" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+    <Style Selector="Button.row.drag"><Setter Property="Opacity" Value="0.4" /></Style>
+    <Style Selector="Button.row.into /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AccentSoft}" /><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /><Setter Property="BorderThickness" Value="2" /></Style>
+    <Style Selector="Border.openmark"><Setter Property="Width" Value="13" /><Setter Property="Height" Value="13" /><Setter Property="CornerRadius" Value="7" /><Setter Property="Background" Value="#4DCD5E" /><Setter Property="BorderBrush" Value="{DynamicResource Bg}" /><Setter Property="BorderThickness" Value="2.5" /><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="VerticalAlignment" Value="Bottom" /><Setter Property="Margin" Value="0,0,-2,-2" /></Style>
+    <Style Selector="Button.row.on Border.openmark"><Setter Property="BorderBrush" Value="{DynamicResource Active}" /></Style>
+    <Style Selector="TextBox.rename"><Setter Property="Height" Value="24" /><Setter Property="MinHeight" Value="24" /><Setter Property="Padding" Value="5,2" /><Setter Property="FontSize" Value="15" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="CornerRadius" Value="5" /><Setter Property="Margin" Value="-6,-2,0,-3" /></Style>
+  </UserControl.Styles>
+
+  <DockPanel Background="{DynamicResource Bg}">
+    <Grid DockPanel.Dock="Top" Height="56" ColumnDefinitions="Auto,*,Auto,Auto" Margin="8,0">
+      <Button Classes="icon" ToolTip.Tip="Меню" Command="{Binding ToggleMenuCommand}"><c:Icon Data="{StaticResource IcMenu}" /></Button>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="6,0">
+        <v:Logo Width="26" Height="26" />
+        <TextBlock Text="Teletome" Classes="title" VerticalAlignment="Center" />
+      </StackPanel>
+      <Button Grid.Column="2" Classes="icon" Command="{Binding Sidebar.NewFolderCommand}" ToolTip.Tip="Новая папка" IsVisible="{Binding Sidebar.HasChats}"><c:Icon Data="{StaticResource IcFolderPlus}" /></Button>
+      <Button Grid.Column="3" Classes="icon" Command="{Binding ToggleSideCommand}" ToolTip.Tip="Свернуть список" Name="Collapse"><c:Icon Data="{StaticResource IcCollapse}" /></Button>
+    </Grid>
+    <Panel DockPanel.Dock="Top" Margin="12,0,12,6" IsVisible="{Binding Sidebar.HasChats}">
+      <TextBox Classes="field small" Text="{Binding Sidebar.Query}" PlaceholderText="Найти чат или папку" Name="QueryBox" />
+      <c:Icon Data="{StaticResource IcSearch}" Width="18" Height="18" Foreground="{DynamicResource Muted}" HorizontalAlignment="Left" Margin="12,0,0,0" IsHitTestVisible="False" />
+    </Panel>
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,8,*" Margin="12,10,12,14" Name="Foot">
+      <Button Classes="ghost" Command="{Binding OpenFolderCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть папку выгрузки (Ctrl+O)">
+        <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Папка" /></StackPanel>
+      </Button>
+      <Button Grid.Column="2" Classes="ghost" Command="{Binding OpenArchiveCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть архив выгрузки: .zip или .7z">
+        <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив" /></StackPanel>
+      </Button>
+    </Grid>
+    <Panel>
+      <ScrollViewer Name="Scroll">
+        <StackPanel Margin="8,0,8,10">
+          <Button Classes="flat row" Classes.on="{Binding Sidebar.IsFavoritesOn}" Command="{Binding Sidebar.OpenFavoritesCommand}">
+            <Grid ColumnDefinitions="Auto,*" Margin="9">
+              <Border Width="46" Height="46" CornerRadius="23">
+                <Border.Background><LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%"><GradientStop Offset="0" Color="#5EB5F7" /><GradientStop Offset="1" Color="#2A8BE0" /></LinearGradientBrush></Border.Background>
+                <c:Icon Data="{StaticResource IcStar}" Filled="True" Foreground="White" Width="23" Height="23" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="Избранное" FontWeight="SemiBold" FontSize="15" />
+                  <TextBlock Grid.Column="1" Classes="muted" FontSize="12.5" Text="{Binding Sidebar.FavoriteCount}" VerticalAlignment="Center" IsVisible="{Binding Sidebar.FavoriteCount}" />
+                </Grid>
+                <TextBlock Classes="muted" FontSize="14.5" Text="Сообщения из всех чатов" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Grid>
+          </Button>
+          <TextBlock Classes="head" Text="Чаты" Margin="10,8,4,4" IsVisible="{Binding Sidebar.HasChats}" />
+          <TextBlock Classes="muted" Text="Ничего не нашлось" HorizontalAlignment="Center" Margin="0,24" IsVisible="{Binding Sidebar.NothingFound}" />
+          <ItemsControl ItemsSource="{Binding Sidebar.Rows}" Name="List">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SideRow">
+                <Grid ColumnDefinitions="Auto,*">
+                  <c:TreeLines Depth="{Binding Depth}" Line="{DynamicResource Tree}" />
+                  <Button Grid.Column="1" Classes="flat row" Classes.open="{Binding IsOpen}" Classes.on="{Binding IsSelected}"
+                          Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Sidebar.OpenCommand}" CommandParameter="{Binding}">
+                    <Button.ContextMenu>
+                      <ContextMenu>
+                        <!-- папка -->
+                        <MenuItem Header="Переименовать" IsVisible="{Binding IsFolder}" Click="Rename" />
+                        <MenuItem Header="Папка внутри" IsVisible="{Binding IsFolder}" Click="FolderInside" />
+                        <!-- чат -->
+                        <MenuItem Header="Открыть" IsVisible="{Binding IsChat}" Click="OpenRow" />
+                        <!-- общее -->
+                        <MenuItem Header="Переместить в папку…" IsVisible="{Binding IsListed}" Click="MoveRow" />
+                        <MenuItem Header="{Binding PinTitle}" IsVisible="{Binding CanPin}" Click="PinRow" />
+                        <MenuItem Header="Изменить вид…" IsVisible="{Binding IsListed}" Click="LookRow" />
+                        <MenuItem Header="Сохранить копию в Teletome" IsVisible="{Binding CanSave}" Click="SaveRow" />
+                        <MenuItem Header="{Binding SavedTitle}" IsVisible="{Binding IsSaved}" Click="DropCopyRow" />
+                        <MenuItem Header="Закрыть чат" IsVisible="{Binding IsOpen}" Click="CloseRow" />
+                        <Separator />
+                        <MenuItem Header="Удалить папку" IsVisible="{Binding IsFolder}" Click="RemoveFolder" />
+                        <MenuItem Header="Убрать из списка" IsVisible="{Binding IsChat}" Click="RemoveRow" />
+                      </ContextMenu>
+                    </Button.ContextMenu>
+                    <Grid ColumnDefinitions="Auto,*" Margin="9">
+                      <Panel Width="46" Height="46">
+                        <c:FaceView Face="{Binding Face}" />
+                        <Border Classes="openmark" IsVisible="{Binding IsOpen}" ToolTip.Tip="Чат открыт" />
+                      </Panel>
+                      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <DockPanel>
+                          <!-- справа дата или число чатов; у открытого чата при наведении на их месте крестик -->
+                          <Panel DockPanel.Dock="Right" Margin="8,0,0,0">
+                            <TextBlock Classes="muted date" FontSize="12.5" Text="{Binding Date}" VerticalAlignment="Center" />
+                            <Button Classes="crx" IsVisible="{Binding IsOpen}" ToolTip.Tip="Закрыть чат (средняя кнопка мыши)"
+                                    Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).CloseChatCommand}" CommandParameter="{Binding}">
+                              <c:Icon Data="{StaticResource IcClose}" Width="16" Height="16" />
+                            </Button>
+                          </Panel>
+                          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <c:Icon Classes="mark" Width="14" Height="14" Data="{StaticResource IcShield}" IsVisible="{Binding IsSaved}" ToolTip.Tip="Копия хранится в Teletome" />
+                            <c:Icon Classes="mark" Width="14" Height="14" Data="{StaticResource IcPinned}" IsVisible="{Binding IsPinned}" />
+                          </StackPanel>
+                          <TextBox Classes="rename" Text="{Binding NewName}" IsVisible="{Binding IsRenaming}" MaxLength="60" KeyDown="RenameKey" LostFocus="RenameDone" AttachedToVisualTree="RenameShown" />
+                          <!-- имя и стрелка папки: стрелка сразу после имени, даже если имя не поместилось -->
+                          <v:NameRow IsVisible="{Binding !IsRenaming}">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
+                            <Panel IsVisible="{Binding IsFolder}" Width="18">
+                              <c:Icon Classes="mark" Width="14" Height="14" Data="{StaticResource IcRight}" StrokeThickness="2.6" IsVisible="{Binding !IsExpanded}" />
+                              <c:Icon Classes="mark" Width="14" Height="14" Data="{StaticResource IcDown}" StrokeThickness="2.6" IsVisible="{Binding IsExpanded}" />
+                            </Panel>
+                          </v:NameRow>
+                        </DockPanel>
+                        <TextBlock Classes="muted" FontSize="14.5" Text="{Binding Preview}" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                    </Grid>
+                  </Button>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <!-- телефон, пока чатов нет: с чего начать -->
+          <ContentControl Name="Welcome" IsVisible="False" />
+        </StackPanel>
+      </ScrollViewer>
+      <!-- куда ляжет перетаскиваемая строка и она сама под указателем -->
+      <Canvas Name="DragLayer" IsHitTestVisible="False">
+        <Border Name="DropLine" Height="3" CornerRadius="1.5" Background="{DynamicResource Accent}" IsVisible="False" />
+        <Border Name="Ghost" Classes="panel" Padding="10,7" CornerRadius="10" IsVisible="False"><TextBlock Name="GhostText" FontWeight="SemiBold" /></Border>
+      </Canvas>
+      <Border Name="OutZone" IsVisible="False" VerticalAlignment="Bottom" Margin="14,0,14,8" CornerRadius="12" Padding="10" Background="{DynamicResource Bg2}" BorderBrush="{DynamicResource Accent}" BorderThickness="1.5">
+        <TextBlock Text="Вынести из папки" HorizontalAlignment="Center" FontSize="13.5" />
+      </Border>
+    </Panel>
+  </DockPanel>
+</UserControl>

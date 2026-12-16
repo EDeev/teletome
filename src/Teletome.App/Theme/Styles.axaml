@@ -260,6 +260,7 @@
     <Setter Property="FontSize" Value="15" />
     <Setter Property="Foreground" Value="{DynamicResource Text}" />
   </Style>
+  <Style Selector="TextBox.field.small"><Setter Property="Height" Value="36" /><Setter Property="MinHeight" Value="36" /><Setter Property="Padding" Value="38,7,14,7" /><Setter Property="FontSize" Value="14" /><Setter Property="CornerRadius" Value="18" /></Style>
   <Style Selector="TextBox.field:focus /template/ Border#PART_BorderElement, TextBox.field:pointerover /template/ Border#PART_BorderElement">
     <Setter Property="Background" Value="{DynamicResource Bg2}" />
     <Setter Property="BorderThickness" Value="0" />

@@ -11,7 +11,6 @@
        фото поверх. Макет — docs/design/mockup, разделы 1–3 -->
   <UserControl.Styles>
     <Style Selector="TextBlock.sel"><Setter Property="Foreground" Value="White" /></Style>
-    <Style Selector="Border.bubble.marked"><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /><Setter Property="BorderThickness" Value="0,0,3,0" /></Style>
     <Style Selector="Border.pill.seam"><Setter Property="Background" Value="#D93390EC" /></Style>
     <Style Selector="Border.pill.hole"><Setter Property="Background" Value="#73000000" /></Style>
     <Style Selector="Button.schip">
@@ -46,9 +45,7 @@
         <Button Grid.Column="0" Classes="icon" Name="BackButton" IsVisible="False" ToolTip.Tip="К списку чатов">
           <c:Icon Data="{StaticResource IcBack}" Foreground="{DynamicResource Accent}" />
         </Button>
-        <Border Grid.Column="1" Classes="ava s" Margin="6,0,12,0" c:Paint.AvatarColor="{Binding Avatar.Color}">
-          <TextBlock Text="{Binding Avatar.Initials}" />
-        </Border>
+        <c:FaceView Grid.Column="1" Width="34" Height="34" Margin="6,0,12,0" Face="{Binding Face}" />
         <StackPanel Grid.Column="2" VerticalAlignment="Center">
           <TextBlock Classes="title" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
           <TextBlock Classes="muted" FontSize="13.5" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" />
@@ -64,6 +61,7 @@
               <MenuFlyout Placement="BottomEdgeAlignedRight">
                 <MenuItem Header="Информация" Tag="info" Click="More" />
                 <MenuItem Header="Добавить выгрузку" Tag="add" Click="More" />
+                <MenuItem Header="Сохранить копию в Teletome" Tag="copy" Click="More" IsVisible="{Binding !IsSaved}" />
                 <MenuItem Header="Сохранить сессию" Tag="save" Click="More" />
                 <MenuItem Header="Закрыть чат" Tag="close" Click="More" />
                 <Separator />
@@ -155,12 +153,13 @@
                   <TextBlock Text="{Binding Avatar.Initials}" />
                 </Border>
               </Panel>
-              <Border Grid.Column="1" Classes="bubble" Classes.out="{Binding IsOut}" Classes.marked="{Binding IsBookmarked}" Classes.tail="{Binding Tail}" Classes.target="{Binding IsTarget}"
+              <Panel Grid.Column="1" HorizontalAlignment="{Binding IsOut, Converter={x:Static app:Conv.OutAlign}}">
+              <Border Classes="bubble" Classes.out="{Binding IsOut}" Classes.tail="{Binding Tail}" Classes.target="{Binding IsTarget}"
                       Classes.bare="{Binding Media, Converter={x:Static app:Conv.IsBareMedia}}"
                       HorizontalAlignment="{Binding IsOut, Converter={x:Static app:Conv.OutAlign}}" MaxWidth="{Binding BubbleMaxWidth}">
                 <Border.ContextMenu>
                   <ContextMenu>
-                    <MenuItem Header="Закладка" Command="{Binding Owner.ToggleBookmarkCommand}" CommandParameter="{Binding}" InputGesture="{Binding KeyD}" />
+                    <MenuItem Header="{Binding FavoriteTitle}" Command="{Binding Owner.FavoriteCommand}" CommandParameter="{Binding}" InputGesture="{Binding KeyD}" />
                     <MenuItem Header="Копировать выделенное" Click="CopySelected" InputGesture="{Binding KeyC}" IsVisible="{Binding SelectedText, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <MenuItem Header="Копировать ссылку" Click="CopyLink" IsVisible="{Binding PressedLink, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <MenuItem Header="Копировать текст" Click="CopyText" IsVisible="{Binding HasText}" />
@@ -232,6 +231,12 @@
                 </StackPanel>
                 </c:FillWidth>
               </Border>
+              <!-- в избранном: звезда на верхнем наружном углу пузыря -->
+              <Border Width="22" Height="22" CornerRadius="11" Background="#E5A23A" BoxShadow="0 1 3 0 #4D000000" IsVisible="{Binding IsFavorite}" IsHitTestVisible="False"
+                      VerticalAlignment="Top" HorizontalAlignment="{Binding !IsOut, Converter={x:Static app:Conv.OutAlign}}" Margin="-7,-7,-7,0">
+                <c:Icon Data="{StaticResource IcStar}" Filled="True" Foreground="White" Width="13" Height="13" />
+              </Border>
+              </Panel>
             </Grid>
           </DataTemplate>
 
@@ -302,26 +307,7 @@
             </Button>
           </DataTemplate>
           <DataTemplate DataType="vm:PollVm">
-            <c:FillWidth Least="280" Margin="10,8,10,4"><StackPanel>
-              <c:SelText Text="{Binding Poll.Question}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
-              <TextBlock Classes="meta" FontSize="13" Text="{Binding Status}" TextWrapping="Wrap" />
-              <ItemsControl ItemsSource="{Binding Rows}" Margin="0,4,0,0">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <StackPanel Margin="0,8,0,0">
-                      <Grid ColumnDefinitions="Auto,*,Auto">
-                        <TextBlock Text="{Binding Percent}" FontWeight="SemiBold" Width="44" IsVisible="{Binding HasResults}" />
-                        <c:SelText Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
-                        <TextBlock Grid.Column="2" Text="✓" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,0,0,0" IsVisible="{Binding Chosen}" />
-                      </Grid>
-                      <c:FillWidth IsOn="True" MaxWidth="220" HorizontalAlignment="Left" Margin="44,4,0,0" IsVisible="{Binding HasResults}">
-                        <c:Meter Height="4" Value="{Binding BarShare}" Fill="{DynamicResource Accent}" Track="Transparent" />
-                      </c:FillWidth>
-                    </StackPanel>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </StackPanel></c:FillWidth>
+            <c:FillWidth Least="280" Margin="10,8,10,4"><v:PollView /></c:FillWidth>
           </DataTemplate>
           <DataTemplate DataType="vm:LocationVm">
             <Button Classes="bare" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenLocationCommand}"

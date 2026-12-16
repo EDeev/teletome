@@ -28,7 +28,7 @@ public sealed class ChatLoader
     public static IExportStorage OpenStorage(string path, IProgress<UnpackProgress>? progress = null, CancellationToken ct = default)
     {
         // Любой путь внутри распакованной копии - это она: где в ней выгрузка, записано в описании, и пока чат открыт, копию не удалить
-        if (ArchiveCache.Default.Owner(path) is { } copy) return new UnpackedStorage(copy, null);
+        if ((ArchiveCache.Default.Owner(path) ?? ArchiveCache.Saved.Owner(path)) is { } copy) return new UnpackedStorage(copy, null);
         if (ArchiveCache.IsArchive(path) && !Directory.Exists(path))
             return new UnpackedStorage(ArchiveCache.Default.Unpack(path, progress, ct), path);
         if (File.Exists(path))

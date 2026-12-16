@@ -26,9 +26,13 @@ public partial class MainView : UserControl
             {
                 case "info": vm.PhoneTab = 4; break;
                 case "close": vm.CloseChatCommand.Execute(null); break;
+                case "copy": vm.SaveCopyCommand.Execute(null); break;
                 default: vm.MenuCommand.Execute(what); break;   // статистика, выгрузка, сессия, тема, настройки, справка — как в боковом меню
             }
         };
+        Middle.Children.Remove(PhoneWelcome);
+        PhoneWelcome.IsVisible = true;
+        PhoneStart.SetPhone(PhoneWelcome);
         Info.Close.Click += (_, _) => vm?.ToggleInfoCommand.Execute(null);
         PhoneInfo.Close.Click += (_, _) => { if (vm is not null) vm.PhoneTab = 0; };
         Info.Add.Click += (_, _) => vm?.AddExportCommand.Execute(null);
@@ -40,7 +44,7 @@ public partial class MainView : UserControl
         {
             if (e.InitialPressMouseButton != MouseButton.Middle || vm is null) return;
             for (var c = e.Source as Control; c is not null; c = c.Parent as Control)
-                if (c is Button { DataContext: ChatListItem { IsOpen: true } item }) { vm.CloseChatCommand.Execute(item); e.Handled = true; return; }
+                if (c is Button { DataContext: SideRow { IsOpen: true } item }) { vm.CloseChatCommand.Execute(item); e.Handled = true; return; }
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         // Ctrl + колёсико — масштаб интерфейса
         AddHandler(PointerWheelChangedEvent, (_, e) =>
@@ -104,8 +108,9 @@ public partial class MainView : UserControl
         var phone = IsPhone;
         // Раздел телефона («Медиа», «Участники», «Информация») закрывается раньше того, что осталось в ленте за ним:
         // иначе Escape молча сбросил бы скрытый поиск, а раздел остался бы на экране
-        var overlay = m.IsMenuOpen || m.MergeQuestion is not null || m.OpenQuestion is not null || m.Unpacked is not null || m.IsLoading || m.IsHelpOpen || m.IsSettingsOpen
+        var overlay = m.IsMenuOpen || m.MergeQuestion is not null || m.OpenQuestion is not null || m.Unpacked is not null || m.IsLoading || m.Look is not null || m.Sidebar.Move is not null || m.IsHelpOpen || m.IsSettingsOpen
                       || chat is { Viewer: not null } or { Video: not null };
+        if (!overlay && m.IsFavoritesOpen) return m.Escape();
         if (!overlay && phone && chat is not null && m.PhoneTab is 1 or 2 or 4)
         {
             if (chat.Info.Tab != 0) chat.Info.Tab = 0;   // раздел или карточка участника — к обзору
@@ -142,7 +147,7 @@ public partial class MainView : UserControl
         base.OnDataContextChanged(e);
         if (vm is not null) vm.PropertyChanged -= OnVm;
         vm = DataContext as MainViewModel;
-        if (vm is not null) vm.PropertyChanged += OnVm;
+        if (vm is not null) { vm.PropertyChanged += OnVm; vm.Sidebar.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(SidebarViewModel.IsEmpty)) PhoneStart.UpdatePhone(); }; PhoneStart.UpdatePhone(); }
         Watch(vm?.Current);
         ApplyZoom();
         Layout();
@@ -167,7 +172,7 @@ public partial class MainView : UserControl
     {
         if (e.PropertyName == nameof(MainViewModel.Current)) Watch(vm?.Current);
         if (e.PropertyName is nameof(MainViewModel.Current) or nameof(MainViewModel.IsInfoOpen) or nameof(MainViewModel.PhoneTab) or nameof(MainViewModel.HasChat)
-            or nameof(MainViewModel.IsSideCollapsed)) Layout();
+            or nameof(MainViewModel.IsSideCollapsed) or nameof(MainViewModel.IsFavoritesOpen)) Layout();
     }
 
     /* Раскладка по ширине: телефон — одна колонка; окно — список слева, «Информация» справа, если хватает места */
@@ -175,7 +180,11 @@ public partial class MainView : UserControl
     {
         if (vm is null) return;
         var phone = IsPhone;
-        var hasChat = vm.Current is not null;
+        var favorites = vm.IsFavoritesOpen;
+        var hasChat = vm.Current is not null && !favorites;
+        ChatArea.IsVisible = hasChat;
+        FavoritesPage.IsVisible = favorites;
+        FavoritesPage.IsPhone = phone;
         var w = Width1;
         // список свёрнут кнопкой или сам, когда при крупном масштабе на него не хватает ширины
         var mini = !phone && (vm.IsSideCollapsed || w < 900);
@@ -187,9 +196,8 @@ public partial class MainView : UserControl
         Chat.IsPhone = phone;
         // Нижние вкладки прячутся у экранов со своим крестиком: «Информация» из меню ⋮, просмотр фото и видео
         PhoneNav.IsVisible = phone && hasChat && vm.PhoneTab != 4 && vm.Current is { Viewer: null, Video: null };
-        PhoneRecent.IsVisible = false;
-        PhoneStart.IsVisible = phone && !hasChat;
-        EmptyScroll.IsVisible = EmptyWall.IsVisible = !phone && !hasChat;
+        PhoneStart.IsVisible = phone && !hasChat && !favorites;
+        EmptyScroll.IsVisible = EmptyWall.IsVisible = !phone && !hasChat && !favorites;
         // телефон: 1 — «Медиа», 2 — «Участники», 4 — «Информация» целиком (из меню ⋮)
         var showInfo = phone && hasChat && vm.PhoneTab is 1 or 2 or 4;
         PhoneInfo.IsVisible = showInfo;
@@ -209,11 +217,12 @@ public partial class MainView : UserControl
             case Key.OemPlus or Key.Add when ctrl: vm.SettingsPage.StepZoom(1); break;
             case Key.OemMinus or Key.Subtract when ctrl: vm.SettingsPage.StepZoom(-1); break;
             case Key.D0 or Key.NumPad0 when ctrl: vm.SettingsPage.StepZoom(0); break;
-            case Key.Escape: if (!TouchSelection.Close() && !vm.Escape()) return; break;
+            case Key.Escape: if (!SideList.CancelDrag() && !TouchSelection.Close() && !vm.Escape()) return; break;
             case Key.O when ctrl && e.KeyModifiers.HasFlag(KeyModifiers.Shift): vm.OpenSessionCommand.Execute(null); break;
             case Key.O when ctrl: vm.OpenFolderCommand.Execute(null); break;
             case Key.S when ctrl: vm.SaveSessionCommand.Execute(null); break;
-            case Key.D when ctrl && chat is not null: chat.ToggleBookmarkCommand.Execute(null); break;
+            case Key.D when ctrl && chat is not null && !vm.IsFavoritesOpen: chat.FavoriteCommand.Execute(null); break;
+            case Key.B when ctrl: vm.IsFavoritesOpen = !vm.IsFavoritesOpen; break;
             case Key.F when ctrl && chat is not null: chat.Search.OpenCommand.Execute(null); break;
             case Key.G when ctrl && chat is not null: chat.Calendar.OpenCommand.Execute(null); break;
             case Key.I when ctrl: vm.ToggleInfoCommand.Execute(null); break;
@@ -251,7 +260,7 @@ public static class Help
         new("Перейти к дате", "Ctrl+G"), new("Следующее / предыдущее совпадение", "Enter / ⇧Enter"),
         new("Назад по переходам", "Alt+←"), new("Начало / конец чата", "Ctrl+Home / End"),
         new("Медиа: фото … опросы", "Ctrl+1…7"), new("Информация о чате", "Ctrl+I"),
-        new("Закладка на сообщение", "Ctrl+D"), new("Сохранить сессию", "Ctrl+S"), new("Открыть сессию", "Ctrl+Shift+O"),
+        new("Сообщение в избранное", "Ctrl+D"), new("Открыть избранное", "Ctrl+B"), new("Переименовать папку", "F2"), new("Сохранить сессию", "Ctrl+S"), new("Открыть сессию", "Ctrl+Shift+O"),
         new("Фото: предыдущее / следующее", "← / →"), new("Закрыть окно, поиск, просмотр", "Esc"),
         new("Справка", "F1"),
     ];
@@ -262,7 +271,9 @@ public static class Help
         new("Поиск по чату", "лупа в шапке чата; фильтры по автору, периоду и виду сообщений под строкой поиска"),
         new("Перейти к дате", "кнопка календаря справа от шкалы по неделям; нажатие на столбик шкалы переходит к этой неделе"),
         new("Медиа, участники, статистика", "вкладки внизу экрана"),
-        new("Информация о чате, сессия, закрыть чат", "меню ⋮ в шапке чата"),
+        new("Информация о чате, копия, сессия, закрыть чат", "меню ⋮ в шапке чата"),
+        new("Папки, свой вид, убрать чат", "нажмите и подержите чат или папку в списке"),
+        new("В избранное", "подержите сообщение, затем «Ещё»"),
         new("Исходное сообщение", "нажмите на цитату в ответе"),
         new("Назад", "системная кнопка закрывает поиск, просмотр и разделы, потом возвращает к списку чатов"),
     ];

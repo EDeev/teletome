@@ -8,19 +8,6 @@ using Teletome.Core.Model;
 
 namespace Teletome.App.ViewModels;
 
-/* Строка списка слева: открытый чат или недавний (ещё не открыт) */
-public sealed partial class ChatListItem : ObservableObject
-{
-    public ChatViewModel? Open { get; init; }
-    public RecentChat? Recent { get; init; }
-    public required string Name { get; init; }
-    public required string Preview { get; init; }
-    public required string Date { get; init; }
-    public required Avatar Avatar { get; init; }
-    public bool IsOpen => Open is not null;
-    [ObservableProperty] public partial bool IsSelected { get; set; }
-}
-
 /* Вопрос про распакованный архив: заголовок, что занимает место, пояснение и надписи на кнопках (Keep - null, если нечего оставлять) */
 public sealed record UnpackedQuestion(string Title, string Text, string Hint, string Delete, string? Keep)
 {
@@ -43,8 +30,14 @@ public sealed partial class MainViewModel : ViewModelBase
         Images = new ImageCache();
         Player = new Player();
         if (Player.Available) ImageCache.ReactionFrames = Player.FirstFrameAsync;
+        Library = new LibraryStore(store.DirectoryPath);
+        Sidebar = new SidebarViewModel(this);
+        Favorites = new FavoritesViewModel(this);
         SettingsPage = new SettingsViewModel(this);
-        RebuildList();
+        Library.Load(FromRecent);
+        if (Library.TakeProblem() is { } problem) Error ??= problem;
+        Tidy();
+        Sidebar.Rebuild();
     }
 
     public AppSettings Settings { get; }
@@ -52,11 +45,6 @@ public sealed partial class MainViewModel : ViewModelBase
     public ImageCache Images { get; }
     public Player Player { get; }
     public SettingsViewModel SettingsPage { get; }
-    public ObservableCollection<ChatListItem> OpenChats { get; } = [];
-    public ObservableCollection<ChatListItem> RecentChats { get; } = [];
-    public bool HasRecent => RecentChats.Count > 0;
-    public bool HasOpen => OpenChats.Count > 0;
-
     [ObservableProperty] public partial ChatViewModel? Current { get; set; }
     [ObservableProperty] public partial bool IsInfoOpen { get; set; } = true;
     [ObservableProperty] public partial bool IsSettingsOpen { get; set; }
@@ -88,7 +76,7 @@ public sealed partial class MainViewModel : ViewModelBase
     [ObservableProperty] public partial string? OpenQuestion { get; set; }
     TaskCompletionSource<bool>? openAnswer;
 
-    Task<bool> ConfirmOpenAsync(string name)
+    internal Task<bool> ConfirmOpenAsync(string name)
     {
         openAnswer?.TrySetResult(false);
         openAnswer = new TaskCompletionSource<bool>();
@@ -148,7 +136,8 @@ public sealed partial class MainViewModel : ViewModelBase
         if (newValue is not null) { newValue.PropertyChanged += OnChat; newValue.Search.PropertyChanged += OnChatSearch; }
         if (oldValue is not null) { oldValue.Video = null; oldValue.AutoPlay(null); Player.Stop(); }   // и кружок, игравший сам в прежнем чате
         OnPropertyChanged(nameof(HasChat));
-        foreach (var i in OpenChats) i.IsSelected = i.Open == newValue;
+        if (newValue is not null) IsFavoritesOpen = false;
+        Sidebar.Rebuild();
         PhoneTab = 0;
     }
 
@@ -242,7 +231,7 @@ public sealed partial class MainViewModel : ViewModelBase
     }
 
     /* Добавить к открытому чату ещё выгрузку (другой период, с телефона): склеенный чат открывается из всех источников, а
-       закладки, место в ленте, поиск и «кто я» переносятся. Прежний чат закрывается только после успешной загрузки */
+       место в ленте, поиск и «кто я» переносятся. Прежний чат закрывается только после успешной загрузки */
     [RelayCommand]
     async Task AddExport()
     {
@@ -282,14 +271,6 @@ public sealed partial class MainViewModel : ViewModelBase
         await res.CopyToAsync(copy);
         copy.Position = 0;
         await OpenStoragesAsync([new ZipStorage(copy, "Демо", "demo:")], remember: false);
-    }
-
-    [RelayCommand]
-    async Task OpenRecent(ChatListItem? item)
-    {
-        if (item?.Open is { } chat) { Current = chat; return; }
-        if (item?.Recent is not { } r) return;
-        await OpenPathsAsync(r.Paths, r.AnchorMessageId);
     }
 
     /* Пути из командной строки, недавних и перетаскивания. Несколько путей — один чат из нескольких выгрузок.
@@ -391,6 +372,8 @@ public sealed partial class MainViewModel : ViewModelBase
             LoadText = "Собираю ленту…";
             var me = Settings.Me.GetValueOrDefault(KeyOf(chat));
             var vm = await Task.Run(() => new ChatViewModel(chat, Settings, Images, Platform, me, Player) { Confirm = ConfirmOpenAsync });
+            vm.ToggleFavorite = m => ToggleFavoriteAsync(vm, m);
+            vm.AddFavorites = list => AddFavoritesAsync(vm, list);
             if (replacing is not null)
             {
                 // Склейка удалась — только теперь закрываем прежний чат
@@ -403,9 +386,13 @@ public sealed partial class MainViewModel : ViewModelBase
             Current = vm;
             // Архив запоминается путём, по которому его потом можно найти: обычно это сам .7z, иначе папка копии
             if (remember) Remember(vm, paths is null ? chat.Sources.Select(x => x.Location).ToList() : paths.Select((p, i) => storages[i] is UnpackedStorage u ? u.Location : p).ToList());
-            RebuildList();
+            MarkFavorites(vm);
+            ShowLook(vm);
+            Sidebar.Rebuild();
             if (anchor is { } a && chat.FindById(a) is { } m) vm.GoToMessage(m.Index, remember: false);
             else vm.GoToMessage(chat.Messages.Count - 1, remember: false);
+            // Настройка «Всегда сохранять копию»: после того, как это окно загрузки закроется
+            if (remember && Settings.AlwaysSaveCopy) Avalonia.Threading.Dispatcher.UIThread.Post(() => _ = SaveCopyAsync(vm.LibraryKey, vm));
             return vm;
         }
         catch (OperationCanceledException) { }   // остановили сами - это не ошибка
@@ -433,104 +420,6 @@ public sealed partial class MainViewModel : ViewModelBase
 
     static string KeyOf(Chat chat) => chat.Id?.ToString(CultureInfo.InvariantCulture) ?? "name:" + chat.Name;
 
-    void Remember(ChatViewModel vm, IReadOnlyList<string> paths)
-    {
-        if (!Settings.RememberRecent) return;   // настройка «Помнить недавние выгрузки» выключена
-        Settings.Recent.RemoveAll(r => r.Paths.SequenceEqual(paths) || (r.ChatId is { } id && id == vm.Chat.Id));
-        Settings.Recent.Insert(0, new RecentChat(paths, vm.Chat.Name, vm.Chat.KindTitle, DateTime.Now, null, vm.Chat.Id));
-        if (Settings.Recent.Count > 12) Settings.Recent.RemoveRange(12, Settings.Recent.Count - 12);
-        Save();
-    }
-
-    [RelayCommand]
-    void CloseChat(ChatListItem? item)
-    {
-        var vm = item?.Open ?? Current;
-        if (vm is null) return;
-        SaveAnchor(vm);
-        open.Remove(vm);
-        vm.Dispose();
-        if (Current == vm) Current = open.LastOrDefault();
-        RebuildList();
-    }
-
-    /* «Убрать из списка»: чат закрывается и пропадает из недавних. Если он открывался из архива .7z и распакованное больше
-       никому не нужно, спрашиваем, удалить ли и его; сам архив не трогаем */
-    [RelayCommand]
-    async Task RemoveChat(ChatListItem? item)
-    {
-        if (item is null) return;
-        var paths = item.Recent?.Paths ?? item.Open!.Chat.Sources.Select(s => s.Location).ToList();
-        bool Same(RecentChat r) => item.Recent is { } x ? ReferenceEquals(r, x) : r.ChatId == item.Open!.Chat.Id && r.Name == item.Open.Chat.Name;
-        var cache = ArchiveCache.Default;
-        var needed = Settings.Recent.Where(r => !Same(r)).SelectMany(r => r.Paths)
-            .Concat(open.Where(o => o != item.Open).SelectMany(o => o.Chat.Sources.Select(s => s.Location))).ToList();
-        // Всё, что ходит на диск, - в фоне: архив мог лежать в сетевой папке, которая сейчас не отвечает
-        var (spare, originals) = await Task.Run(() =>
-        {
-            var used = needed.SelectMany(cache.EntriesFor).Select(e => e.Directory).ToHashSet();
-            var list = paths.SelectMany(cache.EntriesFor).DistinctBy(e => e.Directory).Where(e => !used.Contains(e.Directory)).ToList();
-            return (list, list.All(ArchiveCache.HasOriginal));
-        });
-        string? answer = null;
-        if (spare.Count > 0)
-        {
-            answer = await AskUnpackedAsync(new UnpackedQuestion("Убрать чат из списка?",
-                $"«{item.Name}» открыт из архива .7z. Распакованная копия занимает {Plural.Size(spare.Sum(e => e.Bytes))} в папке программы.",
-                originals ? "Сам архив останется на месте. Если удалить копию, при следующем открытии он распакуется заново." : OnlyCopy,
-                "Удалить копию", "Оставить копию"));
-            if (answer is null) return;
-        }
-        if (item.Open is { } vm && open.Contains(vm)) CloseChat(item);
-        Settings.Recent.RemoveAll(Same);
-        Save();
-        RebuildList();
-        if (answer == "delete") await DeleteUnpackedAsync(spare);
-    }
-
-    const string OnlyCopy = "Самого архива на прежнем месте не видно: возможно, эта копия единственная. Удалённое не вернуть.";
-
-    async Task DeleteUnpackedAsync(IReadOnlyList<UnpackedArchive> entries)
-    {
-        try { await Task.Run(() => { foreach (var e in entries) ArchiveCache.Default.Remove(e); }); }
-        catch (ExportException e) { Error = e.Message; }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Error = "Распакованные файлы удалились не полностью: " + e.Message; }
-        SettingsPage.RefreshUnpacked();
-    }
-
-    /* Настройки, «Распакованные архивы»: удалить все копии, кроме открытых сейчас чатов */
-    internal async Task ClearUnpackedAsync()
-    {
-        var cache = ArchiveCache.Default;
-        var inUse = open.SelectMany(o => o.Chat.Sources).Select(s => s.Location).ToList();
-        var (spare, alone) = await Task.Run(() =>
-        {
-            var used = inUse.SelectMany(cache.EntriesFor).Select(e => e.Directory).ToHashSet();
-            var list = cache.Entries().Where(e => !used.Contains(e.Directory)).ToList();
-            return (list, list.Count(e => !ArchiveCache.HasOriginal(e)));
-        });
-        if (spare.Count == 0) { Error = "Все распакованные архивы сейчас открыты. Закройте чат, чтобы удалить его копию"; return; }
-        var answer = await AskUnpackedAsync(new UnpackedQuestion("Удалить распакованные архивы?",
-            $"Освободится {Plural.Size(spare.Sum(e => e.Bytes))}. Открытые сейчас чаты не тронем.",
-            alone > 0
-                ? $"У {alone} из {spare.Count} архива на прежнем месте не видно: возможно, эти копии единственные. Удалённое не вернуть."
-                : "Архивы .7z останутся на месте и при следующем открытии распакуются заново.", "Удалить", null));
-        if (answer != "delete") return;
-        await DeleteUnpackedAsync(spare);
-        var recent = Settings.Recent.SelectMany(r => r.Paths).Distinct().ToList();
-        var gone = await Task.Run(() => recent.Where(p => (ArchiveCache.IsArchive(p) || spare.Any(e => p.StartsWith(e.Directory, StringComparison.Ordinal))) && !ChatLoader.CanOpen(p)).ToHashSet());
-        if (Settings.Recent.RemoveAll(r => r.Paths.Any(gone.Contains)) > 0) { Save(); RebuildList(); }
-    }
-
-    /* Место, где остановились, — в недавние: при следующем открытии вернёмся туда */
-    public void SaveAnchor(ChatViewModel vm)
-    {
-        var i = Settings.Recent.FindIndex(r => r.ChatId == vm.Chat.Id && r.Name == vm.Chat.Name);
-        if (i < 0 || vm.Chat.Messages.Count == 0) return;
-        Settings.Recent[i] = Settings.Recent[i] with { AnchorMessageId = vm.Chat.Messages[Math.Clamp(vm.VisibleMessageIndex, 0, vm.Chat.Messages.Count - 1)].Id };
-        Save();
-    }
-
     public void SaveAll()
     {
         foreach (var vm in open) SaveAnchor(vm);
@@ -548,32 +437,6 @@ public sealed partial class MainViewModel : ViewModelBase
 
     /* Параметры поиска сменились — открытые поиски пересчитываются по новым правилам */
     internal void RefreshSearch() { foreach (var vm in open) vm.Search.Refresh(); }
-
-    internal void RebuildList()
-    {
-        OpenChats.Clear();
-        foreach (var vm in open)
-        {
-            var last = vm.Chat.Messages.LastOrDefault();
-            OpenChats.Add(new ChatListItem
-            {
-                Open = vm, Name = vm.Chat.Name, Avatar = vm.Avatar, IsSelected = vm == Current,
-                Preview = last is null ? "" : (last.Author is { } a && vm.Chat.IsGroup ? a.Name.Split(' ')[0] + ": " : "") + System.Text.RegularExpressions.Regex.Replace(last.Preview.Trim(), @"\s+", " "),
-                Date = last is null ? "" : last.Date.ToString(last.Date.Year == DateTime.Now.Year ? "d MMM" : "d MMM yyyy", Ru),
-            });
-        }
-        RecentChats.Clear();
-        foreach (var r in Settings.Recent.Where(r => open.All(o => o.Chat.Id != r.ChatId || o.Chat.Name != r.Name)))
-            RecentChats.Add(new ChatListItem
-            {
-                Recent = r, Name = r.Name, Avatar = new Avatar(new Core.Model.Participant("r", r.Name).Initials, (int)((r.ChatId ?? r.Name.Length) % 7)),
-                // Вид чата и выгрузка (имя папки или архива), а не полный путь
-                Preview = $"{r.Kind} · " + (r.Paths.Count == 1 ? Path.GetFileName(r.Paths[0].TrimEnd('/', '\\')) : Plural.Of(r.Paths.Count, "выгрузка", "выгрузки", "выгрузок")),
-                Date = r.Opened.ToString("d MMM", Ru),
-            });
-        OnPropertyChanged(nameof(HasRecent));
-        OnPropertyChanged(nameof(HasOpen));
-    }
 
     // ---- панели ----
 
@@ -593,6 +456,9 @@ public sealed partial class MainViewModel : ViewModelBase
         if (OpenQuestion is not null) { AnswerOpen("no"); return true; }
         if (Unpacked is not null) { AnswerUnpacked(null); return true; }
         if (IsLoading) { if (CanCancelLoad) CancelLoad(); return true; }
+        if (Look is not null) { Look = null; return true; }
+        if (Sidebar.Move is not null) { Sidebar.Move = null; return true; }
+        if (IsFavoritesOpen && !IsHelpOpen && !IsSettingsOpen) { if (Favorites.Query.Length > 0) Favorites.Query = ""; else IsFavoritesOpen = false; return true; }
         if (Current?.Viewer is not null) { Current.Viewer = null; return true; }
         if (Current?.Video is not null) { Current.Video = null; return true; }
         if (Current is { IsStatsOpen: true, Stats.IsFilterOpen: true }) { Current.Stats.IsFilterOpen = false; return true; }   // сначала свернуть фильтры
@@ -685,13 +551,23 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     // ---- распакованные архивы .7z ----
 
+    string savedCopies = "";
+    public string SavedText => savedCopies;
+    public bool AlwaysSaveCopy { get => S.AlwaysSaveCopy; set { S.AlwaysSaveCopy = value; OnPropertyChanged(); main.Save(); } }
+
     string? unpacked;
     public string UnpackedText => unpacked ?? "";
     public bool HasUnpacked => unpacked is not null;
 
     internal async void RefreshUnpacked()
     {
-        var all = await Task.Run(ArchiveCache.Default.Entries);
+        var (all, saved) = await Task.Run(() =>
+        {
+            var unpacked = ArchiveCache.Default.Entries();
+            return (unpacked.Where(e => !e.Keep).ToList(), unpacked.Where(e => e.Keep).Concat(ArchiveCache.Saved.Entries()).ToList());
+        });
+        savedCopies = saved.Count == 0 ? "пока нет" : $"{Plural.Of(saved.Count, "копия", "копии", "копий")}, {Plural.Size(saved.Sum(e => e.Bytes))} в папке программы";
+        OnPropertyChanged(nameof(SavedText));
         unpacked = all.Count == 0 ? null : $"{Plural.Of(all.Count, "архив", "архива", "архивов")} .7z, {Plural.Size(all.Sum(e => e.Bytes))} в папке программы";
         OnPropertyChanged(nameof(UnpackedText));
         OnPropertyChanged(nameof(HasUnpacked));
@@ -715,9 +591,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
     [RelayCommand]
     void ClearHistory()
     {
-        S.Recent.Clear();
-        main.RebuildList();
-        main.Save();
+        // Папки, свой вид и сохранённые копии остаются: забываются только чаты, которые открывались из чужих папок
+        main.Change(l => { foreach (var c in l.Chats.Where(c => !c.IsSaved).ToList()) l.Remove(l.FindChat(c.Key)!.Node.Id); });
     }
 
     /* «Сбросить всё»: настройки по умолчанию; «кто я» в чатах и недавние не трогаются */
@@ -730,7 +605,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         main.RefreshDates();
         main.RefreshSearch();
         (S.SearchFoldYo, S.SearchWordForms, S.SearchMatchCase, S.VoiceSpeed, S.SaveFolder, S.RememberRecent) = (d.SearchFoldYo, d.SearchWordForms, d.SearchMatchCase, d.VoiceSpeed, d.SaveFolder, d.RememberRecent);
-        (S.ConfirmOpen, S.Autoplay) = (d.ConfirmOpen, d.Autoplay);
+        (S.ConfirmOpen, S.Autoplay, S.AlwaysSaveCopy) = (d.ConfirmOpen, d.Autoplay, d.AlwaysSaveCopy);
         main.Platform.SaveFolder = null;
         main.Player.Rate = 1;
         ThemeChanged?.Invoke(S.Theme);

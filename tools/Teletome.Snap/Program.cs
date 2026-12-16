@@ -7,6 +7,7 @@ using Teletome.App;
 using Teletome.App.Services;
 using Teletome.App.ViewModels;
 using Teletome.App.Views;
+using Teletome.Core;
 
 /* Снимки экрана Teletome без дисплея.
      dotnet run --project tools/Teletome.Snap -- --out <файл.png> [--chat <папка|zip>] [--add <ещё экспорт>] [--theme light|dark]
@@ -27,6 +28,7 @@ static class Program
         var temp = Directory.CreateTempSubdirectory("teletome-snap-").FullName;
         App.Store = new SettingsStore(temp);
         Teletome.Core.ArchiveCache.Default = new Teletome.Core.ArchiveCache(Path.Combine(temp, "unpacked"));
+        Teletome.Core.ArchiveCache.Saved = new Teletome.Core.ArchiveCache(Path.Combine(temp, "saved"));
         using var session = HeadlessUnitTestSession.StartNew(typeof(SnapApp));
         session.Dispatch(() =>
         {
@@ -48,6 +50,22 @@ static class Program
         var clock = System.Diagnostics.Stopwatch.StartNew();
         while (!done() && clock.ElapsedMilliseconds < ms) { Pump(1); Thread.Sleep(10); }
     }
+
+    static void Wait2(Task t) => Wait(() => t.IsCompleted, 10000);
+
+    /* Придуманный список чатов, как в макете */
+    static void SampleLibrary(MainViewModel main) => main.Change(l =>
+    {
+        ChatEntry E(string name, int color, string preview, int day, bool saved = false) => new() { Key = "group:" + name.GetHashCode(), Name = name, Color = color, Paths = ["/нет/" + name], Preview = preview, Opened = DateTime.Now, Last = new DateTime(2026, 12, day), Origin = saved ? ["/нет"] : null, SavedBytes = saved ? 188743680 : 0 };
+        var other = l.AddFolder("Отдых", 2); other.Expanded = false;
+        var study = l.AddFolder("Учёба", 0);
+        var channels = l.AddFolder("Каналы вуза", 4, study.Id); channels.Expanded = false;
+        foreach (var (n, f) in new[] { (E("Матанализ, вопросы", 1, "Тимур: А в билетах будут ряды?", 8, true), study), (E("Курсовой проект", 0, "Вера: Добавила поиск по датам", 12), study), (E("Новости факультета", 4, "Расписание зачётов на декабрь", 10), channels), (E("Походы", 3, "Лёша: Список снаряжения в закрепе", 2), other) })
+            l.Move(l.AddChat(n).Id, f.Id, DropPlace.Into);
+        l.Move(channels.Id, null, DropPlace.Into); l.Move(channels.Id, study.Id, DropPlace.Into); channels.Expanded = false;
+        l.Pin(l.AddChat(E("Семья", 6, "Мама: Во сколько приедете?", 14)).Id, true);
+        l.FindChat("group:" + "Курсовой проект".GetHashCode())!.Node.Look = new Look(4, "IcCap");
+    });
 
     static void Render(string[] args, string output)
     {
@@ -154,6 +172,12 @@ static class Program
         if (int.TryParse(Opt(args, "date-format"), out var df)) { main.SettingsPage.DateFormatIndex = df; Pump(4); }
         if (Flag(args, "settings")) main.IsSettingsOpen = true;
         if (Flag(args, "open-question")) main.OpenQuestion = "«Схема БД.pdf» откроется в программе, которая открывает такие файлы в системе.";
+        if (Flag(args, "library")) SampleLibrary(main);
+        if (Flag(args, "favorites")) { foreach (var m in c!.Chat.Messages.Where(x => !x.IsService).TakeLast(int.Parse(Opt(args, "favorites") is { Length: > 0 } fn && char.IsDigit(fn[0]) ? fn : "4"))) Wait2(main.AddFavoritesAsync(c, [m])); main.IsFavoritesOpen = !Flag(args, "marks"); Pump(6); }
+        if (Flag(args, "look")) main.Look = new LookViewModel(main, main.Library.Current.All().First(x => x.Node.IsFolder == Flag(args, "folder")).Node);
+        if (Flag(args, "move")) main.Sidebar.AskMoveCommand.Execute(main.Sidebar.Rows.Last(r => r.IsChat));
+        if (Flag(args, "list")) { main.Current = null; Pump(4); }
+        if (Flag(args, "toast")) main.ShowToast("Папка удалена, чаты остались в списке", "Вернуть", () => { });
         if (Flag(args, "menu")) main.IsMenuOpen = true;
         if (Flag(args, "unpacked-question"))
             main.Unpacked = new UnpackedQuestion("Убрать чат из списка?", "«Библиотека шарписта» открыт из архива .7z. Распакованная копия занимает 625 МБ в папке программы.",

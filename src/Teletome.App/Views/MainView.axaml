@@ -10,17 +10,6 @@
   <!-- Оболочка. Широко (окно): список чатов | лента | «Информация». Узко (телефон): одна колонка — старт или список,
        чат с разделами внизу. Раскладку выбирает MainView.axaml.cs по ширине -->
   <UserControl.Styles>
-    <Style Selector="Button.crx">
-      <Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" /><Setter Property="Margin" Value="0,-4,-6,-4" />
-      <Setter Property="Padding" Value="0" /><Setter Property="CornerRadius" Value="8" /><Setter Property="Background" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" /><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="Opacity" Value="0" />
-      <Setter Property="IsHitTestVisible" Value="False" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
-    </Style>
-    <Style Selector="Button.crx c|Icon"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></Style>
-    <Style Selector="Button.crx:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#33808C99" /></Style>
-    <Style Selector="Button.row:pointerover Button.crx"><Setter Property="Opacity" Value="1" /><Setter Property="IsHitTestVisible" Value="True" /></Style>
-    <Style Selector="Button.row.open:pointerover TextBlock.date"><Setter Property="Opacity" Value="0" /></Style>
-    <Style Selector="Button.row.on Button.crx c|Icon"><Setter Property="Foreground" Value="{DynamicResource OnActiveMuted}" /></Style>
     <!-- сегменты в настройках: тема, масштаб, размер текста, скорость -->
     <Style Selector="Border.segs"><Setter Property="Background" Value="{DynamicResource Bg2}" /><Setter Property="CornerRadius" Value="10" /><Setter Property="Padding" Value="3" /></Style>
     <Style Selector="RadioButton.seg">
@@ -47,29 +36,15 @@
     <Style Selector="Border.step TextBlock"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /><Setter Property="FontSize" Value="12" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
     <Style Selector="Grid.set TextBlock.t"><Setter Property="FontSize" Value="15" /></Style>
     <Style Selector="Grid.set TextBlock.d"><Setter Property="FontSize" Value="13" /><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+    <Style Selector="Button.swatch"><Setter Property="Padding" Value="3" /><Setter Property="Margin" Value="1,0" /><Setter Property="Background" Value="Transparent" /><Setter Property="CornerRadius" Value="13" /><Setter Property="BorderThickness" Value="2" /><Setter Property="BorderBrush" Value="Transparent" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /></Style>
+    <Style Selector="Button.swatch.on /template/ ContentPresenter"><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="Button.glyph"><Setter Property="Height" Value="44" /><Setter Property="Margin" Value="3" /><Setter Property="Padding" Value="0" /><Setter Property="Background" Value="{DynamicResource Bg2}" /><Setter Property="CornerRadius" Value="11" /><Setter Property="BorderThickness" Value="2" /><Setter Property="BorderBrush" Value="Transparent" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+    <Style Selector="Button.glyph.on /template/ ContentPresenter"><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /><Setter Property="Background" Value="{DynamicResource Bg2}" /></Style>
+    <Style Selector="Button.glyph.on c|Icon"><Setter Property="Foreground" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="Border.toast"><Setter Property="Background" Value="#F02B3A49" /><Setter Property="CornerRadius" Value="12" /><Setter Property="Padding" Value="12,6,8,6" /><Setter Property="MaxWidth" Value="460" /><Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Bottom" /><Setter Property="Margin" Value="16,0,16,84" /><Setter Property="BoxShadow" Value="0 6 24 0 #59000000" /></Style>
+    <Style Selector="Button.toast"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Foreground" Value="#7CC4FA" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Padding" Value="12,6" /></Style>
   </UserControl.Styles>
 
-  <UserControl.Resources>
-    <DataTemplate x:Key="ChatRow" x:DataType="vm:ChatListItem">
-      <Grid ColumnDefinitions="Auto,*" Margin="9">
-        <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
-        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-          <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
-            <!-- закрыть чат: крестик появляется при наведении на месте даты и не перекрывает превью -->
-            <Panel Grid.Column="1" Margin="8,0,0,0">
-              <TextBlock Classes="muted date" FontSize="12.5" Text="{Binding Date}" VerticalAlignment="Center" />
-              <Button Classes="crx" IsVisible="{Binding IsOpen}" ToolTip.Tip="Закрыть чат (средняя кнопка мыши)"
-                      Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).CloseChatCommand}" CommandParameter="{Binding}">
-                <c:Icon Data="{StaticResource IcClose}" Width="16" Height="16" />
-              </Button>
-            </Panel>
-          </Grid>
-          <TextBlock Classes="muted" FontSize="14.5" Text="{Binding Preview}" TextTrimming="CharacterEllipsis" />
-        </StackPanel>
-      </Grid>
-    </DataTemplate>
-  </UserControl.Resources>
 
   <LayoutTransformControl Name="ZoomBox">
   <Panel>
@@ -77,59 +52,7 @@
 
       <!-- список чатов -->
       <Border Name="Side" Grid.Column="0" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
-        <DockPanel>
-          <Grid DockPanel.Dock="Top" Height="56" ColumnDefinitions="Auto,*,Auto" Margin="8,0">
-            <Button Classes="icon" ToolTip.Tip="Меню" Command="{Binding ToggleMenuCommand}"><c:Icon Data="{StaticResource IcMenu}" /></Button>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="6,0">
-              <v:Logo Width="26" Height="26" />
-              <TextBlock Text="Teletome" Classes="title" VerticalAlignment="Center" />
-            </StackPanel>
-            <Button Grid.Column="2" Classes="icon" Command="{Binding ToggleSideCommand}" ToolTip.Tip="Свернуть список"><c:Icon Data="{StaticResource IcCollapse}" /></Button>
-          </Grid>
-          <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,8,*" Margin="12,10,12,14">
-            <Button Classes="ghost" Command="{Binding OpenFolderCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть папку выгрузки (Ctrl+O)">
-              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Папка" /></StackPanel>
-            </Button>
-            <Button Grid.Column="2" Classes="ghost" Command="{Binding OpenArchiveCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть архив выгрузки: .zip или .7z">
-              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив" /></StackPanel>
-            </Button>
-          </Grid>
-          <ScrollViewer>
-            <StackPanel Margin="8,0">
-              <TextBlock Classes="head" Text="Открытые" Margin="4,8,4,4" IsVisible="{Binding HasChat}" />
-              <ItemsControl ItemsSource="{Binding OpenChats}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Button Classes="flat row open" Classes.on="{Binding IsSelected}" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}"
-                            CommandParameter="{Binding}" ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
-                      <Button.ContextMenu>
-                        <ContextMenu>
-                          <MenuItem Header="Закрыть чат" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).CloseChatCommand}" CommandParameter="{Binding}" />
-                          <MenuItem Header="Закрыть и убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
-                        </ContextMenu>
-                      </Button.ContextMenu>
-                    </Button>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-              <TextBlock Classes="head" Text="Недавние" Margin="4,12,4,4" IsVisible="{Binding HasRecent}" />
-              <ItemsControl ItemsSource="{Binding RecentChats}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
-                      <Button.ContextMenu>
-                        <ContextMenu>
-                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
-                        </ContextMenu>
-                      </Button.ContextMenu>
-                    </Button>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </StackPanel>
-          </ScrollViewer>
-        </DockPanel>
+        <v:SideView Name="SideList" />
       </Border>
 
       <!-- список свёрнут в полоску: аватары чатов, внизу «Папка», «Архив», «Развернуть» -->
@@ -143,23 +66,15 @@
           </StackPanel>
           <ScrollViewer>
             <StackPanel Margin="6,6,6,0" Spacing="2">
-              <ItemsControl ItemsSource="{Binding OpenChats}">
+              <Button Classes="flat row" Classes.on="{Binding Sidebar.IsFavoritesOn}" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="Избранное" Command="{Binding Sidebar.OpenFavoritesCommand}">
+                <Border Width="46" Height="46" CornerRadius="23" Background="#3D9BEA"><c:Icon Data="{StaticResource IcStar}" Filled="True" Foreground="White" Width="23" Height="23" /></Border>
+              </Button>
+              <ItemsControl ItemsSource="{Binding Sidebar.Rows}">
                 <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="vm:ChatListItem">
-                    <Button Classes="flat row open" Classes.on="{Binding IsSelected}" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="{Binding Name}"
-                            Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}">
-                      <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
-                    </Button>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-              <Border Height="1" Background="{DynamicResource Line}" Margin="8,4" IsVisible="{Binding HasRecent}" />
-              <ItemsControl ItemsSource="{Binding RecentChats}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="vm:ChatListItem">
-                    <Button Classes="flat row" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="{Binding Name}"
-                            Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}">
-                      <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
+                  <DataTemplate x:DataType="vm:SideRow">
+                    <Button Classes="flat row" Classes.on="{Binding IsSelected}" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="{Binding Name}"
+                            Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Sidebar.OpenCommand}" CommandParameter="{Binding}">
+                      <c:FaceView Face="{Binding Face}" Width="46" Height="46" />
                     </Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -171,8 +86,8 @@
 
       <!-- середина: чат или пустое состояние -->
       <Panel Grid.Column="1" Name="Middle">
-        <c:Wallpaper Name="EmptyWall" Background="{DynamicResource Wall}" Dots="{DynamicResource WallDot}" IsVisible="{Binding !HasChat}" />
-        <ScrollViewer Name="EmptyScroll" IsVisible="{Binding !HasChat}">
+        <c:Wallpaper Name="EmptyWall" Background="{DynamicResource Wall}" Dots="{DynamicResource WallDot}" />
+        <ScrollViewer Name="EmptyScroll">
           <StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" MaxWidth="380" Margin="22">
             <v:Logo Width="92" Height="92" HorizontalAlignment="Center" />
             <TextBlock Text="Teletome" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" />
@@ -187,66 +102,11 @@
             <Button Classes="bare" HorizontalAlignment="Center" Command="{Binding OpenDemoCommand}">
               <TextBlock Text="Посмотреть демо" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="15" Margin="8" />
             </Button>
-            <StackPanel Name="PhoneRecent" IsVisible="False" Margin="0,10,0,0">
-              <TextBlock Classes="head" Text="Открытые" Margin="2,0,0,4" IsVisible="{Binding HasOpen}" />
-              <ItemsControl ItemsSource="{Binding OpenChats}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Button Classes="flat" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
-                      <Button.ContextMenu>
-                        <ContextMenu>
-                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
-                        </ContextMenu>
-                      </Button.ContextMenu>
-                    </Button>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-              <TextBlock Classes="head" Text="Недавние" Margin="2,8,0,4" IsVisible="{Binding HasRecent}" />
-              <ItemsControl ItemsSource="{Binding RecentChats}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Button Classes="flat" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
-                      <Button.ContextMenu>
-                        <ContextMenu>
-                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
-                        </ContextMenu>
-                      </Button.ContextMenu>
-                    </Button>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </StackPanel>
           </StackPanel>
         </ScrollViewer>
-        <!-- телефон, стартовый экран: открытые, карточка «Откройте выгрузку чата», недавние, шаги выгрузки (решение 37) -->
-        <DockPanel Name="PhoneStart" IsVisible="False" Background="{DynamicResource Bg}">
-          <Grid DockPanel.Dock="Top" Height="56" ColumnDefinitions="Auto,*" Margin="8,0">
-            <Button Classes="icon" ToolTip.Tip="Меню" Command="{Binding ToggleMenuCommand}"><c:Icon Data="{StaticResource IcMenu}" /></Button>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="6,0">
-              <v:Logo Width="26" Height="26" />
-              <TextBlock Text="Teletome" Classes="title" VerticalAlignment="Center" />
-            </StackPanel>
-          </Grid>
-          <ScrollViewer>
-            <StackPanel Margin="8,0,8,16">
-              <TextBlock Classes="head" Text="Открытые" Margin="4,8,4,4" IsVisible="{Binding HasOpen}" />
-              <ItemsControl ItemsSource="{Binding OpenChats}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
-                      <Button.ContextMenu>
-                        <ContextMenu>
-                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
-                        </ContextMenu>
-                      </Button.ContextMenu>
-                    </Button>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
+        <!-- телефон, стартовый экран: тот же список чатов; пока он пуст - карточка «Откройте выгрузку чата» и шаги -->
+        <v:SideView Name="PhoneStart" IsVisible="False" />
+        <StackPanel Name="PhoneWelcome" IsVisible="False">
               <Border Classes="hero" Margin="4,8,4,6">
                 <StackPanel Spacing="4" HorizontalAlignment="Stretch">
                   <v:Logo Width="56" Height="56" HorizontalAlignment="Center" Margin="0,0,0,8" />
@@ -263,21 +123,6 @@
                   </Grid>
                 </StackPanel>
               </Border>
-              <TextBlock Classes="head" Text="Недавние" Margin="4,12,4,4" IsVisible="{Binding HasRecent}" />
-              <ItemsControl ItemsSource="{Binding RecentChats}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
-                      <Button.ContextMenu>
-                        <ContextMenu>
-                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
-                        </ContextMenu>
-                      </Button.ContextMenu>
-                    </Button>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
               <Border Classes="how" Margin="4,14,4,0">
                 <StackPanel Spacing="10">
                   <TextBlock Text="Как выгрузить чат" FontSize="14" FontWeight="SemiBold" />
@@ -295,11 +140,10 @@
                   </Button>
                 </StackPanel>
               </Border>
-            </StackPanel>
-          </ScrollViewer>
-        </DockPanel>
+        </StackPanel>
+        <v:FavoritesView Name="FavoritesPage" DataContext="{Binding Favorites}" IsVisible="False" />
 
-        <DockPanel IsVisible="{Binding HasChat}">
+        <DockPanel Name="ChatArea">
           <!-- телефон: разделы внизу -->
           <Border DockPanel.Dock="Bottom" Name="PhoneNav" IsVisible="False" Height="64" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
             <UniformGrid Rows="1">
@@ -441,12 +285,16 @@
             </Grid>
             <TextBlock Classes="sec" Text="История" />
             <Grid Classes="set" ColumnDefinitions="*,Auto">
-              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Помнить недавние выгрузки" /><TextBlock Classes="d" Text="список на стартовом экране" /></StackPanel>
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Помнить чаты" /><TextBlock Classes="d" Text="новые чаты попадают в список слева" /></StackPanel>
               <ToggleSwitch Grid.Column="1" IsChecked="{Binding RememberRecent}" OnContent="" OffContent="" VerticalAlignment="Center" />
             </Grid>
             <Grid Classes="set" ColumnDefinitions="*,Auto">
-              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Забыть недавние и места в чатах" /></StackPanel>
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Очистить список чатов" /><TextBlock Classes="d" Text="папки, избранное и сохранённые копии останутся" /></StackPanel>
               <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" VerticalAlignment="Center" Content="Очистить" Command="{Binding ClearHistoryCommand}" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Всегда сохранять копию чата" /><TextBlock Classes="d"><Run Text="чтобы он не пропал вместе с исходной папкой; сохранённые копии: " /><Run Text="{Binding SavedText}" /></TextBlock></StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding AlwaysSaveCopy}" OnContent="" OffContent="" VerticalAlignment="Center" />
             </Grid>
             <Grid Classes="set" ColumnDefinitions="*,Auto" IsVisible="{Binding HasUnpacked}">
               <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Распакованные архивы" /><TextBlock Classes="d" Text="{Binding UnpackedText}" /></StackPanel>
@@ -605,6 +453,79 @@
         </StackPanel>
       </Border>
     </Panel>
+
+    <!-- «Изменить вид» -->
+    <Panel Background="#59000000" IsVisible="{Binding Look, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Classes="panel" MaxWidth="400" Padding="20,18" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+        <StackPanel DataContext="{Binding Look}" Width="348">
+          <Grid ColumnDefinitions="Auto,*">
+            <c:FaceView Face="{Binding Face}" Width="72" Height="72" />
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="muted" FontSize="13" Text="{Binding Note}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="muted" Text="Цвет" FontSize="13" FontWeight="SemiBold" Margin="0,16,0,8" />
+          <ItemsControl ItemsSource="{Binding ColorChoices}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate><Button Classes="swatch" Classes.on="{Binding IsOn}" Command="{Binding $parent[ItemsControl].((vm:LookViewModel)DataContext).PickColorCommand}" CommandParameter="{Binding}"><c:Swatch Index="{Binding Index}" /></Button></DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="muted" Text="Значок" FontSize="13" FontWeight="SemiBold" Margin="0,14,0,8" />
+          <ItemsControl ItemsSource="{Binding IconChoices}" Margin="-3,0">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate>
+              <Button Classes="glyph" Classes.on="{Binding IsOn}" Command="{Binding $parent[ItemsControl].((vm:LookViewModel)DataContext).PickIconCommand}" CommandParameter="{Binding}">
+                <Panel><TextBlock Text="{Binding Letters}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" /><c:Icon Data="{Binding Data}" IsVisible="{Binding Data, Converter={x:Static ObjectConverters.IsNotNull}}" /></Panel>
+              </Button>
+            </DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Classes="ghost" HorizontalAlignment="Stretch" Margin="0,14,0,0" Command="{Binding PickImageCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcImage}" Width="18" Height="18" /><TextBlock Text="{Binding ImageTitle}" /></StackPanel>
+          </Button>
+          <UniformGrid Rows="1" ColumnSpacing="8" Margin="0,10,0,0">
+            <Button Classes="ghost" HorizontalAlignment="Stretch" Content="Как было вначале" Command="{Binding ResetCommand}" />
+            <Button Classes="primary" HorizontalAlignment="Stretch" Content="Готово" Command="{Binding DoneCommand}" />
+          </UniformGrid>
+          <Button Classes="bare" HorizontalAlignment="Center" Margin="0,8,0,-6" Command="{Binding CancelCommand}"><TextBlock Text="Отмена" Classes="muted" Margin="12,6" /></Button>
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- «Переместить в папку» -->
+    <Panel Background="#59000000" IsVisible="{Binding Sidebar.Move, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Classes="panel" MaxWidth="380" Padding="8,14,8,10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+        <DockPanel Width="340" DataContext="{Binding Sidebar}">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="12,0,4,8">
+            <StackPanel>
+              <TextBlock Text="Переместить в папку" FontSize="17" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" FontSize="13.5" Text="{Binding Move.Name}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <Button Grid.Column="1" Classes="icon" Command="{Binding CancelMoveCommand}"><c:Icon Data="{StaticResource IcClose}" /></Button>
+          </Grid>
+          <Button DockPanel.Dock="Bottom" Classes="flat" Command="{Binding MoveToNewCommand}"><StackPanel Orientation="Horizontal" Spacing="12" Margin="12,9"><c:Icon Data="{StaticResource IcFolderPlus}" Foreground="{DynamicResource Accent}" /><TextBlock Text="В новую папку" Foreground="{DynamicResource Accent}" FontWeight="Medium" FontSize="15" VerticalAlignment="Center" /></StackPanel></Button>
+          <Button DockPanel.Dock="Bottom" Classes="flat" Command="{Binding MoveOutCommand}" IsVisible="{Binding Move.InFolder, FallbackValue=False}"><StackPanel Orientation="Horizontal" Spacing="12" Margin="12,9"><c:Icon Data="{StaticResource IcBack}" Foreground="{DynamicResource Muted}" /><TextBlock Text="Вынести из папки" FontSize="15" VerticalAlignment="Center" /></StackPanel></Button>
+          <ScrollViewer MaxHeight="380" IsVisible="{Binding Move.HasFolders, FallbackValue=False}">
+            <ItemsControl ItemsSource="{Binding Move.Folders}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MoveTarget">
+                  <Button Classes="flat" Command="{Binding $parent[ItemsControl].((vm:SidebarViewModel)DataContext).MoveToCommand}" CommandParameter="{Binding}">
+                    <Border Padding="{Binding Indent}"><StackPanel Orientation="Horizontal" Spacing="12" Margin="10,7"><c:FaceView Face="{Binding Face}" Width="32" Height="32" /><TextBlock Text="{Binding Name}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" /></StackPanel></Border>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Panel>
+
+    <!-- сообщение внизу: «Добавлено в избранное», «Вернуть» -->
+    <Border Classes="toast" IsVisible="{Binding Toast, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Grid ColumnDefinitions="*,Auto" DataContext="{Binding Toast}">
+        <TextBlock Text="{Binding Text}" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Center" Margin="4,6" />
+        <Button Grid.Column="1" Classes="toast" Content="{Binding ActionTitle}" IsVisible="{Binding HasAction}" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RunToastCommand}" />
+      </Grid>
+    </Border>
 
     <!-- перетаскивание -->
     <Border Name="DropHint" IsVisible="False" Background="#D93390EC" Margin="12" CornerRadius="16" BorderBrush="White" BorderThickness="2">

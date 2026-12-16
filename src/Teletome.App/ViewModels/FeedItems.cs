@@ -107,7 +107,8 @@ public sealed partial class MessageItem : FeedItem
     [ObservableProperty] public partial IReadOnlyList<(int Start, int Length)> Highlights { get; set; } = [];
     [ObservableProperty] public partial bool IsCurrentHit { get; set; }
 
-    [ObservableProperty] public partial bool IsBookmarked { get; set; }
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(FavoriteTitle))] public partial bool IsFavorite { get; set; }
+    public string FavoriteTitle => IsFavorite ? "Убрать из избранного" : "В избранное";
 
     /* Сообщение, к которому только что перешли (по ответу, из поиска, из медиа) — мигает подложкой */
     [ObservableProperty] public partial bool IsTarget { get; set; }

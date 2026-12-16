@@ -45,4 +45,17 @@
   <StreamGeometry x:Key="IcPlus">M12,5 V19 M5,12 H19</StreamGeometry>
   <StreamGeometry x:Key="IcWarn">M12,4 L21,19 H3 Z M12,10 V14 M12,16.5 V16.6</StreamGeometry>
   <StreamGeometry x:Key="IcPinned">M9,4 H15 M10,4 V10 L7,14 H17 L14,10 V4 M12,14 V20</StreamGeometry>
+  <StreamGeometry x:Key="IcStar">M12,3.8 L14.5,9 L20.2,9.8 L16.1,13.8 L17.1,19.5 L12,16.8 L6.9,19.5 L7.9,13.8 L3.8,9.8 L9.5,9 Z</StreamGeometry>
+  <StreamGeometry x:Key="IcFolderOpen">M3.5,17.5 V7.5 A2,2 0 0 1 5.5,5.5 H9.5 L11.5,7.5 H17 A2,2 0 0 1 19,9.5 V10.5 M3.5,17.5 L6,11.6 A1.8,1.8 0 0 1 7.7,10.5 H20 A1.2,1.2 0 0 1 21.1,12.2 L18.9,18 A2.2,2.2 0 0 1 16.8,19.5 H5.5 A2,2 0 0 1 3.5,17.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="IcFolderPlus">M5.5,5.5 H9.5 L11.5,7.5 H18.5 A2,2 0 0 1 20.5,9.5 V17.5 A2,2 0 0 1 18.5,19.5 H5.5 A2,2 0 0 1 3.5,17.5 V7.5 A2,2 0 0 1 5.5,5.5 Z M12,10.5 V16.5 M9,13.5 H15</StreamGeometry>
+  <StreamGeometry x:Key="IcShield">M12,3.5 L19,6.2 V11.5 C19,16 16,19 12,20.5 C8,19 5,16 5,11.5 V6.2 Z M8.8,11.8 L11.2,14.2 L15.4,9.6</StreamGeometry>
+  <StreamGeometry x:Key="IcBook">M5,5.5 C8,4.5 10.5,5 12,6.5 C13.5,5 16,4.5 19,5.5 V18.5 C16,17.5 13.5,18 12,19.5 C10.5,18 8,17.5 5,18.5 Z M12,6.5 V19.5</StreamGeometry>
+  <StreamGeometry x:Key="IcCap">M2.5,9.5 L12,5 L21.5,9.5 L12,14 Z M6.5,11.5 V16 C8,18 16,18 17.5,16 V11.5 M21.5,9.5 V15</StreamGeometry>
+  <StreamGeometry x:Key="IcWork">M4,8.5 H20 V19 H4 Z M9,8.5 V5.5 H15 V8.5 M4,13 H20</StreamGeometry>
+  <StreamGeometry x:Key="IcHome">M4,11 L12,4 L20,11 V20 H14 V14.5 H10 V20 H4 Z</StreamGeometry>
+  <StreamGeometry x:Key="IcHeart">M12,20 C5,15 3.5,11.5 3.5,9 A4.3,4.3 0 0 1 12,7.5 A4.3,4.3 0 0 1 20.5,9 C20.5,11.5 19,15 12,20 Z</StreamGeometry>
+  <StreamGeometry x:Key="IcGame">M7,8 H17 A4.5,4.5 0 0 1 21.5,12.5 C21.5,18 18.5,18.5 16.5,15.5 H7.5 C5.5,18.5 2.5,18 2.5,12.5 A4.5,4.5 0 0 1 7,8 Z M7.5,10.5 V13.5 M6,12 H9 M15.5,11 V11.1 M17.5,13 V13.1</StreamGeometry>
+  <StreamGeometry x:Key="IcCode">M8,7 L3,12 L8,17 M16,7 L21,12 L16,17 M13.5,5 L10.5,19</StreamGeometry>
+  <StreamGeometry x:Key="IcPlane">M21,4 L3,11 L9.5,13.5 M21,4 L14,20 L9.5,13.5 M21,4 L9.5,13.5 V19 L12,16</StreamGeometry>
+  <StreamGeometry x:Key="IcNews">M4,5.5 H17 V19 H6 A2,2 0 0 1 4,17 Z M17,9 H20 V17 A2,2 0 0 1 18,19 H17 M7,9 H14 M7,12.5 H14 M7,16 H11</StreamGeometry>
 </ResourceDictionary>

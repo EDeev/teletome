@@ -70,6 +70,9 @@ public abstract class Message
     /* Короткое описание для списков, ответов и поиска: текст или «Фото», «Голосовое 0:12»… */
     public virtual string Preview => Text.IsEmpty ? KindTitle : Text.Plain;
 
+    /* То же, но спрятанное под спойлером не раскрывается */
+    public string SafePreview => Text.IsEmpty || Text.Masked == Text.Plain ? Preview : Preview.Replace(Text.Plain, Text.Masked, StringComparison.Ordinal);
+
     public string KindTitle => Kind switch
     {
         MessageKind.Text => "Сообщение",

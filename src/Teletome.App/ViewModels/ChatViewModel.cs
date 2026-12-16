@@ -5,7 +5,6 @@ using CommunityToolkit.Mvvm.Input;
 using Teletome.App.Services;
 using Teletome.Core;
 using Teletome.Core.Model;
-using Bookmark = Teletome.Core.Bookmark;
 
 namespace Teletome.App.ViewModels;
 
@@ -259,22 +258,44 @@ public sealed partial class ChatViewModel : ViewModelBase, IDisposable
         if (item?.Media is LocationVm l) await Platform.OpenUrlAsync(l.Url);
     }
 
-    // ---- закладки ----
+    // ---- избранное ----
 
-    public ObservableCollection<Bookmark> Bookmarks { get; } = [];
+    /* Ключ чата в списке чатов и избранном */
+    public string LibraryKey => libraryKey ??= Library.KeyOf(Chat);
+    string? libraryKey;
 
-    public bool IsBookmarked(Message m) => Bookmarks.Any(b => b.MessageId == m.Id);
+    /* Пути, которыми открыт именно этот чат. У другой открытой выгрузки того же чата они свои, а ключ общий */
+    internal IReadOnlyList<string> ListedPaths { get; set; } = [];
 
+    /* Кружок чата в шапке и «Информации»: свой вид или буквы */
+    [ObservableProperty] public partial Face? Face { get; set; }
+
+    /* Чат уже хранится в папке программы - предлагать копию незачем */
+    [ObservableProperty] public partial bool IsSaved { get; set; }
+
+    /* Добавить или убрать сообщение; делает оболочка - избранное общее для всех чатов */
+    public Func<Message, Task>? ToggleFavorite { get; set; }
+    public Func<IReadOnlyList<Message>, Task>? AddFavorites { get; set; }
+
+    public IReadOnlySet<int> Favorites { get; private set; } = new HashSet<int>();
+
+    internal void ShowFavorites(IReadOnlySet<int> ids)
+    {
+        if (Favorites.SetEquals(ids)) return;
+        var changed = Favorites.Union(ids).Except(Favorites.Intersect(ids)).ToHashSet();
+        Favorites = ids;
+        foreach (var id in changed)
+            if (Chat.FindById(id) is { } m && rowOfMessage.TryGetValue(m.Index, out var row) && row < Feed.Count && Feed[row] is MessageItem item) item.IsFavorite = ids.Contains(id);
+        Info.FavoritesChanged();
+    }
+
+    /* item null - сообщение в середине экрана (Ctrl+D) */
     [RelayCommand]
-    void ToggleBookmark(MessageItem? item)
+    async Task Favorite(MessageItem? item)
     {
         var m = item?.Message ?? (Chat.Messages.Count > 0 ? Chat.Messages[Math.Clamp(VisibleMessageIndex, 0, Chat.Messages.Count - 1)] : null);
-        if (m is null) return;
-        if (Bookmarks.FirstOrDefault(b => b.MessageId == m.Id) is { } had) Bookmarks.Remove(had);
-        else Bookmarks.Add(new Bookmark(m.Id, null, DateTime.Now));
-        if (item is not null) item.IsBookmarked = IsBookmarked(m);
-        else if (Feed.OfType<MessageItem>().FirstOrDefault(x => x.Message == m) is { } row) row.IsBookmarked = IsBookmarked(m);
-        Info.BookmarksChanged();
+        if (m is null or ServiceMessage || ToggleFavorite is null) return;
+        await ToggleFavorite(m);
     }
 
     /* Состояние для файла сессии */
@@ -283,22 +304,21 @@ public sealed partial class ChatViewModel : ViewModelBase, IDisposable
         Paths = paths, ChatId = Chat.Id, ChatName = Chat.Name,
         AnchorMessageId = Chat.Messages.Count > 0 ? Chat.Messages[Math.Clamp(VisibleMessageIndex, 0, Chat.Messages.Count - 1)].Id : null,
         // карточка участника не сохраняется: в сессии нет участника, а пустой раздел после загрузки бесполезен
-        MeId = Me?.Id, InfoTab = Info.Tab == InfoViewModel.ProfileTab ? 0 : Info.Tab, StatsOpen = IsStatsOpen, Bookmarks = Bookmarks.ToList(),
+        MeId = Me?.Id, InfoTab = Info.Tab == InfoViewModel.ProfileTab ? 0 : Info.Tab, StatsOpen = IsStatsOpen,
         Search = Search.IsOpen ? new SessionSearch(Search.Text, Search.Regex, Search.Author?.Id,
             Search.Since is { } a ? DateOnly.FromDateTime(a.Date) : null, Search.Until is { } b ? DateOnly.FromDateTime(b.Date) : null, Search.KindFilter) : null,
     };
 
-    /* Вернуть состояние из файла сессии; закладки на сообщения, которых нет в экспорте, отбрасываются */
+    /* Вернуть состояние из файла сессии; закладки старых сессий становятся избранным */
     public void Apply(Session s)
     {
         // Всё, чего нет в сессии, сбрасывается: сессия без «я» и без поиска — это тоже состояние
         var who = s.MeId is { } me ? Chat.Participants.FirstOrDefault(p => p.Id == me) : null;
         if (who != Me) SetMe(who);
-        Bookmarks.Clear();
-        foreach (var b in s.Bookmarks.Where(b => Chat.FindById(b.MessageId) is not null)) Bookmarks.Add(b);
-        foreach (var row in Feed.OfType<MessageItem>()) row.IsBookmarked = IsBookmarked(row.Message);
+        // Закладки из сессий до версии 1.1 переходят в общее избранное
+        var marked = s.Bookmarks.Select(b => Chat.FindById(b.MessageId)).OfType<Message>().Where(m => !Favorites.Contains(m.Id)).ToList();
+        if (marked.Count > 0 && AddFavorites is not null) _ = AddFavorites(marked);
         Info.Tab = s.InfoTab == InfoViewModel.ProfileTab ? 0 : s.InfoTab;
-        Info.BookmarksChanged();
         if (s.Search is { } q) Search.Restore(q, Chat.Participants.FirstOrDefault(p => p.Id == q.AuthorId));
         else if (Search.IsOpen) Search.CloseCommand.Execute(null);
         // Место в ленте — после поиска: восстановленный поиск подсвечивает совпадения, но к последнему не перескакивает
@@ -332,7 +352,7 @@ public sealed partial class ChatViewModel : ViewModelBase, IDisposable
     public Message? Pinned => pinned ??= Chat.Messages.OfType<ServiceMessage>().Where(x => x.PinnedMessageId is not null)
         .Select(x => Chat.FindById(x.PinnedMessageId!.Value)).LastOrDefault(x => x is not null);
     Message? pinned;
-    public string? PinnedText => Pinned is { } p ? System.Text.RegularExpressions.Regex.Replace(p.Preview.Trim(), @"\s+", " ") : null;
+    public string? PinnedText => Pinned is { } p ? System.Text.RegularExpressions.Regex.Replace(p.SafePreview.Trim(), @"\s+", " ") : null;
 
     /* Закреплённое видно, пока не открыт поиск: строка поиска со своими кнопками занимает его место */
     public bool ShowPinned => PinnedText is not null && !Search.IsOpen;
@@ -403,7 +423,7 @@ public sealed partial class ChatViewModel : ViewModelBase, IDisposable
                 MessageIndex = i, Message = m, Owner = this, IsOut = isOut,
                 ShowName = showAuthors && !isOut && first, GroupStart = first || Chat.IsChannel, ShowAvatar = showAuthors && !isOut && last, AvatarSpace = showAuthors && !isOut,
                 Tail = last, Time = m.Date.ToString(time, Ru),
-                Reply = m.ReplyTo is { } r ? new ReplyPreview(r.Author?.Name ?? Chat.Name, Short(r.Preview), r.Author?.ColorIndex ?? 5, r.Index)
+                Reply = m.ReplyTo is { } r ? new ReplyPreview(r.Author?.Name ?? Chat.Name, Short(r.SafePreview), r.Author?.ColorIndex ?? 5, r.Index)
                     : m.ReplyToId is { } rid ? new ReplyPreview("Сообщение", $"№{rid} нет в экспорте", 5, -1) : null,
                 Reactions = m.Reactions.Select(x => new ReactionChip
                 {

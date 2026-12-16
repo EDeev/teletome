@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Teletome.App.ViewModels"
+             xmlns:c="using:Teletome.App.Controls"
+             xmlns:v="using:Teletome.App.Views"
+             xmlns:app="using:Teletome.App"
+             x:Class="Teletome.App.Views.FavoritesView"
+             x:DataType="vm:FavoritesViewModel">
+  <!-- Избранное из всех чатов: карточки, отбор по чату, поиск. Макет - docs/design/folders -->
+  <UserControl.Styles>
+    <Style Selector="Border.card"><Setter Property="Background" Value="{DynamicResource BubbleIn}" /><Setter Property="CornerRadius" Value="14" /><Setter Property="Padding" Value="13,11" /><Setter Property="Margin" Value="0,0,0,10" /><Setter Property="BoxShadow" Value="0 1 2 0 #26102330" /></Style>
+    <Style Selector="Button.fchip">
+      <Setter Property="Height" Value="30" /><Setter Property="CornerRadius" Value="15" /><Setter Property="Padding" Value="12,0" /><Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="{DynamicResource Tile}" /><Setter Property="FontSize" Value="13.5" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.fchip.on /template/ ContentPresenter, Button.fchip.on:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="Button.fchip.on"><Setter Property="Foreground" Value="{DynamicResource OnAccent}" /></Style>
+    <Style Selector="Border.gone"><Setter Property="Background" Value="{DynamicResource WarnSoft}" /><Setter Property="CornerRadius" Value="6" /><Setter Property="Padding" Value="7,0,7,1" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+    <Style Selector="Border.gone TextBlock"><Setter Property="Foreground" Value="{DynamicResource Warn}" /><Setter Property="FontSize" Value="12" /></Style>
+  </UserControl.Styles>
+  <DockPanel Background="{DynamicResource Bg2}">
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+      <StackPanel>
+        <Grid Height="56" ColumnDefinitions="Auto,*,Auto" Margin="8,0">
+          <Button Classes="icon" Name="BackButton" Command="{Binding CloseCommand}" IsVisible="False"><c:Icon Data="{StaticResource IcBack}" Foreground="{DynamicResource Accent}" /></Button>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0">
+            <TextBlock Classes="title" Text="Избранное" />
+            <TextBlock Classes="muted" FontSize="13.5" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <Button Grid.Column="2" Classes="icon" Name="CloseButton" Command="{Binding CloseCommand}" ToolTip.Tip="Закрыть (Esc)"><c:Icon Data="{StaticResource IcClose}" /></Button>
+        </Grid>
+        <Panel Margin="16,2,16,10" IsVisible="{Binding !IsEmpty}">
+          <TextBox Classes="field small" Text="{Binding Query}" PlaceholderText="Найти в избранном" />
+          <c:Icon Data="{StaticResource IcSearch}" Width="18" Height="18" Foreground="{DynamicResource Muted}" HorizontalAlignment="Left" Margin="12,0,0,0" IsHitTestVisible="False" />
+        </Panel>
+        <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Margin="16,0,16,10" IsVisible="{Binding HasChips}">
+          <ItemsControl ItemsSource="{Binding Chips}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate x:DataType="vm:FavoriteChip"><Button Classes="fchip" Classes.on="{Binding IsOn}" Content="{Binding Title}" Command="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).PickCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </StackPanel>
+    </Border>
+    <Panel>
+      <StackPanel IsVisible="{Binding IsEmpty}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" MaxWidth="340" Margin="24">
+        <c:Icon Data="{StaticResource IcStar}" Width="46" Height="46" Foreground="{DynamicResource Muted}" />
+        <TextBlock Text="Здесь пока пусто" FontSize="17" FontWeight="SemiBold" TextAlignment="Center" />
+        <TextBlock Classes="muted" FontSize="14.5" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding EmptyHint}" />
+        <TextBlock Classes="muted" FontSize="13.5" TextWrapping="Wrap" TextAlignment="Center" Text="Сообщения хранятся в Teletome и останутся, даже если убрать чат или удалить его выгрузку" />
+      </StackPanel>
+      <TextBlock Classes="muted" Text="Ничего не нашлось" HorizontalAlignment="Center" Margin="0,40" IsVisible="{Binding NothingFound}" />
+      <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding Cards}" MaxWidth="680" Margin="16,12,16,20">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:FavoriteCard">
+              <Border Classes="card">
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,8">
+                    <c:FaceView DockPanel.Dock="Left" Face="{Binding Face}" Width="24" Height="24" Margin="0,0,8,0" />
+                    <TextBlock DockPanel.Dock="Right" Classes="muted" FontSize="13" Text="{Binding When}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                    <Border DockPanel.Dock="Right" Classes="gone" Margin="8,0,0,0" IsVisible="{Binding IsGone}"><TextBlock Text="чат убран" /></Border>
+                    <TextBlock Text="{Binding ChatName}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  </DockPanel>
+                  <TextBlock Text="{Binding Author}" FontWeight="SemiBold" FontSize="13.5" c:Paint.NameColor="{Binding AuthorColor}" TextTrimming="CharacterEllipsis" IsVisible="{Binding ShowAuthor}" Margin="0,0,0,2" />
+                  <Border CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Bg2}" Height="190" Margin="0,2,0,8" IsVisible="{Binding HasPicture}" c:Lazy.Load="True">
+                    <Button Classes="bare" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsHitTestVisible="{Binding IsBlurred}"
+                            Command="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).RevealCommand}" CommandParameter="{Binding}">
+                      <Image Source="{Binding Picture}" Stretch="UniformToFill" Effect="{Binding IsBlurred, Converter={x:Static app:Conv.Blur}}" />
+                    </Button>
+                  </Border>
+                  <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2,0,8" IsVisible="{Binding HasFile}">
+                    <Border Width="42" Height="42" CornerRadius="10" Background="{DynamicResource Accent}" Margin="0,0,12,0"><Panel><c:Icon Data="{StaticResource IcFile}" Foreground="{DynamicResource OnAccent}" IsVisible="{Binding !IsPlace}" /><c:Icon Data="{StaticResource IcPin}" Foreground="{DynamicResource OnAccent}" IsVisible="{Binding IsPlace}" /></Panel></Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <c:SelText Text="{Binding FileTitle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="muted" FontSize="13" Text="{Binding FileInfo}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Classes="ghost" Height="32" Padding="12,0" Margin="10,0,0,0" Content="Открыть" IsVisible="{Binding CanOpenFile}"
+                            Command="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).OpenFileCommand}" CommandParameter="{Binding}" />
+                    <Button Grid.Column="2" Classes="ghost" Height="32" Padding="12,0" Margin="10,0,0,0" Content="На карте" IsVisible="{Binding IsPlace}"
+                            Command="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).LinkCommand}" CommandParameter="{Binding Media.Link}" />
+                  </Grid>
+                  <v:PollView DataContext="{Binding Poll}" IsVisible="{Binding $self.DataContext, Converter={x:Static ObjectConverters.IsNotNull}}" Margin="0,0,0,8" />
+                  <c:RichText Spans="{Binding Spans}" IsVisible="{Binding HasText}" FontSize="{DynamicResource FeedFontSize}" LineHeight="{DynamicResource FeedLineHeight}"
+                              LinkCommand="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).LinkCommand}" />
+                  <Grid ColumnDefinitions="*,Auto" Margin="-8,6,-6,-5">
+                    <Button Classes="bare" HorizontalAlignment="Left" IsVisible="{Binding !IsGone}" Command="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).ShowCommand}" CommandParameter="{Binding}">
+                      <StackPanel Orientation="Horizontal" Spacing="6" Margin="8,6"><c:Icon Data="{StaticResource IcChat}" Width="16" Height="16" Foreground="{DynamicResource Accent}" /><TextBlock Text="Показать в чате" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="13.5" /></StackPanel>
+                    </Button>
+                    <TextBlock Classes="muted" FontSize="13.5" Text="Чата уже нет, но сообщение сохранилось" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0" IsVisible="{Binding IsGone}" />
+                    <Button Grid.Column="1" Classes="icon" Width="34" Height="34" ToolTip.Tip="Убрать из избранного" Command="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}">
+                      <c:Icon Data="{StaticResource IcStar}" Filled="True" Foreground="#E5A23A" Width="20" Height="20" />
+                    </Button>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Panel>
+  </DockPanel>
+</UserControl>

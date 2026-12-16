@@ -56,6 +56,9 @@ public sealed class Chat : IDisposable
     /* Путь к файлу на диске, если он там есть (у архива и у выгруженного файла — null) */
     public string? LocalPath(MediaFile file) => file.Path is { } p ? SourceOf(file)?.Storage.LocalPath(p) : null;
 
+    /* Размер файла на самом деле, а не записанный в выгрузке; null - узнать нельзя (системная папка телефона) */
+    public long? SizeOf(MediaFile file) => file.Path is { } p ? SourceOf(file)?.Storage.Length(p) : null;
+
     ChatSource? SourceOf(MediaFile file) => file.Source >= 0 && file.Source < Sources.Count ? Sources[file.Source] : null;
     public ChatIndex Index { get; }
 

@@ -6,9 +6,9 @@ Teletome opens a chat export from Telegram Desktop and shows the conversation mu
 jump to date, media, members and statistics. The name joins «tele» and «tome»: a chat archive as a book you can page
 through.
 
-**Status:** coursework project (topic 20, Mobile Application Development, 2026), release 1.0.3 · project page [lightearth.ru/teletome](https://lightearth.ru/teletome)
+**Status:** coursework project (topic 20, Mobile Application Development, 2026), release 1.1.0 · project page [lightearth.ru/teletome](https://lightearth.ru/teletome)
 
-![Teletome on desktop: group feed and the Info panel](docs/screenshots/app-desktop.png)
+![Teletome on desktop: chat list with folders, group feed and the Info panel](docs/screenshots/app-desktop.png)
 
 **Stack:** C# · .NET 10 · Avalonia 12 · CommunityToolkit.Mvvm · System.Text.Json · xUnit v3
 
@@ -28,7 +28,10 @@ through.
 - Chat info: exports, media tiles, members and a member card.
 - Statistics: who writes how much, when, by week, an activity calendar, replies, reactions, words; period and member
   filters, comparison with the previous period, export to CSV and a 16:9 image.
-- Bookmarks, `.teletome` sessions, settings (theme, zoom, text size, date format, search options).
+- Chat list with folders: folders nest, chats and folders are dragged, each can have its own color, icon or picture.
+- Favorites from all chats: a message is stored in the app with its attachment and stays even after the chat is removed.
+- A copy of a chat in the app folder: the original export can be deleted or moved.
+- `.teletome` sessions, settings (theme, zoom, text size, date format, search options).
 - Desktop (Linux, Windows) and Android with the same features.
 - The `teletome` command: summary, statistics, filtered search, a day, a message, media, members, export to CSV,
   Markdown and JSON.
@@ -39,7 +42,7 @@ Ready-made files are in the [releases](https://github.com/EDeev/teletome/release
 Windows installer and an APK for Android 8+. Each has a SHA-256, all sums are in `SHA256SUMS`.
 
 ```sh
-sudo apt install ./teletome_1.0.3_amd64.deb    # Linux: the app in the menu and the teletome command
+sudo apt install ./teletome_1.1.0_amd64.deb    # Linux: the app in the menu and the teletome command
 teletome info <folder, .zip or .7z>            # chat summary
 teletome search <folder> "text" --from Anna --since 2026-10-01
 teletome <folder, .zip or .7z>                 # open in the window
@@ -61,9 +64,11 @@ packaging/build-release.sh                             # APK, .deb and Windows i
 
 ![Search with filters](docs/screenshots/app-search.png)
 
+![Favorites: messages from all chats](docs/screenshots/app-favorites.png)
+
 ![Group statistics, dark theme](docs/screenshots/app-stats.png)
 
-![Phone: feed, media and members](docs/screenshots/app-phone.png)
+![Phone: chat list, media and members](docs/screenshots/app-phone.png)
 
 Screenshots are taken in the app itself on the built-in demo chat with fictional members.
 
@@ -77,7 +82,7 @@ it. The export is read as a stream, so a large chat opens without loading the wh
 | `src/Teletome.Core` | Export parsing (folder, `.zip` and `.7z`), message model, merging exports, search, indexes, statistics |
 | `src/Teletome.App` | Shared Avalonia UI, launched by `Teletome.App.Desktop` and `Teletome.App.Android` |
 | `src/Teletome.Cli` | The `teletome` command |
-| `tests/Teletome.Tests` | 151 tests on xUnit v3 using synthetic exports; some drive the window with mouse and keyboard without a display |
+| `tests/Teletome.Tests` | 195 tests on xUnit v3 using synthetic exports; some drive the window with mouse and keyboard without a display |
 | `tools/make-sample` | Generator of synthetic exports: a group chat and a channel |
 | `tools/Teletome.Snap` | Headless Avalonia screenshots |
 | `notebooks/` | Jupyter notebook with `teletome` examples |

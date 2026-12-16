@@ -43,6 +43,7 @@ public partial class App : Application
                 var window = new MainWindow { DataContext = main };
                 top = window;
                 desktop.MainWindow = window;
+                window.Activated += (_, _) => main.RefreshLibrary();   // второе окно могло изменить список чатов
                 desktop.ShutdownRequested += (_, _) => main.SaveAll();
                 // Самопроверка вёрстки: TELETOME_SNAPSHOT=<файл.png> — снимок окна через 6 с (в настоящей сессии, с её масштабом)
                 if (Environment.GetEnvironmentVariable("TELETOME_SNAPSHOT") is { Length: > 0 } shot)
@@ -77,7 +78,7 @@ public partial class App : Application
     static async Task OpenAtStartAsync(MainViewModel main)
     {
         if (StartPaths.Count > 0) await main.OpenPathsAsync(StartPaths);
-        else if (main.Settings.OpenLast && main.Settings.Recent.FirstOrDefault() is { } last && last.Paths.All(Teletome.Core.ChatLoader.CanOpen))
+        else if (main.Settings.OpenLast && main.LastChat is { } last && last.Paths.All(Teletome.Core.ChatLoader.CanOpen))
             await main.OpenPathsAsync(last.Paths, last.AnchorMessageId);
     }
 

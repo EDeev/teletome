@@ -22,10 +22,13 @@ public partial class ChatView : UserControl
     public ChatView()
     {
         InitializeComponent();
+        // Человек начал листать сам - доводку перехода бросаем
+        foreach (var ev in new Avalonia.Interactivity.RoutedEvent[] { PointerWheelChangedEvent, PointerPressedEvent, KeyDownEvent })
+            Feed.AddHandler(ev, (EventHandler<Avalonia.Interactivity.RoutedEventArgs>)((_, _) => { target = -1; scrollJob++; scrolling = false; }), Avalonia.Interactivity.RoutingStrategies.Tunnel, handledEventsToo: true);
         Feed.AddHandler(ContextRequestedEvent, BeforeMenu, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         Feed.TemplateApplied += (_, _) =>
         {
-            if (Feed.Scroll is ScrollViewer sv) sv.ScrollChanged += (_, _) => TrackVisible();
+            if (Feed.Scroll is ScrollViewer sv) sv.ScrollChanged += (_, e) => { KeepTarget(e); TrackVisible(); };
         };
         SearchBox.KeyDown += (_, e) =>
         {
@@ -70,6 +73,8 @@ public partial class ChatView : UserControl
         base.OnDataContextChanged(e);
         if (vm is not null) { vm.PropertyChanged -= OnVm; vm.Search.PropertyChanged -= OnSearch; }
         vm = DataContext as ChatViewModel;
+        (target, scrolling) = (-1, false);
+        scrollJob++;
         fresh = true;
         if (Feed.Scroll is ScrollViewer sv) sv.Offset = default;   // положение в прежнем чате к новому не относится
         if (vm is null) return;
@@ -93,31 +98,59 @@ public partial class ChatView : UserControl
 
     /* Прокрутить к строке и поставить её ближе к середине экрана; виртуализация сначала создаёт строку (ScrollIntoView),
        потом выравниваем по её настоящему положению */
-    void ScrollTo(int row, int attempt = 0)
+    void ScrollTo(int row) { if (row >= 0) ScrollTo(row, ++scrollJob, 0); }
+
+    void ScrollTo(int row, int job, int attempt)
     {
-        if (row < 0) return;
         // Лента только что получила новый чат — строки появятся после раскладки; Background идёт после неё
         if (fresh || row >= Feed.ItemCount || Feed.Scroll is null)
         {
-            var target = vm;
             if (attempt < 20) Dispatcher.UIThread.Post(() =>
             {
-                if (vm != target) return;   // пока ждали, открыли другой чат — у него своя прокрутка
+                if (job != scrollJob) return;   // пока ждали, открыли другой чат, попросили другой переход или начали листать
                 fresh = false;
-                ScrollTo(row, attempt + 1);
+                ScrollTo(row, job, attempt + 1);
             }, DispatcherPriority.Background);
             return;
         }
         scrolling = true;
-        Feed.ScrollIntoView(row);
+        (target, corrections) = (row, 0);
+        Align(row, job, 8);
+    }
+
+    int scrollJob;   // новый переход отменяет доводку прежнего
+    int target = -1, corrections;   // строка, к которой перешли; -1 - дальше человек листает сам
+
+    /* После перехода виртуализация ещё раз пересчитывает общую высоту и может сама перескочить на другие строки. Пока человек
+       не начал листать, возвращаем ленту к цели; число поправок ограничено, чтобы не спорить с ней вечно */
+    void KeepTarget(ScrollChangedEventArgs e)
+    {
+        if (target < 0 || scrolling || fresh || Math.Abs(e.ExtentDelta.Y) < 1 || target >= Feed.ItemCount || corrections >= 12) return;
+        corrections++;
+        scrolling = true;
+        Align(target, ++scrollJob, 8);
+    }
+
+    /* Высота строк, которых ещё не было на экране, - догадка виртуализации, поэтому первый прыжок попадает приблизительно (канал
+       с большими фото открывался не на последнем посте). Появились настоящие строки - место уточняется, пока не совпадёт */
+    void Align(int row, int job, int tries)
+    {
+        if (job != scrollJob || row >= Feed.ItemCount) return;
+        if (Feed.ContainerFromIndex(row) is null) Feed.ScrollIntoView(row);
         Dispatcher.UIThread.Post(() =>
         {
+            if (job != scrollJob) return;
+            var off = true;
             if (Feed.ContainerFromIndex(row) is Control c && Feed.Scroll is ScrollViewer sv && c.TranslatePoint(new Point(0, 0), sv) is { } p)
             {
                 var y = sv.Offset.Y + p.Y - sv.Viewport.Height / 2 + c.Bounds.Height / 2;
-                if (row == Feed.ItemCount - 1) y = sv.Extent.Height;   // последнее — к самому низу, как открывается Telegram
-                sv.Offset = new Vector(0, Math.Clamp(y, 0, Math.Max(0, sv.Extent.Height - sv.Viewport.Height)));
+                // Последнее — к самому низу, как открывается Telegram. Считаем от самой строки: общая высота (Extent) тоже догадка
+                if (row == Feed.ItemCount - 1) y = sv.Offset.Y + p.Y + c.Bounds.Height + Feed.Padding.Bottom - sv.Viewport.Height;
+                y = Math.Clamp(y, 0, Math.Max(0, sv.Extent.Height - sv.Viewport.Height));
+                off = Math.Abs(y - sv.Offset.Y) > 1;
+                if (off) sv.Offset = new Vector(0, y);
             }
+            if (off && tries > 0) { Align(row, job, tries - 1); return; }
             scrolling = false;
             TrackVisible();
         }, DispatcherPriority.Loaded);

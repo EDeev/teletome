@@ -356,7 +356,7 @@ public sealed partial class InfoViewModel : ViewModelBase
     }
 
     /* 0 — обзор (о чате, разделы медиа строками, участники), 1…8 — открытый раздел: фото, видео, файлы, голосовые, аудио,
-       ссылки, опросы, закладки */
+       ссылки, опросы, избранное */
     [ObservableProperty] public partial int Tab { get; set; }
 
     // ---- есть ли файл ----
@@ -415,9 +415,9 @@ public sealed partial class InfoViewModel : ViewModelBase
         OnPropertyChanged(nameof(SectionTitle));
     }
 
-    static readonly string[] Titles = ["Информация", "Фотографии", "Видео", "Файлы", "Голосовые сообщения", "Аудио", "Ссылки", "Опросы", "Закладки"];
+    static readonly string[] Titles = ["Информация", "Фотографии", "Видео", "Файлы", "Голосовые сообщения", "Аудио", "Ссылки", "Опросы", "Избранное"];
 
-    internal void BookmarksChanged() { OnPropertyChanged(nameof(SectionRows)); OnPropertyChanged(nameof(TileRows)); OnPropertyChanged(nameof(HasSections)); if (Tab == 8) SectionChanged(); }
+    internal void FavoritesChanged() { OnPropertyChanged(nameof(SectionRows)); OnPropertyChanged(nameof(TileRows)); OnPropertyChanged(nameof(HasSections)); if (Tab == 8) SectionChanged(); }
     public bool IsSection => Tab != 0;
     public bool IsMediaSection => Tab is >= 1 and <= 8;
     public string SectionTitle => Tab == ProfileTab ? Profile?.Person.Name ?? "Участник" : Titles[Math.Clamp(Tab, 0, Titles.Length - 1)];
@@ -495,7 +495,7 @@ public sealed partial class InfoViewModel : ViewModelBase
             Add(5, "IcMusic", ix.Media(MediaSection.Audio).Count, "аудиофайл", "аудиофайла", "аудиофайлов");
             Add(6, "IcLink", ix.Links.Count, "ссылка", "ссылки", "ссылок");
             Add(7, "IcPoll", ix.Media(MediaSection.Polls).Count, "опрос", "опроса", "опросов");
-            Add(8, "IcBookmark", chat.Bookmarks.Count, "закладка", "закладки", "закладок");
+            Add(8, "IcStar", chat.Favorites.Count, "в избранном", "в избранном", "в избранном");
             return rows;
         }
     }
@@ -521,7 +521,7 @@ public sealed partial class InfoViewModel : ViewModelBase
             Add(5, "IcMusic", ix.Media(MediaSection.Audio).Count, "аудио", "аудио", "аудио");
             Add(6, "IcLink", ix.Links.Count, "ссылка", "ссылки", "ссылок");
             Add(7, "IcPoll", ix.Media(MediaSection.Polls).Count, "опрос", "опроса", "опросов");
-            Add(8, "IcBookmark", chat.Bookmarks.Count, "закладка", "закладки", "закладок");
+            Add(8, "IcStar", chat.Favorites.Count, "в избранном", "в избранном", "в избранном");
             var rows = new List<IReadOnlyList<SectionTile>>();
             var nRows = (tiles.Count + 2) / 3;
             for (int r = 0, at = 0; r < nRows; r++)
@@ -559,8 +559,8 @@ public sealed partial class InfoViewModel : ViewModelBase
         {
             if (Tab is 0 or > 8) return [];
             if (Tab == 8)
-                return chat.Bookmarks.Count == 0 ? [new MediaGroup("Закладок нет — Ctrl+D или меню сообщения", [])]
-                    : [new MediaGroup("Закладки", chat.Bookmarks.Select(b => chat.Chat.FindById(b.MessageId)).OfType<Message>().OrderBy(m => m.Index)
+                return chat.Favorites.Count == 0 ? [new MediaGroup(Views.Device.IsTouch ? "Из этого чата пока ничего нет: подержите сообщение, затем \"Ещё\"" : "Из этого чата пока ничего нет: Ctrl+D или меню сообщения", [])]
+                    : [new MediaGroup("Из этого чата", chat.Favorites.Select(chat.Chat.FindById).OfType<Message>().OrderBy(m => m.Index)
                         .Select(m => (MediaTile)new RowTile(chat, m, $"{m.Author?.Name ?? chat.Chat.Name}: {m.Preview}", Dates.Day(m.Date) + m.Date.ToString(", HH:mm", Ru))).ToList())];
             var section = Sections[Tab - 1];
             if (section == MediaSection.Links)

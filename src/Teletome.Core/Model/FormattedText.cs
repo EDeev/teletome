@@ -32,6 +32,7 @@ public sealed record TextSpan(SpanKind Kind, string Text, string? Href = null, s
     string? DocumentId = null)
 {
     /* Адрес, по которому можно перейти (ссылка, почта, телефон), или null */
+    [System.Text.Json.Serialization.JsonIgnore]
     public string? Target => Kind switch
     {
         SpanKind.Link => Text.Contains("://", StringComparison.Ordinal) ? Text : "https://" + Text,
@@ -56,6 +57,9 @@ public sealed class FormattedText
     public IReadOnlyList<TextSpan> Spans { get; }
     public string Plain { get; }
     public bool IsEmpty => Plain.Length == 0;
+
+    /* Текст без того, что спрятано под спойлером: для списков, где его нельзя открыть нажатием */
+    public string Masked => Spans.Any(s => s.Kind == SpanKind.Spoiler) ? string.Concat(Spans.Select(s => s.Kind == SpanKind.Spoiler ? "•••" : s.Text)) : Plain;
 
     /* Все ссылки текста: и видимые адреса, и скрытые под словом */
     public IEnumerable<TextSpan> Links => Spans.Where(s => s.Kind is SpanKind.Link or SpanKind.TextLink && !string.IsNullOrWhiteSpace(s.Target));

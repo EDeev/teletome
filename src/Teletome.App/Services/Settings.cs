@@ -54,13 +54,18 @@ public sealed class AppSettings
     /* «Кто я» по чатам: ключ чата (ChatKey) → идентификатор участника; его сообщения — справа */
     public Dictionary<string, string> Me { get; set; } = [];
 
+    /* Недавние до версии 1.1. Теперь чаты живут в библиотеке (LibraryStore), отсюда она собирается при первом запуске */
     public List<RecentChat> Recent { get; set; } = [];
+
+    /* Сохранять копию каждого открытого чата в папку программы */
+    public bool AlwaysSaveCopy { get; set; }
 }
 
 public sealed class SettingsStore(string directory)
 {
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Converters = { new JsonStringEnumConverter() } };
 
+    public string DirectoryPath => directory;
     public string FilePath => Path.Combine(directory, "settings.json");
     public string? LoadProblem { get; private set; }
 

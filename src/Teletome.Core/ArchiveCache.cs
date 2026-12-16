@@ -9,6 +9,8 @@ namespace Teletome.Core;
 /* Ход распаковки архива: сколько байт записано и сколько будет всего */
 public sealed record UnpackProgress(string Archive, long Done, long Total)
 {
+    /* Done и Total - файлы, а не байты: размеры узнать нельзя */
+    public bool ByFiles { get; init; }
     public double Fraction => Total > 0 ? Math.Clamp((double)Done / Total, 0, 1) : 1;
 }
 
@@ -16,7 +18,7 @@ public sealed record UnpackProgress(string Archive, long Done, long Total)
 public sealed record ArchiveSource(string Path, DateTime Opened);
 
 /* Распакованный архив в папке программы. Sources - пути архивов с этим содержимым (один файл могли открыть из разных мест) */
-public sealed record UnpackedArchive(string Directory, string Name, IReadOnlyList<ArchiveSource> Sources, string Root, long Bytes)
+public sealed record UnpackedArchive(string Directory, string Name, IReadOnlyList<ArchiveSource> Sources, string Root, long Bytes, bool Keep = false)
 {
     public bool IsFrom(string path) => OpenedFrom(path) is not null;
     public DateTime? OpenedFrom(string path) => Sources.FirstOrDefault(s => ArchiveCache.PathComparer.Equals(s.Path, path))?.Opened;
@@ -45,6 +47,11 @@ public sealed class ArchiveCache(string root)
     /* Папка программы по умолчанию; снимки экрана и тесты подставляют свою */
     public static ArchiveCache Default { get; set; } = new(Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "Teletome", "unpacked"));
+
+    /* Копии чатов, сохранённые по просьбе: то же устройство папок, но сами собой они не появляются и вместе с распакованными
+       архивами не чистятся */
+    public static ArchiveCache Saved { get; set; } = new(Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "Teletome", "saved"));
 
     public string Root { get; } = Path.GetFullPath(root);
 
@@ -113,21 +120,87 @@ public sealed class ArchiveCache(string root)
     internal static FileStream Hold(UnpackedArchive e) =>
         new(e.Directory + UseSuffix, FileMode.OpenOrCreate, FileAccess.Read, FileShare.Read, 1);
 
-    /* Есть ли на диске хоть один архив, из которого сделана копия: нет - она единственная. Сверяется содержимое: по тому же
-       пути могла лечь уже другая выгрузка */
+    /* Есть ли на диске то, из чего сделана копия: нет - она единственная. Сверяется содержимое: по тому же пути могла лечь уже
+       другая выгрузка. У архива .7z сравнивается отпечаток, у папки и .zip - сам
+       result.json и размеры вложений. Читает выгрузку целиком, поэтому вызывать в фоне */
     public static bool HasOriginal(UnpackedArchive e) => e.Sources.Any(s =>
     {
         try
         {
-            if (!File.Exists(s.Path)) return false;
-            using var f = OpenFile(s.Path);
-            return Fingerprint(f) == Path.GetFileName(e.Directory);
+            if (IsArchive(s.Path) && !Directory.Exists(s.Path))
+            {
+                if (!File.Exists(s.Path)) return false;
+                using var f = OpenFile(s.Path);
+                return Fingerprint(f) == Path.GetFileName(e.Directory);
+            }
+            if (s.Path.Contains("://", StringComparison.Ordinal) || Default.Owner(s.Path) is not null || Saved.Owner(s.Path) is not null) return false;
+            using var from = ChatLoader.OpenStorage(s.Path);
+            foreach (var file in Directory.EnumerateFiles(e.ExportFolder, "*", SearchOption.AllDirectories))
+                if (from.Length(Path.GetRelativePath(e.ExportFolder, file).Replace(Path.DirectorySeparatorChar, '/')) != new FileInfo(file).Length) return false;
+            using var there = from.OpenRead("result.json");
+            using var here = File.OpenRead(Path.Combine(e.ExportFolder, "result.json"));
+            return SameBytes(there, here);
         }
         catch (Exception x) when (x is IOException or UnauthorizedAccessException or ExportException) { return false; }
     });
 
-    /* Удалить распакованное. Сначала переименование: прерванное удаление не оставит половину папки под видом готовой */
-    public void Remove(UnpackedArchive e)
+    static bool SameBytes(Stream a, Stream b)
+    {
+        byte[] x = new byte[1 << 17], y = new byte[1 << 17];
+        while (true)
+        {
+            var n = a.ReadAtLeast(x, x.Length, throwOnEndOfStream: false);
+            if (n != b.ReadAtLeast(y, y.Length, throwOnEndOfStream: false) || !x.AsSpan(0, n).SequenceEqual(y.AsSpan(0, n))) return false;
+            if (n < x.Length) return true;
+        }
+    }
+
+    /* Удаление нескольких копий заодно с правкой списка чатов: или все, или ни одной. Begin только переименовывает папки (это
+       мгновенно), поэтому его можно отменить, пока список не записан; сами файлы стирает Finish */
+    public sealed class Removal
+    {
+        readonly List<(string From, string Trash, FileStream Gate)> moved = [];
+
+        public static Removal Begin(IEnumerable<UnpackedArchive> entries)
+        {
+            var r = new Removal();
+            var uses = new List<FileStream>();
+            try
+            {
+                var list = entries.Where(e => Directory.Exists(e.Directory)).ToList();
+                foreach (var e in list)
+                    try { uses.Add(new FileStream(e.Directory + UseSuffix, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose)); }
+                    catch (IOException x) { throw new ExportException($"Копия «{e.Name}» открыта в другом окне Teletome, поэтому не удалена", x); }
+                foreach (var e in list)
+                {
+                    var key = Path.Combine(Path.GetDirectoryName(e.Directory)!, Guid.NewGuid().ToString("N"));
+                    var gate = new FileStream(key + LockSuffix, FileMode.Create, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose);   // чтобы уборка в другом окне не приняла папку за брошенную
+                    try { Directory.Move(e.Directory, key + PartSuffix); } catch { gate.Dispose(); throw; }
+                    r.moved.Add((e.Directory, key + PartSuffix, gate));
+                }
+                return r;
+            }
+            catch { r.Undo(); throw; }
+            finally { foreach (var u in uses) u.Dispose(); }
+        }
+
+        public void Undo()
+        {
+            foreach (var (from, trash, gate) in moved)
+                try { Directory.Move(trash, from); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } finally { gate.Dispose(); }
+            moved.Clear();
+        }
+
+        public void Finish()
+        {
+            try { foreach (var (_, trash, _) in moved) Directory.Delete(trash, recursive: true); }
+            finally { foreach (var m in moved) m.Gate.Dispose(); moved.Clear(); }
+        }
+    }
+
+    /* Удалить распакованное. Сначала переименование: прерванное удаление не оставит половину папки под видом готовой.
+       temporaryOnly - не трогать, если копию тем временем сохранили (могло другое окно) */
+    public void Remove(UnpackedArchive e, bool temporaryOnly = false)
     {
         if (!Inside(e.Directory, Root) || !Directory.Exists(e.Directory)) return;
         FileStream use;
@@ -135,7 +208,11 @@ public sealed class ArchiveCache(string root)
         catch (IOException x) { throw new ExportException($"Копия «{e.Name}» открыта в другом окне Teletome, поэтому не удалена", x); }
         using var _ = use;
         var trash = Path.Combine(Root, Guid.NewGuid().ToString("N") + PartSuffix);
-        Directory.Move(e.Directory, trash);
+        using (WaitIndex())
+        {
+            if (temporaryOnly && Read(e.Directory) is { Keep: true }) return;
+            Directory.Move(e.Directory, trash);
+        }
         Directory.Delete(trash, recursive: true);
     }
 
@@ -167,7 +244,7 @@ public sealed class ArchiveCache(string root)
         var dir = Path.Combine(Root, key);
         if (Read(dir) is { } ready) return Remember(ready, source);
 
-        CreatePrivate(Root);
+        PrivateFiles.CreateDirectory(Root);
         // Два окна Teletome не распаковывают один архив одновременно: второе честно говорит, почему ждать
         FileStream gate;
         try { gate = new FileStream(dir + LockSuffix, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose); }
@@ -212,7 +289,7 @@ public sealed class ArchiveCache(string root)
                 .Select(k => k[..^"result.json".Length]).Distinct().OrderBy(k => k.Length).ToList(), "архиве").TrimEnd('/');
             CheckSpace(total);
 
-            CreatePrivate(folder);
+            PrivateFiles.CreateDirectory(folder);
             progress?.Report(new UnpackProgress(name, 0, total));
             long written = 0, reported = 0;
             var step = Math.Max(1 << 20, total / 200);
@@ -323,12 +400,76 @@ public sealed class ArchiveCache(string root)
         return Convert.ToHexStringLower(sha.GetHashAndReset())[..24];
     }
 
+    // ---- копия чата по просьбе ----
+
+    /* Оставить распакованное навсегда (чат из .7z «сохранён») или снова считать временным */
+    public UnpackedArchive SetKeep(UnpackedArchive e, bool keep)
+    {
+        using var gate = WaitIndex();
+        var now = (Read(e.Directory) ?? throw new IOException($"распакованной копии «{e.Name}» уже нет")) with { Keep = keep };
+        Write(now.Directory, Info.Of(now));
+        return now;
+    }
+
+    /* Скопировать выгрузку в папку программы: result.json и файлы, на которые он ссылается. Остальное содержимое папки не
+       берётся: result.json могли положить, например, прямо в «Загрузки» */
+    public UnpackedArchive Save(IExportStorage from, IProgress<UnpackProgress>? progress = null, CancellationToken ct = default)
+    {
+        var dir = Path.Combine(Root, Guid.NewGuid().ToString("N")[..24]);
+        var part = dir + PartSuffix;
+        var name = SafeName(from.DisplayName);
+        var folder = Path.Combine(part, name);
+        try
+        {
+            PrivateFiles.CreateDirectory(Root);
+            using var gate = new FileStream(dir + LockSuffix, FileMode.Create, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose);
+            DeleteAbandoned(Path.GetFileName(dir));
+            var files = ExportFiles.Of(from);
+            var sizes = files.Select(from.Length).ToList();
+            var known = sizes.All(s => s is not null);          // в системной папке телефона размеры неизвестны - ход по числу файлов
+            var total = sizes.Sum(s => s ?? 0);
+            CheckSpace(total);
+            PrivateFiles.CreateDirectory(folder);
+            var buffer = new byte[1 << 17];
+            long written = 0, reported = 0;
+            var step = Math.Max(1 << 20, total / 200);
+            for (var i = 0; i < files.Count; i++)
+            {
+                ct.ThrowIfCancellationRequested();
+                var target = Target(folder, files[i]);
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                using (var input = from.OpenRead(files[i]))
+                using (var output = new FileStream(target, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16))
+                    for (int n; (n = input.Read(buffer, 0, buffer.Length)) > 0;)
+                    {
+                        ct.ThrowIfCancellationRequested();
+                        output.Write(buffer, 0, n);
+                        written += n;
+                        if (!known || written - reported < step) continue;
+                        reported = written;
+                        CheckSpace(Math.Max(0, total - written));
+                        progress?.Report(new UnpackProgress(name, written, total));
+                    }
+                if (!known) progress?.Report(new UnpackProgress(name, i + 1, files.Count) { ByFiles = true });
+            }
+            Write(part, new Info(name, [new ArchiveSource(from.Location, DateTime.UtcNow)], "", written, Keep: true));
+            Directory.Move(part, dir);
+            return Read(dir) ?? throw new ExportException("Копия чата не записалась");
+        }
+        catch (Exception e)
+        {
+            TryDelete(part);
+            if (e is IOException or UnauthorizedAccessException) throw new ExportException($"Копия чата не сохранилась: {e.Message}", e);
+            throw;
+        }
+    }
+
     // ---- описание распакованного ----
 
-    sealed record Info(string Name, IReadOnlyList<ArchiveSource> Sources, string Root, long Bytes)
+    sealed record Info(string Name, IReadOnlyList<ArchiveSource> Sources, string Root, long Bytes, bool Keep = false)
     {
-        public static Info Of(UnpackedArchive e) => new(e.Name, e.Sources, e.Root, e.Bytes);
-        public UnpackedArchive In(string dir) => new(dir, Name, Sources, Root, Bytes);
+        public static Info Of(UnpackedArchive e) => new(e.Name, e.Sources, e.Root, e.Bytes, e.Keep);
+        public UnpackedArchive In(string dir) => new(dir, Name, Sources, Root, Bytes, Keep);
     }
 
     static UnpackedArchive? Read(string dir)
@@ -419,13 +560,6 @@ public sealed class ArchiveCache(string root)
     {
         try { if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-    }
-
-    /* Переписка - личное: на Linux папка видна только владельцу */
-    static void CreatePrivate(string dir)
-    {
-        if (OperatingSystem.IsWindows()) Directory.CreateDirectory(dir);
-        else Directory.CreateDirectory(dir, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
     }
 }
 
