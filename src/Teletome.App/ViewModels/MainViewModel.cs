@@ -21,6 +21,12 @@ public sealed partial class ChatListItem : ObservableObject
     [ObservableProperty] public partial bool IsSelected { get; set; }
 }
 
+/* Вопрос про распакованный архив: заголовок, что занимает место, пояснение и надписи на кнопках (Keep - null, если нечего оставлять) */
+public sealed record UnpackedQuestion(string Title, string Text, string Hint, string Delete, string? Keep)
+{
+    public bool HasKeep => Keep is not null;
+}
+
 /* Оболочка: открытые и недавние чаты, текущий чат, загрузка, ошибки, настройки, справка */
 public sealed partial class MainViewModel : ViewModelBase
 {
@@ -56,8 +62,17 @@ public sealed partial class MainViewModel : ViewModelBase
     [ObservableProperty] public partial bool IsSettingsOpen { get; set; }
     [ObservableProperty] public partial bool IsHelpOpen { get; set; }
     [ObservableProperty] public partial bool IsLoading { get; set; }
-    [ObservableProperty] public partial double LoadProgress { get; set; }
+
+    /* Загрузка: что открывается, ход словами, доля 0…1 (меньше нуля - неизвестна) и пояснение под ней */
+    [ObservableProperty] public partial string LoadTitle { get; set; } = "";
     [ObservableProperty] public partial string LoadText { get; set; } = "";
+    [ObservableProperty] public partial string? LoadHint { get; set; }
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(LoadPercent))] public partial double LoadProgress { get; set; } = -1;
+    public string LoadPercent => LoadProgress < 0 ? "" : $"{Math.Floor(LoadProgress * 100):0} %";
+    [ObservableProperty] public partial bool CanCancelLoad { get; set; }
+    CancellationTokenSource? loading;
+
+    [RelayCommand] void CancelLoad() { CanCancelLoad = false; LoadText = "Останавливаю…"; loading?.Cancel(); }
     [ObservableProperty] public partial string? Error { get; set; }
 
     /* Боковое меню (≡) */
@@ -80,6 +95,20 @@ public sealed partial class MainViewModel : ViewModelBase
         OpenQuestion = $"«{name}» откроется в программе, которая открывает такие файлы в системе.";
         return openAnswer.Task;
     }
+
+    /* Вопрос перед удалением распакованного архива; ответ: "delete" - удалить файлы, "keep" - оставить, null - передумали */
+    [ObservableProperty] public partial UnpackedQuestion? Unpacked { get; set; }
+    TaskCompletionSource<string?>? unpackedAnswer;
+
+    Task<string?> AskUnpackedAsync(UnpackedQuestion q)
+    {
+        unpackedAnswer?.TrySetResult(null);
+        unpackedAnswer = new TaskCompletionSource<string?>();
+        Unpacked = q;
+        return unpackedAnswer.Task;
+    }
+
+    [RelayCommand] void AnswerUnpacked(string? answer) { Unpacked = null; unpackedAnswer?.TrySetResult(string.IsNullOrEmpty(answer) ? null : answer); }
 
     [RelayCommand] void AnswerOpen(string? yes) { OpenQuestion = null; openAnswer?.TrySetResult(yes == "yes"); }
     [RelayCommand] void ToggleMenu() => IsMenuOpen = !IsMenuOpen;
@@ -159,9 +188,9 @@ public sealed partial class MainViewModel : ViewModelBase
     [RelayCommand]
     async Task OpenArchive()
     {
-        try { await OpenStoragesAsync(await Platform.PickArchivesAsync()); }
-        catch (ExportException e) { Error = e.Message; }
-        catch (IOException e) { Error = "Не удалось прочитать архив: " + e.Message; }
+        var picked = await Platform.PickArchivesAsync();
+        if (picked.Count == 0) return;
+        await LoadAsync(picked[0].Name, (progress, ct) => OpenAllAsync(picked, a => a.OpenAsync(progress, ct)));
     }
 
     // ---- сессия .teletome ----
@@ -173,7 +202,7 @@ public sealed partial class MainViewModel : ViewModelBase
         var paths = vm.Chat.Sources.Select(x => x.Location).ToList();
         if (paths.Any(p => p.StartsWith("demo:", StringComparison.Ordinal))) { Error = "Сессию демо-чата сохранить нельзя — откройте свой экспорт"; return; }
         // Выгрузку, выбранную через систему телефона (content://), по пути из сессии потом не открыть — честно говорим сразу
-        if (paths.Any(p => !File.Exists(p) && !Directory.Exists(p)))
+        if (!await Task.Run(() => paths.All(ChatLoader.CanOpen)))
         {
             Error = "Сессию можно сохранить для выгрузки, открытой из папки или архива на диске. Выгрузку, выбранную через систему телефона, " +
                     "откройте заново — место в ленте Teletome запомнит сам";
@@ -206,7 +235,7 @@ public sealed partial class MainViewModel : ViewModelBase
     public async Task OpenSessionAsync(Session s, string? sessionPath)
     {
         var paths = sessionPath is null ? s.Paths : SessionFile.Resolve(s, sessionPath);
-        var missing = paths.Where(p => !File.Exists(p) && !Directory.Exists(p)).ToList();
+        var missing = await Task.Run(() => paths.Where(p => !ChatLoader.CanOpen(p)).ToList());
         if (missing.Count > 0) { Error = "Выгрузка из сессии не найдена: " + string.Join(", ", missing); return; }
         if (open.FirstOrDefault(o => o.Chat.Sources.Select(x => x.Location).SequenceEqual(paths)) is { } already) { Current = already; already.Apply(s); return; }
         if (await OpenPathsAsync(paths, s.AnchorMessageId, allowSession: false) is { } vm && (s.ChatId is null || vm.Chat.Id == s.ChatId)) vm.Apply(s);
@@ -219,7 +248,7 @@ public sealed partial class MainViewModel : ViewModelBase
     {
         if (Current is not { } vm) return;
         var paths = vm.Chat.Sources.Select(s => s.Location).ToList();
-        if (paths.Any(p => !File.Exists(p) && !Directory.Exists(p)))
+        if (!await Task.Run(() => paths.All(ChatLoader.CanOpen)))
         {
             Error = "Добавить выгрузку можно к чату, открытому из папки или архива на диске";
             return;
@@ -274,45 +303,75 @@ public sealed partial class MainViewModel : ViewModelBase
             catch (SessionException e) { Error = e.Message; }
             return Current;
         }
-        Error = null;
+        if (paths.Count == 0) return null;
+        return await LoadAsync(Path.GetFileName(paths[0].TrimEnd('/', '\\')),
+            (progress, ct) => OpenAllAsync(paths, p => Task.FromResult(ChatLoader.OpenStorage(p, progress, ct))), anchor, paths, replacing: replacing);
+    }
+
+    /* Открыть все выгрузки; если одна не открылась, уже открытые закрываются */
+    static async Task<IReadOnlyList<IExportStorage>> OpenAllAsync<T>(IEnumerable<T> items, Func<T, Task<IExportStorage>> open)
+    {
         var storages = new List<IExportStorage>();
         try
         {
-            foreach (var p in paths) storages.Add(ChatLoader.OpenStorage(p));
+            foreach (var i in items) storages.Add(await open(i));
+            return storages;
         }
-        catch (ExportException e)
-        {
-            foreach (var s in storages) s.Dispose();
-            Error = e.Message;
-            return null;
-        }
-        return await OpenStoragesAsync(storages, anchor, paths, replacing: replacing);
+        catch { foreach (var s in storages) s.Dispose(); throw; }
     }
 
-    async Task<ChatViewModel?> OpenStoragesAsync(IReadOnlyList<IExportStorage> storages, int? anchor = null, IReadOnlyList<string>? paths = null,
-        bool remember = true, ChatViewModel? replacing = null)
+    Task<ChatViewModel?> OpenStoragesAsync(IReadOnlyList<IExportStorage> storages, bool remember = true) =>
+        storages.Count == 0 ? Task.FromResult<ChatViewModel?>(null) : LoadAsync(storages[0].DisplayName, (_, _) => Task.FromResult(storages), remember: remember);
+
+    sealed class UiProgress(Action<UnpackProgress> report) : IProgress<UnpackProgress>
     {
-        if (storages.Count == 0) return null;
+        public void Report(UnpackProgress value) => Avalonia.Threading.Dispatcher.UIThread.Post(() => report(value));
+    }
+
+    /* Открыть выгрузки и прочитать чат с окном загрузки. Открытие идёт в фоне: архив .7z в первый раз распаковывается */
+    async Task<ChatViewModel?> LoadAsync(string title, Func<IProgress<UnpackProgress>, CancellationToken, Task<IReadOnlyList<IExportStorage>>> openAll,
+        int? anchor = null, IReadOnlyList<string>? paths = null, bool remember = true, ChatViewModel? replacing = null)
+    {
+        if (loading is not null) return null;   // уже что-то открывается (например, перетащили второй архив поверх окна загрузки)
         Error = null;
+        using var cts = new CancellationTokenSource();
+        loading = cts;
+        LoadProgress = -1;
+        LoadTitle = title;
+        LoadText = "Открываю…";
+        LoadHint = null;
+        CanCancelLoad = true;
         IsLoading = true;
-        LoadProgress = 0;
-        LoadText = $"Открываю {storages[0].DisplayName}…";
+        IReadOnlyList<IExportStorage> storages = [];
+        var owned = true;   // хранилища ещё наши: при ошибке или отмене закрыть
         try
         {
+            var progress = new UiProgress(p =>
+            {
+                if (cts.IsCancellationRequested || loading != cts) return;
+                LoadProgress = p.Fraction;
+                LoadText = p.Done < p.Total ? $"Распаковываю: {Plural.Size(p.Done)} из {Plural.Size(p.Total)}" : "Читаю сообщения…";
+                LoadHint = "Архив распаковывается один раз, потом чат будет открываться сразу";
+            });
+            storages = await Task.Run(() => openAll(progress, cts.Token), cts.Token);
             var loader = new ChatLoader();
             loader.ProgressChanged += (_, p) => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             {
-                LoadProgress = p.Fraction ?? 0;
+                if (cts.IsCancellationRequested || loading != cts) return;
+                LoadProgress = p.Fraction ?? -1;
                 LoadText = $"Прочитано {Plural.Messages(p.Messages)}";
+                LoadHint = null;
             });
             // Несколько выгрузок одного чата склеиваются в один (Chat.Sources); хранилища переходят чату
-            var chat = await Task.Run(() => loader.LoadManyAsync(storages));
+            var chat = await Task.Run(() => loader.LoadManyAsync(storages, cts.Token), cts.Token);
+            owned = false;
+            CanCancelLoad = false;   // дальше отменять нечего; loading остаётся занят, чтобы второе открытие не вклинилось
             // Открыли выгрузку чата, который уже открыт, — предложить склеить (если обе лежат на диске и их можно переоткрыть)
             if (replacing is null && open.FirstOrDefault(o => SameChat(o.Chat, chat)) is { } same)
             {
                 var oldPaths = same.Chat.Sources.Select(x => x.Location).ToList();
                 var newPaths = chat.Sources.Select(x => x.Location).ToList();
-                var local = oldPaths.Concat(newPaths).All(p => File.Exists(p) || Directory.Exists(p));
+                var local = await Task.Run(() => oldPaths.Concat(newPaths).All(ChatLoader.CanOpen));
                 if (local && !newPaths.All(oldPaths.Contains))
                 {
                     IsLoading = false;
@@ -322,11 +381,16 @@ public sealed partial class MainViewModel : ViewModelBase
                     if (await mergeAnswer.Task)
                     {
                         chat.Dispose();
+                        loading = null;
                         return await MergeInto(same, [.. oldPaths, .. newPaths.Where(p => !oldPaths.Contains(p))]);
                     }
                 }
             }
-            var vm = new ChatViewModel(chat, Settings, Images, Platform, Settings.Me.GetValueOrDefault(KeyOf(chat)), Player) { Confirm = ConfirmOpenAsync };
+            // Лента из десятков тысяч строк собирается в фоне: окно загрузки при этом не замирает
+            IsLoading = true;
+            LoadText = "Собираю ленту…";
+            var me = Settings.Me.GetValueOrDefault(KeyOf(chat));
+            var vm = await Task.Run(() => new ChatViewModel(chat, Settings, Images, Platform, me, Player) { Confirm = ConfirmOpenAsync });
             if (replacing is not null)
             {
                 // Склейка удалась — только теперь закрываем прежний чат
@@ -337,15 +401,22 @@ public sealed partial class MainViewModel : ViewModelBase
             }
             else open.Add(vm);
             Current = vm;
-            if (remember) Remember(vm, paths ?? chat.Sources.Select(x => x.Location).ToList());
+            // Архив запоминается путём, по которому его потом можно найти: обычно это сам .7z, иначе папка копии
+            if (remember) Remember(vm, paths is null ? chat.Sources.Select(x => x.Location).ToList() : paths.Select((p, i) => storages[i] is UnpackedStorage u ? u.Location : p).ToList());
             RebuildList();
             if (anchor is { } a && chat.FindById(a) is { } m) vm.GoToMessage(m.Index, remember: false);
             else vm.GoToMessage(chat.Messages.Count - 1, remember: false);
             return vm;
         }
-        catch (ExportException e) { Error = e.Message; foreach (var s in storages) s.Dispose(); }
-        catch (IOException e) { Error = "Не удалось прочитать выгрузку: " + e.Message; foreach (var s in storages) s.Dispose(); }
-        finally { IsLoading = false; }
+        catch (OperationCanceledException) { }   // остановили сами - это не ошибка
+        catch (ExportException e) { Error = e.Message; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Error = "Не удалось прочитать выгрузку: " + e.Message; }
+        finally
+        {
+            if (owned) foreach (var s in storages) s.Dispose();
+            if (loading == cts) loading = null;
+            IsLoading = false;
+        }
         return null;
     }
 
@@ -381,6 +452,74 @@ public sealed partial class MainViewModel : ViewModelBase
         vm.Dispose();
         if (Current == vm) Current = open.LastOrDefault();
         RebuildList();
+    }
+
+    /* «Убрать из списка»: чат закрывается и пропадает из недавних. Если он открывался из архива .7z и распакованное больше
+       никому не нужно, спрашиваем, удалить ли и его; сам архив не трогаем */
+    [RelayCommand]
+    async Task RemoveChat(ChatListItem? item)
+    {
+        if (item is null) return;
+        var paths = item.Recent?.Paths ?? item.Open!.Chat.Sources.Select(s => s.Location).ToList();
+        bool Same(RecentChat r) => item.Recent is { } x ? ReferenceEquals(r, x) : r.ChatId == item.Open!.Chat.Id && r.Name == item.Open.Chat.Name;
+        var cache = ArchiveCache.Default;
+        var needed = Settings.Recent.Where(r => !Same(r)).SelectMany(r => r.Paths)
+            .Concat(open.Where(o => o != item.Open).SelectMany(o => o.Chat.Sources.Select(s => s.Location))).ToList();
+        // Всё, что ходит на диск, - в фоне: архив мог лежать в сетевой папке, которая сейчас не отвечает
+        var (spare, originals) = await Task.Run(() =>
+        {
+            var used = needed.SelectMany(cache.EntriesFor).Select(e => e.Directory).ToHashSet();
+            var list = paths.SelectMany(cache.EntriesFor).DistinctBy(e => e.Directory).Where(e => !used.Contains(e.Directory)).ToList();
+            return (list, list.All(ArchiveCache.HasOriginal));
+        });
+        string? answer = null;
+        if (spare.Count > 0)
+        {
+            answer = await AskUnpackedAsync(new UnpackedQuestion("Убрать чат из списка?",
+                $"«{item.Name}» открыт из архива .7z. Распакованная копия занимает {Plural.Size(spare.Sum(e => e.Bytes))} в папке программы.",
+                originals ? "Сам архив останется на месте. Если удалить копию, при следующем открытии он распакуется заново." : OnlyCopy,
+                "Удалить копию", "Оставить копию"));
+            if (answer is null) return;
+        }
+        if (item.Open is { } vm && open.Contains(vm)) CloseChat(item);
+        Settings.Recent.RemoveAll(Same);
+        Save();
+        RebuildList();
+        if (answer == "delete") await DeleteUnpackedAsync(spare);
+    }
+
+    const string OnlyCopy = "Самого архива на прежнем месте не видно: возможно, эта копия единственная. Удалённое не вернуть.";
+
+    async Task DeleteUnpackedAsync(IReadOnlyList<UnpackedArchive> entries)
+    {
+        try { await Task.Run(() => { foreach (var e in entries) ArchiveCache.Default.Remove(e); }); }
+        catch (ExportException e) { Error = e.Message; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Error = "Распакованные файлы удалились не полностью: " + e.Message; }
+        SettingsPage.RefreshUnpacked();
+    }
+
+    /* Настройки, «Распакованные архивы»: удалить все копии, кроме открытых сейчас чатов */
+    internal async Task ClearUnpackedAsync()
+    {
+        var cache = ArchiveCache.Default;
+        var inUse = open.SelectMany(o => o.Chat.Sources).Select(s => s.Location).ToList();
+        var (spare, alone) = await Task.Run(() =>
+        {
+            var used = inUse.SelectMany(cache.EntriesFor).Select(e => e.Directory).ToHashSet();
+            var list = cache.Entries().Where(e => !used.Contains(e.Directory)).ToList();
+            return (list, list.Count(e => !ArchiveCache.HasOriginal(e)));
+        });
+        if (spare.Count == 0) { Error = "Все распакованные архивы сейчас открыты. Закройте чат, чтобы удалить его копию"; return; }
+        var answer = await AskUnpackedAsync(new UnpackedQuestion("Удалить распакованные архивы?",
+            $"Освободится {Plural.Size(spare.Sum(e => e.Bytes))}. Открытые сейчас чаты не тронем.",
+            alone > 0
+                ? $"У {alone} из {spare.Count} архива на прежнем месте не видно: возможно, эти копии единственные. Удалённое не вернуть."
+                : "Архивы .7z останутся на месте и при следующем открытии распакуются заново.", "Удалить", null));
+        if (answer != "delete") return;
+        await DeleteUnpackedAsync(spare);
+        var recent = Settings.Recent.SelectMany(r => r.Paths).Distinct().ToList();
+        var gone = await Task.Run(() => recent.Where(p => (ArchiveCache.IsArchive(p) || spare.Any(e => p.StartsWith(e.Directory, StringComparison.Ordinal))) && !ChatLoader.CanOpen(p)).ToHashSet());
+        if (Settings.Recent.RemoveAll(r => r.Paths.Any(gone.Contains)) > 0) { Save(); RebuildList(); }
     }
 
     /* Место, где остановились, — в недавние: при следующем открытии вернёмся туда */
@@ -440,6 +579,7 @@ public sealed partial class MainViewModel : ViewModelBase
 
     [RelayCommand] void ToggleInfo() => IsInfoOpen = !IsInfoOpen;
     [RelayCommand] void OpenSettings() => IsSettingsOpen = true;
+    partial void OnIsSettingsOpenChanged(bool value) { if (value) SettingsPage.RefreshUnpacked(); }
     [RelayCommand] void CloseSettings() { IsSettingsOpen = false; Save(); }
     [RelayCommand] void OpenHelp() => IsHelpOpen = true;
     [RelayCommand] void CloseHelp() => IsHelpOpen = false;
@@ -451,6 +591,8 @@ public sealed partial class MainViewModel : ViewModelBase
         if (IsMenuOpen) { IsMenuOpen = false; return true; }
         if (MergeQuestion is not null) { AnswerMerge("no"); return true; }
         if (OpenQuestion is not null) { AnswerOpen("no"); return true; }
+        if (Unpacked is not null) { AnswerUnpacked(null); return true; }
+        if (IsLoading) { if (CanCancelLoad) CancelLoad(); return true; }
         if (Current?.Viewer is not null) { Current.Viewer = null; return true; }
         if (Current?.Video is not null) { Current.Video = null; return true; }
         if (Current is { IsStatsOpen: true, Stats.IsFilterOpen: true }) { Current.Stats.IsFilterOpen = false; return true; }   // сначала свернуть фильтры
@@ -540,6 +682,22 @@ public sealed partial class SettingsViewModel : ViewModelBase
         get { var i = Array.IndexOf(Speeds, S.VoiceSpeed); return i < 0 ? 0 : i; }
         set { S.VoiceSpeed = Speeds[Math.Clamp(value, 0, 2)]; main.Player.Rate = (float)S.VoiceSpeed; OnPropertyChanged(); main.Save(); }
     }
+
+    // ---- распакованные архивы .7z ----
+
+    string? unpacked;
+    public string UnpackedText => unpacked ?? "";
+    public bool HasUnpacked => unpacked is not null;
+
+    internal async void RefreshUnpacked()
+    {
+        var all = await Task.Run(ArchiveCache.Default.Entries);
+        unpacked = all.Count == 0 ? null : $"{Plural.Of(all.Count, "архив", "архива", "архивов")} .7z, {Plural.Size(all.Sum(e => e.Bytes))} в папке программы";
+        OnPropertyChanged(nameof(UnpackedText));
+        OnPropertyChanged(nameof(HasUnpacked));
+    }
+
+    [RelayCommand] Task ClearUnpacked() => main.ClearUnpackedAsync();
 
     public string SaveFolderText => S.SaveFolder ?? "как предложит система";
 

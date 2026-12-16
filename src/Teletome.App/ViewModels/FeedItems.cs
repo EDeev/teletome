@@ -69,9 +69,39 @@ public sealed partial class MessageItem : FeedItem
     public bool HasButtons => Message.Buttons.Count > 0;
     public MediaVm? Media { get; init; }
 
-    /* Ширина пузыря: у фото и видео — по картинке (подпись переносится по её ширине), у постов канала — ровная колонка */
+    /* Ширина пузыря - не больше этой: у фото и видео по картинке (подпись переносится по её ширине). Посты канала идут ровной
+       колонкой: занимают всю эту ширину (FillWidth), а на узком экране - сколько есть */
     public double BubbleMaxWidth { get; init; } = 480;
-    public double BubbleWidth { get; init; } = double.NaN;
+    public bool FillWidth { get; init; }
+
+    // ---- меню сообщения: что под указателем в момент открытия ----
+
+    [ObservableProperty] public partial string? SelectedText { get; set; }
+    [ObservableProperty] public partial string? PressedLink { get; set; }
+
+    /* Текст, как он виден сейчас: закрытый скрытый текст в нём заменён пометкой */
+    public string? VisibleText { get; set; }
+
+    /* Клавиши у пунктов меню; на телефоне клавиатуры нет, и подсказка ни к чему */
+    public Avalonia.Input.KeyGesture? KeyD => Views.Device.HasKeyboard ? new(Avalonia.Input.Key.D, Avalonia.Input.KeyModifiers.Control) : null;
+    public Avalonia.Input.KeyGesture? KeyC => Views.Device.HasKeyboard ? new(Avalonia.Input.Key.C, Avalonia.Input.KeyModifiers.Control) : null;
+
+    /* Что ещё можно скопировать из вложения: имя файла, телефон, адрес. Само вложение - кнопка, текст в ней не выделить */
+    public string? CopyExtra => Media switch
+    {
+        FileVm f => f.Name,
+        AudioVm { IsVoice: false } a => a.Title,
+        ContactVm c => string.Join(", ", new[] { c.Name, c.Phone }.Where(x => !string.IsNullOrEmpty(x))),
+        LocationVm l => l.Address is { Length: > 0 } ad ? $"{l.Title}, {ad}" : l.Title,
+        _ => null,
+    };
+    public string CopyExtraTitle => Media switch
+    {
+        ContactVm => "Копировать контакт",
+        LocationVm => "Копировать адрес",
+        AudioVm => "Копировать название",
+        _ => "Копировать имя файла",
+    };
 
     /* Подсветка найденного: места в тексте; Current — текущее совпадение (ярче) */
     [ObservableProperty] public partial IReadOnlyList<(int Start, int Length)> Highlights { get; set; } = [];
@@ -104,6 +134,8 @@ public sealed partial class ReactionChip : ObservableObject, Teletome.App.Contro
         started = true;
         Image = await Owner.Images.LoadReactionAsync(Owner.Chat, File);
     }
+
+    public void Release() { }   // значок 40 точек - держать дешевле, чем читать заново
 }
 
 /* Вложение пузыря: от вида зависит, как оно нарисовано */
@@ -137,7 +169,7 @@ public sealed partial class PictureVm : MediaVm, Teletome.App.Controls.ILazyLoad
         "файлы этого типа не выбраны при экспорте" => "Не сохранён в выгрузке: этот вид файлов не выбрали при экспорте",
         _ => "Не сохранён в выгрузке",
     };
-    bool started;
+    int load;   // 0 - не грузилось; номер загрузки, чтобы запоздавшая картинка не вернулась в уже спрятанный пузырь
 
     [ObservableProperty] public partial Bitmap? Image { get; set; }
     [ObservableProperty, NotifyPropertyChangedFor(nameof(IsBlurred))] public partial bool Revealed { get; set; }
@@ -152,10 +184,13 @@ public sealed partial class PictureVm : MediaVm, Teletome.App.Controls.ILazyLoad
 
     public async void EnsureLoaded()
     {
-        if (started) return;
-        started = true;
-        Image = await Owner.Images.LoadAsync(Owner.Chat, File, (int)Math.Ceiling(DisplayWidth * 1.5));
+        if (load != 0) return;
+        var mine = load = ++Teletome.App.Controls.Lazy.Counter;
+        var image = await Owner.Images.LoadAsync(Owner.Chat, File, (int)Math.Ceiling(DisplayWidth * 1.5));
+        if (load == mine) Image = image;
     }
+
+    public void Release() { load = 0; Image = null; }
 }
 
 /* Голосовое и аудио: кнопка, волна (из номера сообщения — в экспорте её нет), длительность */
@@ -198,7 +233,7 @@ public sealed class PollVm : MediaVm
 public sealed record PollRow(string Text, double Share, bool Chosen, bool HasResults)
 {
     public string Percent => $"{Math.Round(Share * 100):0}%";
-    public double BarWidth => Math.Max(4, 220 * Share);
+    public double BarShare => Math.Max(0.02, Share);
 }
 
 public sealed class LocationVm : MediaVm

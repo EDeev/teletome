@@ -13,6 +13,7 @@ using Teletome.App.Views;
         [--device desktop|phone] [--width 1280] [--height 800] [--me <часть имени>] [--search <текст>] [--from <часть имени>]
         [--calendar] [--tab 0..7] [--phone-tab 0..2] [--goto <id сообщения>] [--viewer] [--settings] [--help] [--noinfo]
         [--zoom 80..150] [--text 93|100|113|127] [--collapsed] [--stats [--stats-period all|30|2026-11] [--stats-compare] [--stats-filter]]
+        [--loading] [--unpacked-question] [--touch] [--select-chars <сколько>]
    Без --chat — демо-чат. Настройки — во временной папке: настройки пользователя не трогаются */
 static class Program
 {
@@ -25,6 +26,7 @@ static class Program
         if (output.Length == 0) { Console.Error.WriteLine("Нужен --out <файл.png>"); return 2; }
         var temp = Directory.CreateTempSubdirectory("teletome-snap-").FullName;
         App.Store = new SettingsStore(temp);
+        Teletome.Core.ArchiveCache.Default = new Teletome.Core.ArchiveCache(Path.Combine(temp, "unpacked"));
         using var session = HeadlessUnitTestSession.StartNew(typeof(SnapApp));
         session.Dispatch(() =>
         {
@@ -153,6 +155,26 @@ static class Program
         if (Flag(args, "settings")) main.IsSettingsOpen = true;
         if (Flag(args, "open-question")) main.OpenQuestion = "«Схема БД.pdf» откроется в программе, которая открывает такие файлы в системе.";
         if (Flag(args, "menu")) main.IsMenuOpen = true;
+        if (Flag(args, "unpacked-question"))
+            main.Unpacked = new UnpackedQuestion("Убрать чат из списка?", "«Библиотека шарписта» открыт из архива .7z. Распакованная копия занимает 625 МБ в папке программы.",
+                "Сам архив останется на месте. Если удалить копию, при следующем открытии он распакуется заново.", "Удалить копию", "Оставить копию");
+        if (Flag(args, "loading"))
+            (main.LoadTitle, main.LoadText, main.LoadHint, main.LoadProgress, main.CanCancelLoad, main.IsLoading) =
+                ("Telegram - 'Библиотека шарписта' - ChatExport_2026-10-31 (html + json).7z", "Распаковываю: 262,4 МБ из 625 МБ", "Архив распаковывается один раз, потом чат будет открываться сразу", 0.42, true, true);
+        if (int.TryParse(Opt(args, "select-chars"), out var chars))
+        {
+            Pump(6);
+            var t = window.GetVisualDescendants().OfType<Teletome.App.Controls.RichText>().Where(x => x.IsEffectivelyVisible && x.Bounds.Height > 0)
+                .OrderBy(x => Math.Abs((x.TranslatePoint(new Avalonia.Point(0, 0), window)?.Y ?? 0) - 250)).First();
+            if (Flag(args, "touch")) Teletome.App.Controls.TouchSelection.Start(t, chars);
+            else (t.SelectionStart, t.SelectionEnd) = (0, chars);
+            Pump(6);
+        }
+        if (double.TryParse(Opt(args, "settings-scroll"), out var ss))
+        {
+            Pump(6);
+            foreach (var sv in window.GetVisualDescendants().OfType<Avalonia.Controls.ScrollViewer>()) sv.Offset = sv.FindAncestorOfType<Avalonia.Controls.Border>() is { } && sv.Extent.Height > 900 ? new Avalonia.Vector(0, ss) : sv.Offset;
+        }
         if (Flag(args, "help")) main.IsHelpOpen = true;
         // Картинки грузятся в фоне — дать им время
         for (var i = 0; i < 30; i++) { Pump(2); Thread.Sleep(30); }
@@ -174,6 +196,6 @@ static class Program
 public class SnapApp
 {
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
-        .UseSkia()
+        .UseSkia().WithInterFont()
         .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 }

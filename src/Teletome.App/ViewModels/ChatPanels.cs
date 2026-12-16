@@ -359,9 +359,56 @@ public sealed partial class InfoViewModel : ViewModelBase
        ссылки, опросы, закладки */
     [ObservableProperty] public partial int Tab { get; set; }
 
+    // ---- есть ли файл ----
+
+    /* Файла нет: его не выгрузили при экспорте или он пропал из папки выгрузки. null - файл на месте */
+    internal string? WhyGone(MediaMessage m) => m.File.IsMissing
+        ? m.File.MissingReason switch
+        {
+            "файл больше предела, заданного при экспорте" => "не выгружен: больше предела размера",
+            "файлы этого типа не выбраны при экспорте" => "не выгружен: тип файлов не выбран",
+            _ => "не выгружен",
+        }
+        : chat.Chat.Exists(m.File) ? null : "файла нет в папке выгрузки";
+
+    /* Отбор в открытом разделе: "all", "here" - файл есть, "gone" - файла нет */
+    string fileFilter = "all";
+    HashSet<Message>? gone;   // раздел Tab: сообщения без файла; считается один раз при открытии раздела
+
+    HashSet<Message> Gone => gone ??= Tab is >= 1 and <= 5
+        ? chat.Chat.Index.Media(Sections[Tab - 1]).OfType<MediaMessage>().Where(m => WhyGone(m) is not null).ToHashSet<Message>() : [];
+    int SectionCount => Tab is >= 1 and <= 5 ? chat.Chat.Index.Media(Sections[Tab - 1]).Count : 0;
+
+    public bool HasFileFilter => Gone.Count > 0 && Gone.Count < SectionCount;
+    public bool IsFilterAll => fileFilter == "all";
+    public bool IsFilterHere => fileFilter == "here";
+    public bool IsFilterGone => fileFilter == "gone";
+    public string FilterAllText => $"Все {SectionCount.ToString("N0", Ru)}";
+    public string FilterHereText => $"Есть {(SectionCount - Gone.Count).ToString("N0", Ru)}";
+    public string FilterGoneText => $"Нет файла {Gone.Count.ToString("N0", Ru)}";
+
+    [RelayCommand]
+    void FilterFiles(string? what)
+    {
+        fileFilter = what ?? "all";
+        FilterChanged();
+        SectionChanged();
+    }
+
+    void FilterChanged()
+    {
+        foreach (var p in new[] { nameof(HasFileFilter), nameof(IsFilterAll), nameof(IsFilterHere), nameof(IsFilterGone), nameof(FilterAllText), nameof(FilterHereText), nameof(FilterGoneText) })
+            OnPropertyChanged(p);
+    }
+
+    [RelayCommand] void ShowTile(MediaTile? t) { if (t is not null) chat.GoToMessage(t.Message.Index); }
+
     partial void OnTabChanged(int value)
     {
-        OnPropertyChanged(nameof(MediaGroups));
+        gone = null;
+        fileFilter = "all";
+        FilterChanged();
+        SectionChanged();
         OnPropertyChanged(nameof(IsSection));
         OnPropertyChanged(nameof(IsMediaSection));
         OnPropertyChanged(nameof(IsProfile));
@@ -370,7 +417,7 @@ public sealed partial class InfoViewModel : ViewModelBase
 
     static readonly string[] Titles = ["Информация", "Фотографии", "Видео", "Файлы", "Голосовые сообщения", "Аудио", "Ссылки", "Опросы", "Закладки"];
 
-    internal void BookmarksChanged() { OnPropertyChanged(nameof(SectionRows)); OnPropertyChanged(nameof(TileRows)); OnPropertyChanged(nameof(HasSections)); if (Tab == 8) OnPropertyChanged(nameof(MediaGroups)); }
+    internal void BookmarksChanged() { OnPropertyChanged(nameof(SectionRows)); OnPropertyChanged(nameof(TileRows)); OnPropertyChanged(nameof(HasSections)); if (Tab == 8) SectionChanged(); }
     public bool IsSection => Tab != 0;
     public bool IsMediaSection => Tab is >= 1 and <= 8;
     public string SectionTitle => Tab == ProfileTab ? Profile?.Person.Name ?? "Участник" : Titles[Math.Clamp(Tab, 0, Titles.Length - 1)];
@@ -490,13 +537,20 @@ public sealed partial class InfoViewModel : ViewModelBase
     internal static Geometry? Icon(string key) =>
         Avalonia.Application.Current?.TryGetResource(key, null, out var g) == true ? g as Geometry : null;
 
-    internal void Refresh() => OnPropertyChanged(string.Empty);
+    internal void Refresh() { sectionItems = null; OnPropertyChanged(string.Empty); }
 
     [RelayCommand] void OpenSection(int tab) => Tab = tab;
     [RelayCommand] void Back() => Tab = 0;
 
     static readonly MediaSection[] Sections =
         [MediaSection.Photos, MediaSection.Videos, MediaSection.Files, MediaSection.Voice, MediaSection.Audio, MediaSection.Links, MediaSection.Polls];
+
+    /* Открытый раздел одним плоским списком: месяц, ряды фото по три, строки. Плоский - чтобы рисовать только видимое */
+    public IReadOnlyList<object> SectionItems => sectionItems ??= MediaGroups.SelectMany(g => (IEnumerable<object>)
+        [new SectionHead(g.Title), .. g.IsGrid ? g.Items.Cast<ThumbTile>().Chunk(3).Select(c => new ThumbRow(c)) : g.Items.Cast<object>()]).ToList();
+    IReadOnlyList<object>? sectionItems;
+
+    void SectionChanged() { sectionItems = null; OnPropertyChanged(nameof(SectionItems)); }
 
     /* Медиа выбранной вкладки по месяцам, свежие сверху */
     public IReadOnlyList<MediaGroup> MediaGroups
@@ -513,7 +567,7 @@ public sealed partial class InfoViewModel : ViewModelBase
                 return chat.Chat.Index.Links.Reverse().GroupBy(l => (l.Message.Date.Year, l.Message.Date.Month))
                     .Select(g => new MediaGroup(MonthTitle(g.Key.Year, g.Key.Month),
                         g.Select(l => (MediaTile)new LinkTile(chat, l.Message, l.Url, l.Text)).ToList())).ToList();
-            return chat.Chat.Index.Media(section).Reverse().GroupBy(m => (m.Date.Year, m.Date.Month))
+            return chat.Chat.Index.Media(section).Reverse().Where(m => fileFilter == "all" || Gone.Contains(m) == (fileFilter == "gone")).GroupBy(m => (m.Date.Year, m.Date.Month))
                 .Select(g => new MediaGroup(MonthTitle(g.Key.Year, g.Key.Month), g.Select(m => Tile(m, section)).ToList())).ToList();
         }
     }
@@ -523,12 +577,15 @@ public sealed partial class InfoViewModel : ViewModelBase
         MediaSection.Photos or MediaSection.Videos => new ThumbTile(chat, (MediaMessage)m),
         MediaSection.Polls => new RowTile(chat, m, ((PollMessage)m).Poll.Question, Plural.Votes(((PollMessage)m).Poll.TotalVoters)) { Icon = Icon("IcPoll") },
         MediaSection.Files when m is MediaMessage f => new RowTile(chat, m, f.FileName ?? f.KindTitle,
-            Join(f.File.Size is { } size ? Plural.Size(size) : f.File.IsMissing ? "не выгружен" : null, Date(m))) { Ext = Extension(f.FileName) },
+            Join(f.File.Size is { } size ? Plural.Size(size) : null, Date(m))) { Ext = Extension(f.FileName), MissingText = Why(f), CopyTitle = "Копировать имя файла" },
         MediaSection.Voice or MediaSection.Audio when m is MediaMessage a => new RowTile(chat, m,
             s == MediaSection.Voice ? a.Author?.Name ?? chat.Chat.Name : a.Preview.Split(" · ")[0],
-            Join(a.DurationSeconds is { } d ? Duration.Format(d) : null, Date(m))) { Icon = Icon("IcPlay"), Round = true },
+            Join(a.DurationSeconds is { } d ? Duration.Format(d) : null, Date(m))) { Icon = Icon("IcPlay"), Round = true, MissingText = Why(a) },
         _ => new RowTile(chat, m, m.Preview, Date(m)),
     };
+
+    /* В открытом разделе уже известно, у кого файла нет: диск второй раз не спрашиваем */
+    string? Why(MediaMessage m) => Tab is >= 1 and <= 5 && !Gone.Contains(m) ? null : WhyGone(m);
 
     static string Date(Message m) => Dates.Day(m.Date) + m.Date.ToString(", HH:mm", Ru);
     static string Join(params string?[] parts) => string.Join(" · ", parts.Where(p => !string.IsNullOrEmpty(p)));
@@ -634,6 +691,10 @@ public sealed record RecentGroup(string Title, int Tab, string All, MediaGroup G
 /* Телефон, «Участники»: строка с долей сообщений */
 public sealed record PersonShare(PersonRow Row, double Bar, string Share);
 
+/* Строки открытого раздела, кроме самих RowTile и LinkTile: заголовок месяца и ряд из трёх плиток */
+public sealed record SectionHead(string Title);
+public sealed record ThumbRow(IReadOnlyList<ThumbTile> Tiles);
+
 public sealed record MediaGroup(string Title, IReadOnlyList<MediaTile> Items)
 {
     /* Фото и видео — сеткой в три колонки, остальное — списком */
@@ -649,20 +710,27 @@ public abstract class MediaTile(ChatViewModel chat, Message message) : Observabl
 
 public sealed partial class ThumbTile(ChatViewModel chat, MediaMessage m) : MediaTile(chat, m), Teletome.App.Controls.ILazyLoad
 {
-    bool started;
+    int load;   // 0 - не грузилось; номер загрузки, чтобы запоздавшая картинка не вернулась в уже спрятанную плитку
     [ObservableProperty] public partial Bitmap? Image { get; set; }
     public string? Badge => m.DurationSeconds is { } d && m.Kind != MessageKind.Photo ? Duration.Format(d) : null;
     public bool IsMissing => (m.Kind == MessageKind.Photo ? m.File : m.Thumbnail ?? m.File).IsMissing;
+    /* Самого фото или видео нет, даже если миниатюра есть. Проверяется, когда плитку показывают */
+    public string? GoneText => (why ??= new Lazy<string?>(() => Chat.Info.WhyGone(m))).Value;
+    public bool IsGone => GoneText is not null;
+    Lazy<string?>? why;
     /* Значок на месте невыгруженного файла: у видео — «воспроизвести», у фото — картинка */
     public Avalonia.Media.Geometry? MissingIcon =>
         Avalonia.Application.Current is { } app && app.TryGetResource(m.Kind == MessageKind.Photo ? "IcImage" : "IcPlay", null, out var g) ? g as Avalonia.Media.Geometry : null;
 
     public async void EnsureLoaded()
     {
-        if (started) return;
-        started = true;
-        Image = await Chat.Images.LoadAsync(Chat.Chat, m.Kind == MessageKind.Photo ? m.File : m.Thumbnail, 240);
+        if (load != 0) return;
+        var mine = load = ++Teletome.App.Controls.Lazy.Counter;
+        var image = await Chat.Images.LoadAsync(Chat.Chat, m.Kind == MessageKind.Photo ? m.File : m.Thumbnail, 240);
+        if (load == mine) Image = image;
     }
+
+    public void Release() { load = 0; Image = null; }
 }
 
 public sealed class RowTile(ChatViewModel chat, Message m, string title, string subtitle) : MediaTile(chat, m)
@@ -676,6 +744,10 @@ public sealed class RowTile(ChatViewModel chat, Message m, string title, string 
     public bool HasBadge => Ext is not null || Icon is not null;
     public bool HasExt => Ext is not null;
     public bool HasIcon => Icon is not null;
+    /* Почему файла нет; null - он на месте */
+    public string? MissingText { get; init; }
+    public bool IsMissing => MissingText is not null;
+    public string CopyTitle { get; init; } = "Копировать текст";
     public Avalonia.CornerRadius Corner => Round ? new(20) : new(8);
 }
 

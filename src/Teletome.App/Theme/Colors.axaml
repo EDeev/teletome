@@ -33,6 +33,10 @@
       <SolidColorBrush x:Key="Highlight" Color="#FFE27A" />
       <SolidColorBrush x:Key="HighlightCurrent" Color="#FF9F2E" />
       <SolidColorBrush x:Key="Code" Color="#AB4646" />
+      <!-- выделенный текст; «не выгружен» у файлов -->
+      <SolidColorBrush x:Key="Selection" Color="#593390EC" />
+      <SolidColorBrush x:Key="Warn" Color="#8A5300" />
+      <SolidColorBrush x:Key="WarnSoft" Color="#26E5A23A" />
       <SolidColorBrush x:Key="Shadow" Color="#26102330" />
       <SolidColorBrush x:Key="WallDot" Color="#59FFFFFF" />
       <LinearGradientBrush x:Key="Wall" StartPoint="0%,0%" EndPoint="100%,100%">
@@ -76,6 +80,9 @@
       <SolidColorBrush x:Key="Highlight" Color="#C9A227" />
       <SolidColorBrush x:Key="HighlightCurrent" Color="#FF9F2E" />
       <SolidColorBrush x:Key="Code" Color="#F1A25C" />
+      <SolidColorBrush x:Key="Selection" Color="#735EB5F7" />
+      <SolidColorBrush x:Key="Warn" Color="#F0B45A" />
+      <SolidColorBrush x:Key="WarnSoft" Color="#29E5A23A" />
       <SolidColorBrush x:Key="Shadow" Color="#59000000" />
       <SolidColorBrush x:Key="WallDot" Color="#09FFFFFF" />
       <SolidColorBrush x:Key="Wall" Color="#0E1621" />

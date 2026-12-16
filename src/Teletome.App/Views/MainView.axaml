@@ -90,8 +90,8 @@
             <Button Classes="ghost" Command="{Binding OpenFolderCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть папку выгрузки (Ctrl+O)">
               <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Папка" /></StackPanel>
             </Button>
-            <Button Grid.Column="2" Classes="ghost" Command="{Binding OpenArchiveCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть архив выгрузки">
-              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив .zip" /></StackPanel>
+            <Button Grid.Column="2" Classes="ghost" Command="{Binding OpenArchiveCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="Открыть архив выгрузки: .zip или .7z">
+              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив" /></StackPanel>
             </Button>
           </Grid>
           <ScrollViewer>
@@ -105,6 +105,7 @@
                       <Button.ContextMenu>
                         <ContextMenu>
                           <MenuItem Header="Закрыть чат" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).CloseChatCommand}" CommandParameter="{Binding}" />
+                          <MenuItem Header="Закрыть и убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
                         </ContextMenu>
                       </Button.ContextMenu>
                     </Button>
@@ -116,7 +117,13 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
+                      <Button.ContextMenu>
+                        <ContextMenu>
+                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
@@ -131,7 +138,7 @@
           <Button DockPanel.Dock="Top" Classes="icon" Height="56" HorizontalAlignment="Center" ToolTip.Tip="Меню" Command="{Binding ToggleMenuCommand}"><c:Icon Data="{StaticResource IcMenu}" /></Button>
           <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,8,0,12" Spacing="2">
             <Button Classes="icon" Command="{Binding OpenFolderCommand}" ToolTip.Tip="Открыть папку выгрузки (Ctrl+O)"><c:Icon Data="{StaticResource IcFolder}" /></Button>
-            <Button Classes="icon" Command="{Binding OpenArchiveCommand}" ToolTip.Tip="Открыть архив выгрузки"><c:Icon Data="{StaticResource IcZip}" /></Button>
+            <Button Classes="icon" Command="{Binding OpenArchiveCommand}" ToolTip.Tip="Открыть архив выгрузки: .zip или .7z"><c:Icon Data="{StaticResource IcZip}" /></Button>
             <Button Classes="icon" Command="{Binding ToggleSideCommand}" ToolTip.Tip="Развернуть список"><c:Icon Data="{StaticResource IcExpand}" /></Button>
           </StackPanel>
           <ScrollViewer>
@@ -175,7 +182,7 @@
               <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Открыть папку экспорта" FontSize="16" /></StackPanel>
             </Button>
             <Button Classes="ghost" Height="50" HorizontalAlignment="Stretch" Command="{Binding OpenArchiveCommand}">
-              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Открыть архив .zip" FontSize="16" /></StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Открыть архив" FontSize="16" /></StackPanel>
             </Button>
             <Button Classes="bare" HorizontalAlignment="Center" Command="{Binding OpenDemoCommand}">
               <TextBlock Text="Посмотреть демо" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="15" Margin="8" />
@@ -186,7 +193,13 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <Button Classes="flat" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
+                      <Button.ContextMenu>
+                        <ContextMenu>
+                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
@@ -195,7 +208,13 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <Button Classes="flat" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
+                      <Button.ContextMenu>
+                        <ContextMenu>
+                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
@@ -218,7 +237,13 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
+                      <Button.ContextMenu>
+                        <ContextMenu>
+                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
@@ -227,13 +252,13 @@
                   <v:Logo Width="56" Height="56" HorizontalAlignment="Center" Margin="0,0,0,8" />
                   <TextBlock Text="Откройте выгрузку чата" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
                   <TextBlock Classes="muted" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="280" HorizontalAlignment="Center"
-                             Text="Папка или архив .zip из Telegram Desktop. Несколько выгрузок одного чата склеятся в одну ленту" />
+                             Text="Папка или архив (.zip, .7z) с выгрузкой из Telegram Desktop. Несколько выгрузок одного чата склеятся в одну ленту" />
                   <Grid ColumnDefinitions="*,8,*" Margin="0,14,0,0">
                     <Button Classes="primary" HorizontalAlignment="Stretch" Command="{Binding OpenFolderCommand}">
                       <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcFolder}" Width="18" Height="18" /><TextBlock Text="Папка" /></StackPanel>
                     </Button>
                     <Button Grid.Column="2" Classes="ghost" HorizontalAlignment="Stretch" Command="{Binding OpenArchiveCommand}">
-                      <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив .zip" /></StackPanel>
+                      <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Data="{StaticResource IcZip}" Width="18" Height="18" /><TextBlock Text="Архив" /></StackPanel>
                     </Button>
                   </Grid>
                 </StackPanel>
@@ -243,7 +268,13 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <Button Classes="flat row" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenRecentCommand}" CommandParameter="{Binding}"
-                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}" />
+                            ContentTemplate="{StaticResource ChatRow}" Content="{Binding}">
+                      <Button.ContextMenu>
+                        <ContextMenu>
+                          <MenuItem Header="Убрать из списка" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).RemoveChatCommand}" CommandParameter="{Binding}" />
+                        </ContextMenu>
+                      </Button.ContextMenu>
+                    </Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
@@ -299,12 +330,21 @@
       </Border>
     </Grid>
 
-    <!-- загрузка -->
-    <Panel Background="#59000000" IsVisible="{Binding IsLoading}">
-      <Border Classes="panel" Width="320" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center">
-        <StackPanel Spacing="10">
-          <TextBlock Text="{Binding LoadText}" TextWrapping="Wrap" />
-          <ProgressBar Value="{Binding LoadProgress}" Maximum="1" Foreground="{DynamicResource Accent}" />
+    <!-- загрузка: кольцо вокруг знака, что открывается, ход и «Остановить» -->
+    <Panel Background="#80000000" IsVisible="{Binding IsLoading}">
+      <Border Classes="panel" Width="340" Padding="24,26,24,20" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <Panel Width="104" Height="104" HorizontalAlignment="Center" Margin="0,0,0,18">
+            <c:Spinner Value="{Binding LoadProgress}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" />
+            <v:Logo Width="62" Height="62" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Panel>
+          <TextBlock Text="{Binding LoadTitle}" FontSize="16" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="{Binding LoadPercent}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" Margin="0,8,0,0"
+                     IsVisible="{Binding LoadPercent, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <TextBlock Classes="muted" Text="{Binding LoadText}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0" />
+          <TextBlock Classes="muted" FontSize="12.5" Text="{Binding LoadHint}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0"
+                     IsVisible="{Binding LoadHint, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <Button Classes="ghost" Content="Остановить" HorizontalAlignment="Center" Margin="0,18,0,0" Command="{Binding CancelLoadCommand}" IsEnabled="{Binding CanCancelLoad}" />
         </StackPanel>
       </Border>
     </Panel>
@@ -313,7 +353,7 @@
     <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="16,0,16,90" MaxWidth="560" Classes="panel" Padding="16,12"
             IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}">
       <Grid ColumnDefinitions="*,Auto">
-        <TextBlock Text="{Binding Error}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        <c:SelText Text="{Binding Error}" TextWrapping="Wrap" VerticalAlignment="Center" />
         <Button Grid.Column="1" Classes="icon" Command="{Binding DismissErrorCommand}" Margin="8,0,0,0"><c:Icon Data="{StaticResource IcClose}" /></Button>
       </Grid>
     </Border>
@@ -408,6 +448,10 @@
               <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Забыть недавние и места в чатах" /></StackPanel>
               <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" VerticalAlignment="Center" Content="Очистить" Command="{Binding ClearHistoryCommand}" />
             </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto" IsVisible="{Binding HasUnpacked}">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Распакованные архивы" /><TextBlock Classes="d" Text="{Binding UnpackedText}" /></StackPanel>
+              <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" VerticalAlignment="Center" Content="Удалить…" Command="{Binding ClearUnpackedCommand}" />
+            </Grid>
           </StackPanel>
           </ScrollViewer>
         </DockPanel>
@@ -459,14 +503,14 @@
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="v:HelpKey">
                       <StackPanel Margin="0,4">
-                        <TextBlock Text="{Binding Keys}" FontFamily="JetBrains Mono, DejaVu Sans Mono, Consolas, monospace" FontSize="12.5" TextWrapping="Wrap" />
+                        <c:SelText Text="{Binding Keys}" FontFamily="JetBrains Mono, DejaVu Sans Mono, Consolas, monospace" FontSize="12.5" TextWrapping="Wrap" />
                         <TextBlock Classes="muted" Text="{Binding What}" FontSize="12.5" />
                       </StackPanel>
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
               </Border>
-              <TextBlock Classes="muted" Margin="0,10,0,0" TextWrapping="Wrap" Text="{x:Static v:Help.About}" />
+              <c:SelText Classes="muted" Margin="0,10,0,0" TextWrapping="Wrap" Text="{x:Static v:Help.About}" />
             </StackPanel>
           </ScrollViewer>
         </DockPanel>
@@ -498,7 +542,7 @@
                 <Style Selector="Button.item TextBlock.key"><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="FontSize" Value="12.5" /><Setter Property="Margin" Value="10,0,0,0" /></Style>
               </StackPanel.Styles>
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="folder"><Grid ColumnDefinitions="Auto,*,Auto"><c:Icon Data="{StaticResource IcFolder}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть папку" /><TextBlock Grid.Column="2" Classes="key" Text="Ctrl+O" IsVisible="{x:Static v:Device.HasKeyboard}" /></Grid></Button>
-              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="zip"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcZip}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть архив .zip" /></Grid></Button>
+              <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="zip"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcZip}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Открыть архив" /></Grid></Button>
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="add" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcPlus}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Добавить выгрузку" ToolTip.Tip="Ещё одна выгрузка этого же чата — склеится в одну ленту" /></Grid></Button>
               <Button Classes="item" Command="{Binding MenuCommand}" CommandParameter="stats" IsEnabled="{Binding HasChat}"><Grid ColumnDefinitions="Auto,*"><c:Icon Data="{StaticResource IcChart}" Margin="0,0,18,0" /><TextBlock Grid.Column="1" Text="Статистика чата" /></Grid></Button>
               <Border Height="1" Background="{DynamicResource Line}" Margin="8,6" />
@@ -540,6 +584,24 @@
             <Button Classes="ghost" Content="Отмена" Command="{Binding AnswerOpenCommand}" CommandParameter="no" />
             <Button Classes="primary" Content="Открыть" Command="{Binding AnswerOpenCommand}" CommandParameter="yes" />
           </StackPanel>
+        </StackPanel>
+      </Border>
+    </Panel>
+
+    <!-- распакованный архив: удалить копию? -->
+    <Panel Background="#59000000" IsVisible="{Binding Unpacked, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Classes="panel" MaxWidth="460" Padding="22,20" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+        <StackPanel Spacing="12" DataContext="{Binding Unpacked}">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="icon" Margin="8,-8,-10,-8" ToolTip.Tip="Отмена (Esc)" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).AnswerUnpackedCommand}"><c:Icon Data="{StaticResource IcClose}" /></Button>
+          </Grid>
+          <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" FontSize="13" Text="{Binding Hint}" TextWrapping="Wrap" />
+          <UniformGrid Rows="1" ColumnSpacing="8" Margin="0,4,0,0">
+            <Button Classes="ghost" HorizontalAlignment="Stretch" Content="{Binding Keep}" IsVisible="{Binding HasKeep}" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).AnswerUnpackedCommand}" CommandParameter="keep" />
+            <Button Classes="primary" HorizontalAlignment="Stretch" Content="{Binding Delete}" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).AnswerUnpackedCommand}" CommandParameter="delete" />
+          </UniformGrid>
         </StackPanel>
       </Border>
     </Panel>

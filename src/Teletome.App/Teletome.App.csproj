@@ -11,6 +11,9 @@
     <EmbeddedResource Include="Assets\demo.zip" LogicalName="demo.zip" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Teletome.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="Avalonia.Fonts.Inter" />

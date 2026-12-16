@@ -1,0 +1,409 @@
+using System.Text.Json;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Teletome.App.Controls;
+using Teletome.App.Services;
+using Teletome.App.ViewModels;
+using Teletome.App.Views;
+using Teletome.Core;
+
+namespace Teletome.Tests;
+
+public static class UiApp
+{
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App.App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+}
+
+/* Окно целиком без экрана: настоящие нажатия мыши и клавиши. Проверяется то, что не видно по моделям: выделение, меню, ширина */
+[CollectionDefinition("ui", DisableParallelization = true)]
+public sealed class UiCollection;
+
+[Collection("ui")]
+public sealed class UiTests : IDisposable
+{
+    static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(UiApp));
+    readonly string root = Directory.CreateTempSubdirectory("teletome-ui-").FullName;
+    static CancellationToken Ct => TestContext.Current.CancellationToken;
+    public void Dispose() => Directory.Delete(root, true);
+
+    static readonly byte[] Png = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
+
+    string Chat(string type, object[] messages, params (string Path, byte[] Bytes)[] files)
+    {
+        var dir = Chat(type, messages);
+        foreach (var (path, bytes) in files)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(dir, path))!);
+            File.WriteAllBytes(Path.Combine(dir, path), bytes);
+        }
+        return dir;
+    }
+
+    string Chat(string type, params object[] messages)
+    {
+        var dir = Path.Combine(root, "chat-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, "result.json"), JsonSerializer.Serialize(new { name = "Чат", type, id = 5, messages }));
+        return dir;
+    }
+
+    static object Text(int id, object text) => new Dictionary<string, object>
+    {
+        ["id"] = id, ["type"] = "message", ["date"] = $"2026-01-01T10:{id:00}:00", ["from"] = "Анна", ["from_id"] = "user1", ["text"] = text,
+        ["text_entities"] = text is string s ? new object[] { new { type = "plain", text = s } } : text,
+    };
+
+    static void Pump(int n = 6) { for (var i = 0; i < n; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); } }
+
+    static void Wait(Func<bool> done)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        while (!done()) { Assert.True(clock.ElapsedMilliseconds < 10_000, "не дождались"); Pump(1); Thread.Sleep(5); }
+        Pump();
+    }
+
+    Task Run(string path, Action<Window, MainViewModel> body, double width = 1200) => Session.Dispatch(() =>
+    {
+        var was = ArchiveCache.Default;
+        ArchiveCache.Default = new ArchiveCache(Path.Combine(root, "unpacked"));
+        var store = new SettingsStore(Path.Combine(root, "settings"));
+        Window? window = null;
+        var main = new MainViewModel(store, new TopLevelPlatform(() => window));
+        window = new Window { Width = width, Height = 800, Content = new MainView { DataContext = main } };
+        window.Show();
+        Pump();
+        try
+        {
+            _ = main.OpenPathsAsync([path]);
+            Wait(() => main.Current is not null && !main.IsLoading);
+            body(window, main);
+        }
+        finally { window.Close(); ArchiveCache.Default = was; }
+    }, Ct);
+
+    static RichText Find(Window w, string text) => w.GetVisualDescendants().OfType<RichText>().First(r => r.Spans!.Any(s => s.Text.Contains(text)));
+    static Point At(RichText t, int position, Window w) => t.TranslatePoint(t.TextLayout.HitTestTextPosition(position) is var r ? new Point(r.X + 1, r.Center.Y) : default, w)!.Value;
+
+    static void Drag(Window w, Point a, Point b)
+    {
+        w.MouseMove(a);
+        w.MouseDown(a, MouseButton.Left);
+        w.MouseMove(new Point((a.X + b.X) / 2, b.Y), RawInputModifiers.LeftMouseButton);
+        w.MouseMove(b, RawInputModifiers.LeftMouseButton);
+        w.MouseUp(b, MouseButton.Left);
+        Pump();
+    }
+
+    static string? Clipboard(Window w)
+    {
+        Pump();
+        var t = w.Clipboard!.TryGetTextAsync();
+        Wait(() => t.IsCompleted);
+        return t.Result;
+    }
+
+    [Fact]
+    public Task Part_of_a_message_is_selected_and_copied() => Run(Chat("private_group", Text(1, "Встреча в четверг в 18:30 у входа")), (w, _) =>
+    {
+        var t = Find(w, "Встреча");
+        Drag(w, At(t, 10, w), At(t, 17, w));
+        Assert.Equal("четверг", t.SelectedText);
+        Assert.NotNull(t.SelectionBrush);                // выделение видно, а не только копируется
+        w.KeyPress(Key.C, RawInputModifiers.Control, PhysicalKey.C, "c");
+        Assert.Equal("четверг", Clipboard(w));
+        // выделить всё: хвост под время не попадает
+        w.KeyPress(Key.A, RawInputModifiers.Control, PhysicalKey.A, "a");
+        w.KeyPress(Key.C, RawInputModifiers.Control, PhysicalKey.C, "c");
+        Assert.Equal("Встреча в четверг в 18:30 у входа", Clipboard(w));
+    });
+
+    [Theory]
+    [InlineData("Встреча в четверг, в 18:30", 12, "четверг")]
+    [InlineData("Встреча в четверг, в 18:30", 17, "в")]          // запятая - следующее слово
+    [InlineData("Готово!!!", 8, "Готово")]                       // дальше слов нет - предыдущее
+    [InlineData("из-за дождя", 1, "из-за")]
+    [InlineData("👍🏽 да", 0, "👍🏽")]
+    public void Word_under_finger(string text, int at, string word)
+    {
+        var (a, b) = TouchSelection.Word(text, at);
+        Assert.Equal(word, text[a..b]);
+    }
+
+    [Fact]
+    public Task Finger_selects_with_handles() => Run(Chat("private_group", Text(1, "Встреча в четверг в 18:30 у входа"), Text(2, "Второе сообщение")), (w, main) =>
+    {
+        var t = Find(w, "Встреча");
+        Border[] Knobs() => w.GetVisualDescendants().OfType<Border>().Where(b => b.Width == 46 && b.Height == 46 && b.IsVisible && b.Parent is Avalonia.Controls.Primitives.OverlayLayer).ToArray();
+        TouchSelection.Start(t, 12);
+        Pump();
+        Assert.Equal("четверг", t.SelectedText);
+        Assert.Equal(2, Knobs().Length);
+        // на телефоне текст получает фокус и теряет его, как только нажали на полоску: выделение должно остаться
+        t.Focus();
+        Pump();
+        Assert.True(t.IsFocused);
+        w.GetVisualDescendants().OfType<Button>().First(b => b.IsEffectivelyVisible && b.Focusable).Focus();
+        Pump();
+        Assert.False(t.IsFocused);
+        Assert.Equal("четверг", t.SelectedText);
+        Assert.True(TouchSelection.IsOpen);
+        // правую ручку - к слову «входа»: палец держит её под строкой
+        var from = Knobs()[1].TranslatePoint(new Point(23, 14), w)!.Value;
+        Drag(w, from, from + (At(t, 33, w) - At(t, 17, w)));
+        Assert.Equal("четверг в 18:30 у входа", t.SelectedText);
+        // полоска «Копировать»
+        var copy = w.GetVisualDescendants().OfType<Button>().First(b => Equals(b.Content, "Копировать") && b.IsEffectivelyVisible);
+        var p = copy.TranslatePoint(new Point(20, 20), w)!.Value;
+        w.MouseMove(p); w.MouseDown(p, MouseButton.Left); w.MouseUp(p, MouseButton.Left); Pump();
+        Assert.Equal("четверг в 18:30 у входа", Clipboard(w));
+        Assert.False(TouchSelection.IsOpen);
+        Assert.Empty(Knobs());
+        // «Ещё» - меню сообщения, в нём и «Копировать выделенное»
+        TouchSelection.Start(t, 2);
+        Pump();
+        var more = w.GetVisualDescendants().OfType<Button>().First(b => Equals(b.Content, "Ещё") && b.Classes.Contains("selbar")).TranslatePoint(new Point(15, 20), w)!.Value;
+        w.MouseMove(more); w.MouseDown(more, MouseButton.Left); w.MouseUp(more, MouseButton.Left); Pump();
+        var menu = t.GetVisualAncestors().OfType<Control>().First(c => c.ContextMenu is not null).ContextMenu!;
+        Assert.True(menu.IsOpen);
+        Assert.Equal("Встреча", ((MessageItem)t.DataContext!).SelectedText);
+        menu.Close();
+        Pump();
+        // нажатие мимо снимает
+        TouchSelection.Start(t, 2);
+        Pump();
+        var other = At(Find(w, "Второе"), 3, w);
+        w.MouseDown(other, MouseButton.Left); w.MouseUp(other, MouseButton.Left); Pump();
+        Assert.False(TouchSelection.IsOpen);
+        Assert.Equal("", t.SelectedText);
+    });
+
+    [Theory]
+    [InlineData(100)]
+    [InlineData(150)]
+    public Task Finger_selection_survives_crossing_zoom_and_leaves_with_the_feed(int zoom) =>
+        Run(Chat("private_group", Enumerable.Range(1, 12).Select(i => Text(i, i == 12 ? "раз два три" : "строка " + i)).ToArray()), (w, main) =>
+        {
+            main.SettingsPage.ZoomIndex = Array.IndexOf(SettingsViewModel.Zooms, zoom);
+            Pump();
+            main.Current!.GoToMessage(11, remember: false);
+            Pump();
+            var t = Find(w, "раз два три");
+            Button Bar(string title) => w.GetVisualDescendants().OfType<Button>().First(b => Equals(b.Content, title) && b.Classes.Contains("selbar"));
+            void Press(Control c) { var p = c.TranslatePoint(new Point(12, 20), w)!.Value; w.MouseMove(p); w.MouseDown(p, MouseButton.Left); w.MouseUp(p, MouseButton.Left); Pump(); }
+            TouchSelection.Start(t, 5);
+            Pump();
+            Assert.True(Bar("Всё").IsEffectivelyVisible);          // последняя строка у нижнего края: при 150 % полоска пропадала
+            (t.SelectionStart, t.SelectionEnd) = (11, 5);           // ручки скрещены
+            t.SelectionEnd = 0;
+            Pump();
+            Press(Bar("Всё"));
+            Assert.True(TouchSelection.IsOpen);
+            Assert.Equal("раз два три", t.SelectedText);
+            t.Focus();                                              // клавиши приходят туда, где фокус
+            w.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+            Pump();
+            Assert.False(TouchSelection.IsOpen);
+            // открыли другой раздел поверх ленты - выделение ушло вместе с ней
+            TouchSelection.Start(t, 5);
+            Pump();
+            main.PhoneTab = 1;
+            Pump();
+            Assert.False(TouchSelection.IsOpen);
+        }, 420);
+
+    [Fact]
+    public Task Right_click_offers_selected_text_and_link() => Run(Chat("private_group", Text(1, new object[]
+    {
+        new { type = "plain", text = "Расписание тут: " }, new { type = "link", text = "https://example.org/plan" }, new { type = "plain", text = " смотрите" },
+    })), (w, main) =>
+    {
+        var t = Find(w, "Расписание");
+        var item = main.Current!.Feed.OfType<MessageItem>().Single();
+        Drag(w, At(t, 0, w), At(t, 10, w));
+        void Right(Point p) { w.MouseDown(p, MouseButton.Right); w.MouseUp(p, MouseButton.Right); Pump(); }
+        Right(At(t, 4, w));
+        Assert.Equal("Расписание", item.SelectedText);
+        Assert.Null(item.PressedLink);
+        Assert.Equal("Расписание", t.SelectedText);      // меню открыто, а выделение видно
+        w.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+        Pump();
+        Right(At(t, 20, w));
+        Assert.Null(item.SelectedText);
+        Assert.Equal("https://example.org/plan", item.PressedLink);
+    });
+
+    [Fact]
+    public Task Hidden_text_is_not_copied_until_opened() => Run(Chat("private_group", Text(1, new object[]
+    {
+        new { type = "plain", text = "Убийца: " }, new { type = "spoiler", text = "дворецкий" }, new { type = "plain", text = "!" },
+    })), (w, _) =>
+    {
+        var t = Find(w, "Убийца");
+        Drag(w, At(t, 0, w), At(t, 18, w));
+        w.KeyPress(Key.C, RawInputModifiers.Control, PhysicalKey.C, "c");
+        Assert.Equal("Убийца: [скрытый текст]!", Clipboard(w));
+        // «Копировать текст» и «Выделить текст» закрытое тоже не выдают
+        var item = (MessageItem)t.DataContext!;
+        var m = At(t, 2, w);
+        w.MouseDown(m, MouseButton.Right); w.MouseUp(m, MouseButton.Right); Pump();
+        Assert.Equal("Убийца: [скрытый текст]!", item.VisibleText);
+        w.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null); Pump();
+        // обычное нажатие открывает, как раньше
+        var p = At(t, 12, w);
+        w.MouseDown(p, MouseButton.Left); w.MouseUp(p, MouseButton.Left); Pump();
+        Drag(w, At(t, 0, w), At(t, 18, w));
+        w.KeyPress(Key.C, RawInputModifiers.Control, PhysicalKey.C, "c");
+        Assert.Equal("Убийца: дворецкий!", Clipboard(w));
+    });
+
+    [Theory]
+    [InlineData(360)]
+    [InlineData(1200)]
+    public Task Channel_post_fits_the_screen(double width) => Run(Chat("public_channel", Text(1, string.Join(" ", Enumerable.Repeat("длинный пост канала", 30))), Text(2, "коротко")), (w, _) =>
+    {
+        var bubbles = w.GetVisualDescendants().OfType<Border>().Where(b => b.Classes.Contains("bubble")).ToList();
+        Assert.Equal(2, bubbles.Count);
+        foreach (var b in bubbles)
+        {
+            var x = b.TranslatePoint(new Point(b.Bounds.Width, 0), w)!.Value.X;
+            Assert.True(x <= width, $"край поста {x} за экраном {width}");
+        }
+        Assert.Equal(bubbles[0].Bounds.Width, bubbles[1].Bounds.Width, 1);       // посты - ровной колонкой
+        if (width > 1000) Assert.Equal(500, bubbles[0].Bounds.Width, 1);
+    }, width);
+
+    [Theory]
+    [InlineData(100)]
+    [InlineData(150)]
+    public Task Attachments_fit_a_narrow_phone(int zoom)
+    {
+        object M(int id, Dictionary<string, object> more)
+        {
+            var m = new Dictionary<string, object> { ["id"] = id, ["type"] = "message", ["date"] = $"2026-01-01T10:{id:00}:00", ["from"] = "Канал", ["from_id"] = "channel5", ["text"] = "" };
+            foreach (var (k, v) in more) m[k] = v;
+            return m;
+        }
+        var dir = Chat("public_channel",
+            M(1, new() { ["poll"] = new { question = "Когда удобнее собраться всей группой?", closed = false, total_voters = 3, answers = new[] { new { text = "В четверг вечером", voters = 2, chosen = true }, new { text = "В пятницу", voters = 1, chosen = false } } } }),
+            M(2, new() { ["location_information"] = new { latitude = 55.7, longitude = 37.6 } }),
+            M(3, new() { ["file"] = "(File not included. Change data exporting settings to download.)", ["file_name"] = "Очень длинное имя файла с расписанием.pdf", ["mime_type"] = "application/pdf" }),
+            M(4, new() { ["file"] = "(File not included. Change data exporting settings to download.)", ["media_type"] = "voice_message", ["duration_seconds"] = 9, ["mime_type"] = "audio/ogg" }),
+            M(5, new() { ["photo"] = "(File not included. Change data exporting settings to download.)", ["width"] = 1280, ["height"] = 720 }),
+            M(6, new() { ["contact_information"] = new { first_name = "Анна", last_name = "Ветрова", phone_number = "+7 900 000-00-00" } }));
+        return Run(dir, (w, main) =>
+        {
+            main.SettingsPage.ZoomIndex = Array.IndexOf(SettingsViewModel.Zooms, zoom);
+            Pump();
+            foreach (var row in main.Current!.Feed.OfType<MessageItem>())
+            {
+                main.Current.GoToMessage(row.MessageIndex, remember: false);
+                Pump();
+                var bubble = w.GetVisualDescendants().OfType<Border>().First(b => b.Classes.Contains("bubble") && b.DataContext == row);
+                foreach (var v in bubble.GetVisualDescendants().OfType<Control>().Where(v => v.IsEffectivelyVisible && v.Bounds.Width > 0))
+                {
+                    var right = v.TranslatePoint(new Point(v.Bounds.Width, 0), bubble)!.Value.X;
+                    Assert.True(right <= bubble.Bounds.Width + 0.5, $"сообщение {row.Message.Id}: {v.GetType().Name} выходит на {right - bubble.Bounds.Width:0} за пузырь");
+                }
+            }
+        }, 330);
+    }
+
+    [Fact]
+    public Task Pictures_off_screen_are_released() => Run(Chat("private_group", Enumerable.Range(1, 300).Select(i => (object)new Dictionary<string, object>
+    {
+        ["id"] = i, ["type"] = "message", ["date"] = new DateTime(2026, 1, 1).AddMinutes(i).ToString("s"), ["from"] = "Анна", ["from_id"] = "user1", ["text"] = "",
+        ["photo"] = "photos/p.png", ["width"] = 64, ["height"] = 64,
+    }).ToArray(), ("photos/p.png", Png)), (w, main) =>
+    {
+        var chat = main.Current!;
+        int Held() => chat.Feed.OfType<MessageItem>().Count(m => m.Media is PictureVm { Image: not null });
+        for (var i = 290; i > 0; i -= 12) { chat.GoToMessage(i, remember: false); Pump(); }
+        Wait(() => Held() > 0);
+        Assert.InRange(Held(), 1, 40);
+    });
+
+    [Fact]
+    public Task Removing_a_chat_from_the_list_asks_about_the_unpacked_copy()
+    {
+        var archive = Path.Combine(root, "Чат.7z");
+        File.Copy(Path.Combine(AppContext.BaseDirectory, "Data", "archives", "export.7z"), archive);
+        return Run(archive, (w, main) =>
+        {
+            Assert.Equal(archive, main.Settings.Recent.Single().Paths.Single());
+            main.RemoveChatCommand.Execute(main.OpenChats.Single());
+            Wait(() => main.Unpacked is not null);
+            Assert.Contains("останется на месте", main.Unpacked!.Hint);
+            main.AnswerUnpackedCommand.Execute("");                             // передумали - всё на месте
+            Pump();
+            Assert.Single(main.OpenChats);
+            Assert.Single(ArchiveCache.Default.Entries());
+            File.Move(archive, archive + ".bak");                               // архива нет - копия единственная, об этом и говорим
+            main.RemoveChatCommand.Execute(main.OpenChats.Single());
+            Wait(() => main.Unpacked is not null);
+            Assert.Contains("единственная", main.Unpacked!.Hint);
+            main.AnswerUnpackedCommand.Execute("");
+            Pump();
+            File.Move(archive + ".bak", archive);
+            main.RemoveChatCommand.Execute(main.OpenChats.Single());
+            Wait(() => main.Unpacked is not null);
+            main.AnswerUnpackedCommand.Execute("delete");
+            Wait(() => ArchiveCache.Default.Entries().Count == 0);
+            Assert.Empty(main.OpenChats);
+            Assert.Empty(main.Settings.Recent);
+            Assert.True(File.Exists(archive));
+        });
+    }
+
+    [Fact]
+    public Task Long_section_draws_only_what_is_on_screen() =>
+        Run(Chat("private_group", Enumerable.Range(1, 3000).Select(i => (object)new Dictionary<string, object>
+        {
+            ["id"] = i, ["type"] = "message", ["date"] = new DateTime(2026, 1, 1).AddMinutes(i * 20).ToString("s"), ["from"] = "Анна", ["from_id"] = "user1",
+            ["text"] = "", ["text_entities"] = new object[] { new { type = "link", text = $"https://example.org/{i}" } },
+        }).ToArray()), (w, main) =>
+        {
+            main.Current!.Info.Tab = 6;
+            Pump();
+            int Drawn() => w.GetVisualDescendants().OfType<Button>().Count(b => b.DataContext is LinkTile);
+            Assert.InRange(Drawn(), 5, 100);                   // было 3000: окно замирало на секунды
+            var scroll = w.GetVisualDescendants().OfType<InfoView>().First(v => v.IsEffectivelyVisible).GetVisualDescendants().OfType<ScrollViewer>().First(s => s.Name == "Body");
+            Assert.True(scroll.Extent.Height > 50_000);
+            scroll.Offset = new Vector(0, 40_000);
+            Pump();
+            Assert.InRange(Drawn(), 5, 100);
+            main.Current.Info.Tab = 0;
+            main.Current.Info.Tab = 6;
+            Pump();
+            Assert.Equal(0, scroll.Offset.Y);                  // раздел открывается с начала
+        });
+
+    [Fact]
+    public Task Files_section_separates_missing_files()
+    {
+        object F(int id, string file) => new Dictionary<string, object>
+        {
+            ["id"] = id, ["type"] = "message", ["date"] = $"2026-01-01T10:{id:00}:00", ["from"] = "Анна", ["from_id"] = "user1", ["text"] = "",
+            ["file"] = file, ["file_name"] = $"f{id}.pdf", ["mime_type"] = "application/pdf",
+        };
+        var dir = Chat("private_group", F(1, "files/f1.pdf"), F(2, "(File not included. Change data exporting settings to download.)"), F(3, "files/пропал.pdf"));
+        Directory.CreateDirectory(Path.Combine(dir, "files"));
+        File.WriteAllText(Path.Combine(dir, "files", "f1.pdf"), "x");
+        return Run(dir, (_, main) =>
+        {
+            var info = main.Current!.Info;
+            info.Tab = 3;
+            Assert.True(info.HasFileFilter);
+            string[] Names() => info.MediaGroups.SelectMany(g => g.Items).OfType<RowTile>().Select(r => $"{r.Title}:{r.IsMissing}").Order().ToArray();
+            Assert.Equal(["f1.pdf:False", "f2.pdf:True", "f3.pdf:True"], Names());
+            info.FilterFilesCommand.Execute("gone");
+            Assert.Equal(["f2.pdf:True", "f3.pdf:True"], Names());
+            info.FilterFilesCommand.Execute("here");
+            Assert.Equal(["f1.pdf:False"], Names());
+        });
+    }
+}

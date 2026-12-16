@@ -19,20 +19,32 @@ public sealed class ChatLoader
     /* Ход загрузки — примерно раз в 500 сообщений и в конце */
     public event EventHandler<LoadProgress>? ProgressChanged;
 
+    /* Ход распаковки архива .7z: только в первый раз, потом он открывается из папки программы */
+    public event EventHandler<UnpackProgress>? Unpacking;
+
     /* Открыть экспорт по пути: папка экспорта, папка, внутри которой он лежит (так распаковываются архивы
-       преподавателя), сам result.json или архив .zip */
-    public static IExportStorage OpenStorage(string path)
+       преподавателя), сам result.json, архив .zip или .7z. Архив .7z в первый раз распаковывается целиком (до минуты на
+       сотнях мегабайт), поэтому из окна вызывать в фоне */
+    public static IExportStorage OpenStorage(string path, IProgress<UnpackProgress>? progress = null, CancellationToken ct = default)
     {
+        // Любой путь внутри распакованной копии - это она: где в ней выгрузка, записано в описании, и пока чат открыт, копию не удалить
+        if (ArchiveCache.Default.Owner(path) is { } copy) return new UnpackedStorage(copy, null);
+        if (ArchiveCache.IsArchive(path) && !Directory.Exists(path))
+            return new UnpackedStorage(ArchiveCache.Default.Unpack(path, progress, ct), path);
         if (File.Exists(path))
         {
             if (path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) return ZipStorage.Open(path);
             if (Path.GetFileName(path).Equals(ResultJson, StringComparison.OrdinalIgnoreCase))
                 return new FolderStorage(Path.GetDirectoryName(Path.GetFullPath(path))!);
-            throw new ExportException($"Это не экспорт Telegram: {Path.GetFileName(path)} — нужна папка экспорта, result.json или архив .zip");
+            throw new ExportException($"Это не экспорт Telegram: {Path.GetFileName(path)} — нужна папка экспорта, result.json, архив .zip или .7z");
         }
         if (!Directory.Exists(path)) throw new ExportException($"Нет такой папки или файла: {path}");
         return new FolderStorage(FindExportFolder(path));
     }
+
+    /* Можно ли открыть этот путь сейчас: папка или файл на месте, либо архив .7z убрали, но он уже распакован */
+    public static bool CanOpen(string path) =>
+        File.Exists(path) || Directory.Exists(path) || ArchiveCache.IsArchive(path) && ArchiveCache.Default.EntriesFor(path).Count > 0;
 
     /* Папка с result.json: сама папка или вложенная не глубже двух уровней (если таких несколько — просим выбрать точнее) */
     public static string FindExportFolder(string folder)
@@ -59,6 +71,9 @@ public sealed class ChatLoader
         };
     }
 
+    /* Progress<T> отдаёт значения через очередь потоков и может поменять их местами - здесь вызов сразу */
+    sealed class Relay(Action<UnpackProgress> report) : IProgress<UnpackProgress> { public void Report(UnpackProgress value) => report(value); }
+
     public static Task<Chat> LoadAsync(string path, CancellationToken ct = default) => new ChatLoader().LoadFromAsync(path, ct);
 
     public async Task<Chat> LoadFromAsync(string path, CancellationToken ct = default) => await LoadManyFromAsync([path], ct).ConfigureAwait(false);
@@ -73,7 +88,8 @@ public sealed class ChatLoader
         var storages = new List<IExportStorage>();
         try
         {
-            foreach (var path in paths) storages.Add(OpenStorage(path));
+            var progress = new Relay(p => Unpacking?.Invoke(this, p));
+            foreach (var path in paths) storages.Add(await Task.Run(() => OpenStorage(path, progress, ct), ct).ConfigureAwait(false));
             return await LoadManyAsync(storages, ct).ConfigureAwait(false);
         }
         catch

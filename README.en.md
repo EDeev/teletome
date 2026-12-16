@@ -6,7 +6,7 @@ Teletome opens a chat export from Telegram Desktop and shows the conversation mu
 jump to date, media, members and statistics. The name joins «tele» and «tome»: a chat archive as a book you can page
 through.
 
-**Status:** coursework project (topic 20, Mobile Application Development, 2026), release 1.0.2 · project page [lightearth.ru/teletome](https://lightearth.ru/teletome)
+**Status:** coursework project (topic 20, Mobile Application Development, 2026), release 1.0.3 · project page [lightearth.ru/teletome](https://lightearth.ru/teletome)
 
 ![Teletome on desktop: group feed and the Info panel](docs/screenshots/app-desktop.png)
 
@@ -18,7 +18,7 @@ through.
 
 ## Features
 
-- Opens an export folder or a `.zip` archive. Several exports of one chat merge into one feed without duplicates, with a
+- Opens an export folder, a `.zip` or a `.7z` archive. Several exports of one chat merge into one feed without duplicates, with a
   marker at seams and gaps.
 - A Telegram-like feed: replies, forwards, reactions, pinned messages, polls, service messages, «This is me» (your
   messages on the right). The built-in player plays videos, round videos and voice messages; round videos and GIFs play
@@ -39,10 +39,10 @@ Ready-made files are in the [releases](https://github.com/EDeev/teletome/release
 Windows installer and an APK for Android 8+. Each has a SHA-256, all sums are in `SHA256SUMS`.
 
 ```sh
-sudo apt install ./teletome_1.0.2_amd64.deb    # Linux: the app in the menu and the teletome command
-teletome info <folder or .zip>                 # chat summary
+sudo apt install ./teletome_1.0.3_amd64.deb    # Linux: the app in the menu and the teletome command
+teletome info <folder, .zip or .7z>            # chat summary
 teletome search <folder> "text" --from Anna --since 2026-10-01
-teletome <folder or .zip>                      # open in the window
+teletome <folder, .zip or .7z>                 # open in the window
 ```
 
 Telegram Desktop makes the export: chat, ⋮, «Export chat history», JSON format. Without an export of your own, open the
@@ -74,10 +74,10 @@ it. The export is read as a stream, so a large chat opens without loading the wh
 
 | Project | Contents |
 | --- | --- |
-| `src/Teletome.Core` | Export parsing (folder and `.zip`), message model, merging exports, search, indexes, statistics |
+| `src/Teletome.Core` | Export parsing (folder, `.zip` and `.7z`), message model, merging exports, search, indexes, statistics |
 | `src/Teletome.App` | Shared Avalonia UI, launched by `Teletome.App.Desktop` and `Teletome.App.Android` |
 | `src/Teletome.Cli` | The `teletome` command |
-| `tests/Teletome.Tests` | 108 tests on xUnit v3 using synthetic exports |
+| `tests/Teletome.Tests` | 151 tests on xUnit v3 using synthetic exports; some drive the window with mouse and keyboard without a display |
 | `tools/make-sample` | Generator of synthetic exports: a group chat and a channel |
 | `tools/Teletome.Snap` | Headless Avalonia screenshots |
 | `notebooks/` | Jupyter notebook with `teletome` examples |

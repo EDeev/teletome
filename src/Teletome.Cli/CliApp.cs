@@ -27,7 +27,7 @@ public static partial class CliApp
         if (output is null && !Console.IsOutputRedirected) Format.Highlight = (SafeWriter.MarkOn, SafeWriter.MarkOff);
 
         var json = new Option<bool>("--json") { Description = "Вывод в JSON — для скриптов", Recursive = true };
-        Argument<string> PathArg() => new("путь") { Description = "Папка экспорта Telegram Desktop, папка с ней, result.json или архив .zip" };
+        Argument<string> PathArg() => new("путь") { Description = "Папка экспорта Telegram Desktop, папка с ней, result.json, архив .zip или .7z" };
 
         var openPath = new Argument<string?>("путь") { Description = "Открыть экспорт в окне Teletome", Arity = ArgumentArity.ZeroOrOne };
         var root = new RootCommand($"Teletome — навигатор по экспортированным чатам Telegram. Версия {Version}.\n" +
@@ -215,7 +215,15 @@ public static partial class CliApp
     static async Task<int> WithChat(IEnumerable<string> paths, TextWriter e, CancellationToken ct, Func<Chat, int> body)
     {
         Chat chat;
-        try { chat = await ChatLoader.LoadManyAsync(paths, ct); }
+        var loader = new ChatLoader();
+        string? unpacking = null;
+        loader.Unpacking += (_, u) =>
+        {
+            if (unpacking == u.Archive) return;
+            unpacking = u.Archive;
+            e.WriteLine($"Распаковываю «{u.Archive}» ({Format.Size(u.Total)}), это один раз…");
+        };
+        try { chat = await loader.LoadManyFromAsync(paths, ct); }
         catch (ExportException x) { e.WriteLine(x.Message); return BadExport; }
         catch (IOException x) { e.WriteLine($"Не удалось прочитать экспорт: {x.Message}"); return BadExport; }
         catch (UnauthorizedAccessException x) { e.WriteLine($"Нет доступа: {x.Message}"); return BadExport; }

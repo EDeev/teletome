@@ -5,6 +5,9 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="SharpCompress" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Teletome.Tests" />
   </ItemGroup>
 </Project>

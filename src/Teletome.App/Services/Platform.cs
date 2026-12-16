@@ -5,12 +5,36 @@ using Teletome.Core.Model;
 
 namespace Teletome.App.Services;
 
+/* Выбранный архив: путь на диске или, на телефоне, поток без пути. Открывается потом, в фоне: .7z распаковывается не сразу */
+public sealed record PickedArchive(string? Path, string Name, string Address, Func<Task<Stream>> Read)
+{
+    public async Task<IExportStorage> OpenAsync(IProgress<UnpackProgress> progress, CancellationToken ct)
+    {
+        if (Path is not null) return ChatLoader.OpenStorage(Path, progress, ct);
+        // Телефон: файл без пути на диске - копируем во временную папку, архиву нужен поток с перемоткой
+        var seven = ArchiveCache.IsArchive(Name);
+        var copy = new FileStream(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "teletome-" + Guid.NewGuid().ToString("N")), FileMode.CreateNew,
+            FileAccess.ReadWrite, FileShare.None, 1 << 16, FileOptions.DeleteOnClose);
+        try
+        {
+            await using (var src = await Read()) await src.CopyToAsync(copy, 1 << 17, ct);
+            copy.Position = 0;
+            var name = System.IO.Path.GetFileNameWithoutExtension(Name);
+            if (!seven) return new ZipStorage(copy, name, Address);
+            var unpacked = ArchiveCache.Default.Unpack(copy, name, null, progress, ct);
+            await copy.DisposeAsync();
+            return new UnpackedStorage(unpacked, null);
+        }
+        catch { await copy.DisposeAsync(); throw; }
+    }
+}
+
 /* То, что зависит от устройства: выбор папки или архива, открытие ссылок и файлов системой. Окно и телефон дают свою
    реализацию через TopLevel (StorageProvider, Launcher) — она одинакова, отличается только то, есть ли путь на диске */
 public interface IPlatform
 {
     Task<IReadOnlyList<IExportStorage>> PickFoldersAsync();
-    Task<IReadOnlyList<IExportStorage>> PickArchivesAsync();
+    Task<IReadOnlyList<PickedArchive>> PickArchivesAsync();
     Task OpenUrlAsync(string url);
 
     /* Открыть файл экспорта системой (видео, документ): с диска — как есть, из архива — через временную копию */
@@ -49,36 +73,29 @@ public sealed class TopLevelPlatform(Func<TopLevel?> topLevel) : IPlatform
         if (topLevel()?.StorageProvider is not { CanPickFolder: true } sp) return [];
         var picked = await sp.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Папка экспорта Telegram", AllowMultiple = true });
         var list = new List<IExportStorage>();
-        foreach (var f in picked)
+        try
         {
-            if (f.TryGetLocalPath() is { } local) list.Add(ChatLoader.OpenStorage(local));
-            else list.Add(await StorageFolderExport.OpenAsync(f));
+            foreach (var f in picked)
+            {
+                if (f.TryGetLocalPath() is { } local) list.Add(ChatLoader.OpenStorage(local));
+                else list.Add(await StorageFolderExport.OpenAsync(f));
+            }
+            return list;
         }
-        return list;
+        catch { foreach (var s in list) s.Dispose(); throw; }   // одна папка не подошла - остальные не держим открытыми
     }
 
-    public async Task<IReadOnlyList<IExportStorage>> PickArchivesAsync()
+    public async Task<IReadOnlyList<PickedArchive>> PickArchivesAsync()
     {
         if (topLevel()?.StorageProvider is not { CanOpen: true } sp) return [];
         var picked = await sp.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = "Архив экспорта Telegram",
             AllowMultiple = true,
-            FileTypeFilter = [new FilePickerFileType("Архив .zip") { Patterns = ["*.zip"], MimeTypes = ["application/zip"] }],
+            // Android выбирает по MIME, а .7z у разных файловых программ назван по-разному, бывает и просто «двоичный файл»
+            FileTypeFilter = [new FilePickerFileType("Архивы .zip и .7z") { Patterns = ["*.zip", "*.7z"], MimeTypes = ["application/zip", "application/x-7z-compressed", "application/octet-stream"] }],
         });
-        var list = new List<IExportStorage>();
-        foreach (var f in picked)
-        {
-            if (f.TryGetLocalPath() is { } local) { list.Add(ZipStorage.Open(local)); continue; }
-            // Телефон: файл без пути на диске — копируем во временную папку, ZipArchive нужен поток с перемоткой
-            var copy = Path.Combine(Path.GetTempPath(), "teletome-" + Guid.NewGuid().ToString("N") + ".zip");
-            await using (var src = await f.OpenReadAsync())
-            await using (var dst = File.Create(copy))
-                await src.CopyToAsync(dst);
-            list.Add(new ZipStorage(new FileStream(copy, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.DeleteOnClose),
-                Path.GetFileNameWithoutExtension(f.Name), f.Path.ToString()));
-        }
-        return list;
+        return picked.Select(f => new PickedArchive(f.TryGetLocalPath(), f.Name, f.Path.ToString(), f.OpenReadAsync)).ToList();
     }
 
     public async Task OpenUrlAsync(string url)

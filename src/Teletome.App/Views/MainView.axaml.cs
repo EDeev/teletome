@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using Teletome.App.Controls;
 using Teletome.App.ViewModels;
 
 namespace Teletome.App.Views;
@@ -97,12 +98,13 @@ public partial class MainView : UserControl
 
     bool Back(MainViewModel m)
     {
+        if (TouchSelection.Close()) return true;   // выделенный пальцем текст снимается первым
         if (CloseMenus()) return true;   // открытое меню ⋮ или меню сообщения — первым, а не чат под ним
         var chat = m.Current;
         var phone = IsPhone;
         // Раздел телефона («Медиа», «Участники», «Информация») закрывается раньше того, что осталось в ленте за ним:
         // иначе Escape молча сбросил бы скрытый поиск, а раздел остался бы на экране
-        var overlay = m.IsMenuOpen || m.MergeQuestion is not null || m.OpenQuestion is not null || m.IsHelpOpen || m.IsSettingsOpen
+        var overlay = m.IsMenuOpen || m.MergeQuestion is not null || m.OpenQuestion is not null || m.Unpacked is not null || m.IsLoading || m.IsHelpOpen || m.IsSettingsOpen
                       || chat is { Viewer: not null } or { Video: not null };
         if (!overlay && phone && chat is not null && m.PhoneTab is 1 or 2 or 4)
         {
@@ -207,7 +209,7 @@ public partial class MainView : UserControl
             case Key.OemPlus or Key.Add when ctrl: vm.SettingsPage.StepZoom(1); break;
             case Key.OemMinus or Key.Subtract when ctrl: vm.SettingsPage.StepZoom(-1); break;
             case Key.D0 or Key.NumPad0 when ctrl: vm.SettingsPage.StepZoom(0); break;
-            case Key.Escape: if (!vm.Escape()) return; break;
+            case Key.Escape: if (!TouchSelection.Close() && !vm.Escape()) return; break;
             case Key.O when ctrl && e.KeyModifiers.HasFlag(KeyModifiers.Shift): vm.OpenSessionCommand.Execute(null); break;
             case Key.O when ctrl: vm.OpenFolderCommand.Execute(null); break;
             case Key.S when ctrl: vm.SaveSessionCommand.Execute(null); break;
@@ -268,7 +270,7 @@ public static class Help
     /* Команды строками «команда — что делает»: выравнивание пробелами разъезжается, если в шрифте нет кириллицы нужной ширины */
     public static IReadOnlyList<HelpKey> Cli { get; } =
     [
-        new("открыть выгрузку в окне", "teletome <папка | архив.zip>"),
+        new("открыть выгрузку в окне", "teletome <папка | архив .zip или .7z>"),
         new("кратко о чате, статистика, участники", "teletome info | stats | members <папка>"),
         new("поиск с фильтрами", "teletome search <папка> \"текст\" --from Анна --since 2026-10-01 --type photo"),
         new("первый день месяца с сообщениями", "teletome day <папка> 2026-10"),

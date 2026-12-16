@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Teletome.App.Controls;
 using Teletome.App.ViewModels;
 
 namespace Teletome.App.Views;
@@ -21,6 +22,7 @@ public partial class ChatView : UserControl
     public ChatView()
     {
         InitializeComponent();
+        Feed.AddHandler(ContextRequestedEvent, BeforeMenu, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         Feed.TemplateApplied += (_, _) =>
         {
             if (Feed.Scroll is ScrollViewer sv) sv.ScrollChanged += (_, _) => TrackVisible();
@@ -33,11 +35,23 @@ public partial class ChatView : UserControl
         };
     }
 
-    /* «Копировать текст» из меню сообщения */
-    async void CopyText(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    // ---- меню сообщения ----
+
+    static MessageItem? Item(object? sender) => (sender as Control)?.DataContext as MessageItem;
+    void CopyText(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ClipText.Copy(this, Item(sender)?.VisibleText);
+    void CopySelected(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ClipText.Copy(this, Item(sender)?.SelectedText);
+    void CopyLink(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ClipText.Copy(this, Item(sender)?.PressedLink);
+    void CopyExtra(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ClipText.Copy(this, Item(sender)?.CopyExtra);
+
+    /* Перед открытием меню: выделен ли текст под указателем и не ссылка ли это - от этого зависят пункты меню */
+    void BeforeMenu(object? sender, ContextRequestedEventArgs e)
     {
-        if ((sender as Control)?.DataContext is MessageItem m && TopLevel.GetTopLevel(this)?.Clipboard is { } cb)
-            await cb.SetTextAsync(m.Message.Text.Plain);
+        var text = (e.Source as Visual)?.FindAncestorOfType<RichText>(includeSelf: true);
+        // Вложения внутри пузыря (фото, файл, опрос) имеют свои данные, поэтому сообщение ищется выше по дереву
+        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>(includeSelf: true) is not { DataContext: MessageItem item } row) return;
+        item.VisibleText = row.GetVisualDescendants().OfType<RichText>().FirstOrDefault()?.VisibleText;
+        (item.SelectedText, item.PressedLink) = text is not null && e.TryGetPosition(text, out var p) ? text.At(p) : (null, null);
+        if (text is not null) text.KeepSelection = item.SelectedText is not null;
     }
 
     /* Пункт меню ⋮ на телефоне: что выбрали (Tag пункта) — выполняет оболочка */

@@ -12,3 +12,6 @@ ChatExport_*/
 примеры-чатов/
 
 __pycache__/
+
+# Образцы для тестов распаковки
+!tests/Teletome.Tests/Data/archives/*.7z

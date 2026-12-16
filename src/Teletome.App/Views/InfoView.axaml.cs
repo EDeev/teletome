@@ -7,7 +7,31 @@ public partial class InfoView : UserControl
     public InfoView()
     {
         InitializeComponent();
+        DataContextChanged += (_, _) => Watch((DataContext as ViewModels.ChatViewModel)?.Info);
     }
+
+    ViewModels.InfoViewModel? info;
+
+    /* Раздел открывается с начала, а не с того места, докуда пролистали обзор или прошлый раздел */
+    void Watch(ViewModels.InfoViewModel? next)
+    {
+        if (info is not null) info.PropertyChanged -= OnInfo;
+        info = next;
+        if (info is not null) info.PropertyChanged += OnInfo;
+    }
+
+    void OnInfo(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ViewModels.InfoViewModel.Tab)) Body.Offset = default;
+    }
+
+    /* «Копировать ссылку», «Копировать имя файла» в меню строки раздела */
+    void CopyTile(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Controls.ClipText.Copy(this, (sender as Control)?.DataContext switch
+    {
+        ViewModels.LinkTile l => l.Url,
+        ViewModels.RowTile r => r.Title,
+        _ => null,
+    });
 
     /* «Скрыть» ведёт оболочка: на широком окне панель прячется, на телефоне — возврат к ленте */
     public Button Close => CloseButton;

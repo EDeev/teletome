@@ -10,9 +10,15 @@ namespace Teletome.App.Controls;
 
 /* Текст сообщения с разметкой Telegram: жирный, курсив, код, ссылки, упоминания, спойлеры, цитаты; подсветка найденного.
    Ссылки открываются щелчком (место щелчка → фрагмент текста). Meta — невидимый хвост длиной со строку времени: время
-   рисуется поверх в правом нижнем углу пузыря и не наезжает на последнюю строку (как в Telegram) */
-public sealed class RichText : TextBlock
+   рисуется поверх в правом нижнем углу пузыря и не наезжает на последнюю строку (как в Telegram). Текст выделяется мышью;
+   закрытый скрытый текст и хвост под время в буфер обмена не попадают */
+public sealed class RichText : SelText
 {
+    protected override Type StyleKeyOverride => typeof(RichText);
+
+    /* Меню у текста своё, общее с пузырём (ChatView): «Закладка», «Копировать выделенное»… */
+    protected override Avalonia.Controls.Primitives.FlyoutBase? BuildMenu() => null;
+
     public static readonly StyledProperty<IReadOnlyList<TextSpan>?> SpansProperty =
         AvaloniaProperty.Register<RichText, IReadOnlyList<TextSpan>?>(nameof(Spans));
     public static readonly StyledProperty<IReadOnlyList<(int Start, int Length)>?> HighlightsProperty =
@@ -32,7 +38,7 @@ public sealed class RichText : TextBlock
 
     static RichText()
     {
-        SpansProperty.Changed.AddClassHandler<RichText>((t, _) => t.Rebuild());
+        SpansProperty.Changed.AddClassHandler<RichText>((t, _) => { t.revealed.Clear(); t.ClearSelection(); t.Rebuild(); });
         HighlightsProperty.Changed.AddClassHandler<RichText>((t, _) => t.Rebuild());
         CurrentHitProperty.Changed.AddClassHandler<RichText>((t, _) => t.Rebuild());
         MetaProperty.Changed.AddClassHandler<RichText>((t, _) => t.Rebuild());
@@ -55,6 +61,7 @@ public sealed class RichText : TextBlock
     static event Action? Ticked;
     static int step;
     bool shimmering;
+    static readonly Cursor Hand = new(StandardCursorType.Hand), Beam = new(StandardCursorType.Ibeam);
 
     static RichText Init() { tick.Tick += (_, _) => { step++; shift.X = step % 5; shift.Y = step * 2 % 7; Ticked?.Invoke(); }; return null!; }
     static readonly RichText _init = Init();
@@ -106,6 +113,7 @@ public sealed class RichText : TextBlock
         var marks = Highlights ?? [];
         var pos = 0;
         var spans = Spans ?? [];
+        length = spans.Sum(s => s.Text.Length);
         for (var si = 0; si < spans.Count; si++)
         {
             var s = spans[si];
@@ -141,6 +149,83 @@ public sealed class RichText : TextBlock
 
     bool hidden;
 
+    // ---- выделение ----
+
+    /* Длина самого текста, без хвоста под время */
+    int length;
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        // Хвост под время невидим: выделение до конца не должно красить пустое место
+        if (change.Property == SelectionStartProperty && SelectionStart > length) SetCurrentValue(SelectionStartProperty, length);
+        else if (change.Property == SelectionEndProperty && SelectionEnd > length) SetCurrentValue(SelectionEndProperty, length);
+    }
+
+    bool IsHidden(int index) => map[index].Span.Kind == SpanKind.Spoiler && !revealed.Contains(index) && !ShowSpoilers;
+
+    internal override string ShownText => string.Concat((Spans ?? []).Select(s => s.Text));
+
+    /* Меню пузыря, в котором стоит текст: закладка, ответ, ссылка */
+    internal override Action? MoreMenu
+    {
+        get
+        {
+            if (this.GetVisualAncestors().OfType<Control>().FirstOrDefault(c => c.ContextMenu is not null) is not { } owner) return null;
+            var (selected, visible) = (TextToCopy(), VisibleText);   // к открытию меню выделение уже снято
+            return () =>
+            {
+                // Запрос без места, как с клавиатуры: меню встанет у сообщения. Обычный Open ставит его к указателю, а пальца на
+                // экране уже нет, и на телефоне меню не появлялось
+                owner.RaiseEvent(new ContextRequestedEventArgs());
+                if (DataContext is ViewModels.MessageItem m) (m.SelectedText, m.VisibleText) = (selected.Length > 0 ? selected : null, visible);
+            };
+        }
+    }
+
+    protected override string AllText() => Slice(0, length);
+    protected override string TextToCopy() => Slice(Math.Min(SelectionStart, SelectionEnd), Math.Max(SelectionStart, SelectionEnd));
+
+    string Slice(int from, int to)
+    {
+        var text = new System.Text.StringBuilder();
+        for (var i = 0; i < map.Count; i++)
+        {
+            var (start, end, span) = map[i];
+            var (a, b) = (Math.Max(from, start), Math.Min(to, end));
+            if (a >= b) continue;
+            text.Append(IsHidden(i) ? "[скрытый текст]" : span.Text[(a - start)..(b - start)]);
+        }
+        return text.ToString();
+    }
+
+    /* Весь текст так, как его видно: закрытый скрытый текст заменён пометкой. Его берёт «Копировать текст» */
+    public string VisibleText => AllText();
+
+    /* Для меню сообщения: что выделено под указателем и на какую ссылку нажали */
+    public (string? Selected, string? Link) At(Point position)
+    {
+        var hit = TextLayout.HitTestPoint(position - new Point(Padding.Left, Padding.Top));
+        var (from, to) = (Math.Min(SelectionStart, SelectionEnd), Math.Max(SelectionStart, SelectionEnd));
+        var selected = from < to && hit.TextPosition >= from && hit.TextPosition <= to ? TextToCopy() : null;
+        return (selected, hit.IsInside && SpanAt(hit.TextPosition) is var i and >= 0 && !IsHidden(i) ? map[i].Span.Target : null);
+    }
+
+    int SpanAt(int position) => map.FindIndex(m => position >= m.Start && position < m.End);
+
+    /* Открывается меню сообщения: фокус уходит в него, а выделение остаётся видимым */
+    public bool KeepSelection { get; set; }
+
+    protected override void OnLostFocus(FocusChangedEventArgs e)
+    {
+        var (start, end) = (SelectionStart, SelectionEnd);
+        base.OnLostFocus(e);
+        if (!KeepSelection) return;
+        KeepSelection = false;
+        SetCurrentValue(SelectionStartProperty, start);
+        SetCurrentValue(SelectionEndProperty, end);
+    }
+
     bool IsAttachedToVisualTree() => TopLevel.GetTopLevel(this) is not null;
 
     void Style(Run run, TextSpan s, int index, IBrush accent, IBrush code, IBrush muted)
@@ -175,17 +260,12 @@ public sealed class RichText : TextBlock
         base.OnPointerReleased(e);
         if (e.InitialPressMouseButton != MouseButton.Left) return;
         var p = e.GetPosition(this) - new Point(Padding.Left, Padding.Top);
+        if (SelectionStart != SelectionEnd) return;   // выделяли текст, а не нажимали на ссылку
         var hit = TextLayout.HitTestPoint(p);
-        if (!hit.IsInside) return;
-        var at = hit.TextPosition;
-        for (var i = 0; i < map.Count; i++)
-        {
-            var (start, end, span) = map[i];
-            if (at < start || at >= end) continue;
-            if (span.Kind == SpanKind.Spoiler && revealed.Add(i)) { Rebuild(); e.Handled = true; return; }
-            if (span.Target is { } url && LinkCommand?.CanExecute(url) == true) { LinkCommand.Execute(url); e.Handled = true; }
-            return;
-        }
+        if (!hit.IsInside || SpanAt(hit.TextPosition) is not (var i and >= 0)) return;
+        var span = map[i].Span;
+        if (span.Kind == SpanKind.Spoiler && revealed.Add(i)) { Rebuild(); e.Handled = true; return; }
+        if (span.Target is { } url && LinkCommand?.CanExecute(url) == true) { LinkCommand.Execute(url); e.Handled = true; }
     }
 
     protected override void OnPointerMoved(PointerEventArgs e)
@@ -194,6 +274,6 @@ public sealed class RichText : TextBlock
         var p = e.GetPosition(this) - new Point(Padding.Left, Padding.Top);
         var hit = TextLayout.HitTestPoint(p);
         var link = hit.IsInside && map.Any(m => hit.TextPosition >= m.Start && hit.TextPosition < m.End && (m.Span.Target is not null || m.Span.Kind == SpanKind.Spoiler));
-        Cursor = link ? new Cursor(StandardCursorType.Hand) : Cursor.Default;
+        Cursor = link ? Hand : Beam;
     }
 }

@@ -4,11 +4,13 @@ using Teletome.Core.Model;
 
 namespace Teletome.App.Services;
 
-/* Картинки ленты: уменьшенные копии, декодируются в фоне и держатся в небольшом кеше (последние 300). Большие каналы —
+/* Картинки ленты: уменьшенные копии, декодируются в фоне, недавние держатся в кеше (200 МБ, на телефоне 80). Большие каналы —
    тысячи фото, все в памяти не поместятся; лента виртуализирована и просит только видимые */
 public sealed class ImageCache
 {
-    const int Capacity = 300;
+    static readonly long Capacity = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS() ? 80L << 20 : 200L << 20;
+    long held;
+    static long Weight(Bitmap b) => 4L * b.PixelSize.Width * b.PixelSize.Height;
     readonly Dictionary<string, LinkedListNode<(string Key, Bitmap Bitmap)>> map = new();
     readonly LinkedList<(string Key, Bitmap Bitmap)> order = new();
     readonly object gate = new();
@@ -53,9 +55,11 @@ public sealed class ImageCache
             {
                 if (map.TryGetValue(key, out var raced)) return raced.Value.Bitmap;
                 map[key] = order.AddFirst((key, bitmap));
-                while (order.Count > Capacity)
+                held += Weight(bitmap);
+                while (held > Capacity && order.Count > 1)
                 {
                     var last = order.Last!;
+                    held -= Weight(last.Value.Bitmap);
                     order.RemoveLast();
                     map.Remove(last.Value.Key);
                 }

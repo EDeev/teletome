@@ -412,7 +412,7 @@ public sealed partial class ChatViewModel : ViewModelBase, IDisposable
                 }).ToList(),
                 Media = media,
                 BubbleMaxWidth = media is PictureVm { IsSticker: false, IsRound: false } pic ? pic.DisplayWidth : Chat.IsChannel ? ChannelWidth : 480,
-                BubbleWidth = Chat.IsChannel && media is not PictureVm { IsSticker: true } and not PictureVm { IsRound: true } ? ChannelWidth : double.NaN,
+                FillWidth = Chat.IsChannel && media is not PictureVm { IsSticker: true } and not PictureVm { IsRound: true },
             };
         }
     }
@@ -424,7 +424,8 @@ public sealed partial class ChatViewModel : ViewModelBase, IDisposable
         return s.Length > 120 ? s[..119] + "…" : s;
     }
 
-    /* Посты канала — ровной колонкой одной ширины (решение владельца 03.12), как у каналов в Telegram */
+    /* Посты канала — ровной колонкой одной ширины (решение владельца 03.12), как у каналов в Telegram. Это наибольшая ширина:
+       на телефоне колонка уже, по экрану */
     const double ChannelWidth = 500;
 
     MediaVm? MediaFor(Message m)

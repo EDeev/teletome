@@ -142,25 +142,29 @@ public sealed class Waveform : Control
     public IReadOnlyList<double>? Values { get => GetValue(ValuesProperty); set => SetValue(ValuesProperty, value); }
     public IBrush? Fill { get => GetValue(FillProperty); set => SetValue(FillProperty, value); }
 
-    protected override Size MeasureOverride(Size availableSize) => new((Values?.Count ?? 0) * 5, 26);
+    /* Столбик и промежуток - 5 точек; на узком экране волна сжимается */
+    protected override Size MeasureOverride(Size availableSize) => new(Math.Min((Values?.Count ?? 0) * 5, availableSize.Width), 26);
 
     public override void Render(DrawingContext ctx)
     {
         if (Values is not { } v || Fill is null) return;
         var played = (int)Math.Round(Progress * v.Count);
+        var step = Math.Min(5, Bounds.Width / Math.Max(1, v.Count));
         for (var i = 0; i < v.Count; i++)
         {
             var h = Math.Max(3, v[i] * Bounds.Height);
             using (ctx.PushOpacity(i < played ? 1 : 0.45))
-                ctx.DrawRectangle(Fill, null, new Rect(i * 5, (Bounds.Height - h) / 2, 3, h), 1.5, 1.5);
+                ctx.DrawRectangle(Fill, null, new Rect(i * step, (Bounds.Height - h) / 2, step * 0.6, h), 1.5, 1.5);
         }
     }
 }
 
-/* Картинка грузится, когда её строка ленты появилась на экране (лента виртуализирована) */
+/* Картинка грузится, когда её строка появилась на экране (лента и разделы медиа виртуализированы), и отпускается, когда
+   строка ушла: иначе в памяти остались бы все фото, которые пролистали. Недавние держит ImageCache - назад листается сразу */
 public interface ILazyLoad
 {
     void EnsureLoaded();
+    void Release();
 }
 
 public static class Lazy
@@ -172,10 +176,22 @@ public static class Lazy
         LoadProperty.Changed.AddClassHandler<Control>((c, e) =>
         {
             if (e.NewValue is not true) return;
-            c.AttachedToVisualTree += (_, _) => (c.DataContext as ILazyLoad)?.EnsureLoaded();
-            c.DataContextChanged += (_, _) => { if (c.IsAttachedToVisualTree()) (c.DataContext as ILazyLoad)?.EnsureLoaded(); };
+            ILazyLoad? shown = null;
+            void Show(ILazyLoad? next)
+            {
+                if (ReferenceEquals(shown, next)) return;
+                shown?.Release();
+                shown = next;
+                next?.EnsureLoaded();
+            }
+            c.AttachedToVisualTree += (_, _) => Show(c.DataContext as ILazyLoad);
+            c.DetachedFromVisualTree += (_, _) => Show(null);
+            c.DataContextChanged += (_, _) => { if (c.IsAttachedToVisualTree()) Show(c.DataContext as ILazyLoad); };
         });
     }
+
+    /* Номера загрузок картинок; только из потока окна */
+    internal static int Counter;
 
     public static void SetLoad(Control c, bool v) => c.SetValue(LoadProperty, v);
     public static bool GetLoad(Control c) => c.GetValue(LoadProperty);

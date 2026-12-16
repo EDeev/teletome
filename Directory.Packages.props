@@ -23,6 +23,8 @@
     <PackageVersion Include="VideoLAN.LibVLC.Android" Version="3.6.5" />
 
     <!-- Командная строка teletome -->
+    <!-- Архивы .7z (чтение). Именно линия 0.50: у выпуска 1.0.0 старый код, сплошной архив он читает заново для каждого файла -->
+    <PackageVersion Include="SharpCompress" Version="0.50.12" />
     <PackageVersion Include="System.CommandLine" Version="2.0.14" />
 
     <!-- Тесты -->

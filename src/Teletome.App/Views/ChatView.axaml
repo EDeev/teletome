@@ -145,7 +145,7 @@
             <Border Classes="pill" Classes.hole="{Binding IsHole}" Classes.seam="{Binding !IsHole}" MaxWidth="560"><TextBlock Text="{Binding Text}" /></Border>
           </DataTemplate>
           <DataTemplate DataType="vm:ServiceItem">
-            <Border Classes="pill" Classes.target="{Binding IsTarget}" MaxWidth="520"><TextBlock Text="{Binding Text}" /></Border>
+            <Border Classes="pill" Classes.target="{Binding IsTarget}" MaxWidth="520"><c:SelText Text="{Binding Text}" /></Border>
           </DataTemplate>
           <DataTemplate DataType="vm:MessageItem">
             <Grid ColumnDefinitions="Auto,*" HorizontalAlignment="Stretch" Margin="{Binding GroupStart, Converter={x:Static app:Conv.GroupMargin}}">
@@ -157,14 +157,18 @@
               </Panel>
               <Border Grid.Column="1" Classes="bubble" Classes.out="{Binding IsOut}" Classes.marked="{Binding IsBookmarked}" Classes.tail="{Binding Tail}" Classes.target="{Binding IsTarget}"
                       Classes.bare="{Binding Media, Converter={x:Static app:Conv.IsBareMedia}}"
-                      HorizontalAlignment="{Binding IsOut, Converter={x:Static app:Conv.OutAlign}}" MaxWidth="{Binding BubbleMaxWidth}" Width="{Binding BubbleWidth}">
+                      HorizontalAlignment="{Binding IsOut, Converter={x:Static app:Conv.OutAlign}}" MaxWidth="{Binding BubbleMaxWidth}">
                 <Border.ContextMenu>
                   <ContextMenu>
-                    <MenuItem Header="Закладка" Command="{Binding Owner.ToggleBookmarkCommand}" CommandParameter="{Binding}" InputGesture="Ctrl+D" />
-                    <MenuItem Header="Копировать текст" Click="CopyText" />
+                    <MenuItem Header="Закладка" Command="{Binding Owner.ToggleBookmarkCommand}" CommandParameter="{Binding}" InputGesture="{Binding KeyD}" />
+                    <MenuItem Header="Копировать выделенное" Click="CopySelected" InputGesture="{Binding KeyC}" IsVisible="{Binding SelectedText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <MenuItem Header="Копировать ссылку" Click="CopyLink" IsVisible="{Binding PressedLink, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <MenuItem Header="Копировать текст" Click="CopyText" IsVisible="{Binding HasText}" />
+                    <MenuItem Header="{Binding CopyExtraTitle}" Click="CopyExtra" IsVisible="{Binding CopyExtra, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <MenuItem Header="Перейти к ответу" Command="{Binding Owner.OpenReplyCommand}" CommandParameter="{Binding Reply}" IsVisible="{Binding Reply, Converter={x:Static ObjectConverters.IsNotNull}}" />
                   </ContextMenu>
                 </Border.ContextMenu>
+                <c:FillWidth IsOn="{Binding FillWidth}">
                 <StackPanel>
                   <TextBlock Margin="10,6,10,0" Text="{Binding AuthorName}" FontWeight="SemiBold" IsVisible="{Binding ShowName}"
                              c:Paint.NameColor="{Binding NameColor}" TextTrimming="CharacterEllipsis" />
@@ -177,7 +181,7 @@
                     <!-- Контекст цитаты - сам ответ: у сообщений без ответа он null, и привязки молчат, а не пишут в журнал ошибку на каждую строку -->
                     <Border Classes="quote" DataContext="{Binding Reply}" c:Paint.AccentColor="{Binding Color, FallbackValue=5}">
                       <StackPanel>
-                        <TextBlock Text="{Binding Author}" FontWeight="SemiBold" FontSize="13.5" c:Paint.NameColor="{Binding Color, FallbackValue=5}" />
+                        <TextBlock Text="{Binding Author}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" c:Paint.NameColor="{Binding Color, FallbackValue=5}" />
                         <TextBlock Text="{Binding Text}" FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="400" HorizontalAlignment="Left" />
                       </StackPanel>
                     </Border>
@@ -226,6 +230,7 @@
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </StackPanel>
+                </c:FillWidth>
               </Border>
             </Grid>
           </DataTemplate>
@@ -234,7 +239,7 @@
           <DataTemplate DataType="vm:PictureVm">
             <Button Classes="bare" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenMediaCommand}"
                     CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
-              <Panel Width="{Binding DisplayWidth}" Height="{Binding DisplayHeight}" HorizontalAlignment="Left" c:Lazy.Load="True">
+              <c:FitBox BoxWidth="{Binding DisplayWidth}" BoxHeight="{Binding DisplayHeight}" HorizontalAlignment="Left" c:Lazy.Load="True">
                 <Border Background="{DynamicResource Bg2}" CornerRadius="{Binding IsRound, Converter={x:Static app:Conv.RoundCorner}}" ClipToBounds="True"
                         IsVisible="{Binding IsSticker, Converter={x:Static BoolConverters.Not}}">
                   <Panel>
@@ -257,20 +262,20 @@
                         IsVisible="{Binding Badge, Converter={x:Static ObjectConverters.IsNotNull}}">
                   <TextBlock Text="{Binding Badge}" Foreground="White" FontSize="12" />
                 </Border>
-              </Panel>
+              </c:FitBox>
             </Button>
           </DataTemplate>
           <DataTemplate DataType="vm:AudioVm">
             <Button Classes="bare" Margin="10,8,10,2" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenMediaCommand}"
                     CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
-              <Grid ColumnDefinitions="Auto,*" MinWidth="250">
+              <c:FillWidth Least="250"><Grid ColumnDefinitions="Auto,*">
                 <Border Classes="circle" Classes.missing="{Binding IsMissing}">
                   <c:Icon Data="{Binding IsPlaying, Converter={x:Static app:Conv.PlayPause}}" Filled="True" Width="20" Height="20" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="2">
                   <c:Waveform Values="{Binding Wave}" Progress="{Binding Progress}" Fill="{DynamicResource Accent}" IsVisible="{Binding IsVoice}" HorizontalAlignment="Left" />
                   <TextBlock Text="{Binding Title}" FontWeight="SemiBold" IsVisible="{Binding IsVoice, Converter={x:Static BoolConverters.Not}}" TextTrimming="CharacterEllipsis" />
-                  <StackPanel Orientation="Horizontal" Spacing="8">
+                  <WrapPanel ItemSpacing="8">
                     <TextBlock Classes="meta" FontSize="12.5" TextWrapping="Wrap" VerticalAlignment="Center">
                       <Run Text="{Binding Line}" />
                     </TextBlock>
@@ -278,47 +283,50 @@
                     <Button Classes="speed" IsVisible="{Binding IsVoice}" ToolTip.Tip="Скорость воспроизведения"
                             Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.CycleSpeedCommand}"
                             Content="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.Player.Rate, Converter={x:Static app:Conv.Speed}}" />
-                  </StackPanel>
+                  </WrapPanel>
                 </StackPanel>
-              </Grid>
+              </Grid></c:FillWidth>
             </Button>
           </DataTemplate>
           <DataTemplate DataType="vm:FileVm">
             <Button Classes="bare" Margin="10,8,10,2" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenMediaCommand}"
                     CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
-              <Grid ColumnDefinitions="Auto,*" MinWidth="250">
+              <c:FillWidth Least="250"><Grid ColumnDefinitions="Auto,*">
                 <Border Classes="circle" Classes.missing="{Binding IsMissing}"><c:Icon Data="{StaticResource IcFile}" /></Border>
                 <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                   <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
-                  <TextBlock Classes="meta" FontSize="13" Text="{Binding Info}" TextWrapping="Wrap" />
+                  <TextBlock Classes="meta" FontSize="13" Text="{Binding Info}" TextWrapping="Wrap" IsVisible="{Binding !IsMissing}" />
+                  <TextBlock FontSize="13" Text="{Binding Info}" TextWrapping="Wrap" Foreground="{DynamicResource Warn}" IsVisible="{Binding IsMissing}" />
                 </StackPanel>
-              </Grid>
+              </Grid></c:FillWidth>
             </Button>
           </DataTemplate>
           <DataTemplate DataType="vm:PollVm">
-            <StackPanel Margin="10,8,10,4" MinWidth="280">
-              <TextBlock Text="{Binding Poll.Question}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
-              <TextBlock Classes="meta" FontSize="13" Text="{Binding Status}" />
+            <c:FillWidth Least="280" Margin="10,8,10,4"><StackPanel>
+              <c:SelText Text="{Binding Poll.Question}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
+              <TextBlock Classes="meta" FontSize="13" Text="{Binding Status}" TextWrapping="Wrap" />
               <ItemsControl ItemsSource="{Binding Rows}" Margin="0,4,0,0">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <StackPanel Margin="0,8,0,0">
                       <Grid ColumnDefinitions="Auto,*,Auto">
                         <TextBlock Text="{Binding Percent}" FontWeight="SemiBold" Width="44" IsVisible="{Binding HasResults}" />
-                        <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
+                        <c:SelText Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
                         <TextBlock Grid.Column="2" Text="✓" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,0,0,0" IsVisible="{Binding Chosen}" />
                       </Grid>
-                      <Border Height="4" CornerRadius="2" Background="{DynamicResource Accent}" Width="{Binding BarWidth}" HorizontalAlignment="Left" Margin="44,4,0,0" IsVisible="{Binding HasResults}" />
+                      <c:FillWidth IsOn="True" MaxWidth="220" HorizontalAlignment="Left" Margin="44,4,0,0" IsVisible="{Binding HasResults}">
+                        <c:Meter Height="4" Value="{Binding BarShare}" Fill="{DynamicResource Accent}" Track="Transparent" />
+                      </c:FillWidth>
                     </StackPanel>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-            </StackPanel>
+            </StackPanel></c:FillWidth>
           </DataTemplate>
           <DataTemplate DataType="vm:LocationVm">
             <Button Classes="bare" Command="{Binding $parent[ListBoxItem].((vm:MessageItem)DataContext).Owner.OpenLocationCommand}"
                     CommandParameter="{Binding $parent[ListBoxItem].DataContext}" Cursor="Hand">
-              <StackPanel Width="300">
+              <c:FillWidth IsOn="True" MaxWidth="300" HorizontalAlignment="Left"><StackPanel>
                 <Panel Height="140" Background="#E8E3D7">
                   <c:Icon Data="{StaticResource IcPin}" Width="40" Height="40" Foreground="#E5393F" StrokeThickness="2.4" />
                 </Panel>
@@ -326,17 +334,17 @@
                   <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
                   <TextBlock Classes="muted" Text="{Binding Address}" TextWrapping="Wrap" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 </StackPanel>
-              </StackPanel>
+              </StackPanel></c:FillWidth>
             </Button>
           </DataTemplate>
           <DataTemplate DataType="vm:ContactVm">
-            <Grid ColumnDefinitions="Auto,*" Margin="10,8,10,2" MinWidth="240">
+            <c:FillWidth Least="240" Margin="10,8,10,2"><Grid ColumnDefinitions="Auto,*">
               <Border Classes="ava" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
               <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
-                <TextBlock Classes="muted" Text="{Binding Phone}" />
+                <c:SelText Text="{Binding Name}" FontWeight="SemiBold" />
+                <c:SelText Classes="muted" Text="{Binding Phone}" />
               </StackPanel>
-            </Grid>
+            </Grid></c:FillWidth>
           </DataTemplate>
         </ListBox.DataTemplates>
       </ListBox>
@@ -414,10 +422,10 @@
         </DockPanel>
       </Border>
       <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="20,0,20,16" Classes="pill" MaxWidth="560" IsVisible="{Binding PlayerProblem, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <TextBlock Text="{Binding PlayerProblem}" />
+        <c:SelText Text="{Binding PlayerProblem}" />
       </Border>
       <Border VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,10" Classes="pill" IsVisible="{Binding Search.Error, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <TextBlock Text="{Binding Search.Error}" />
+        <c:SelText Text="{Binding Search.Error}" />
       </Border>
 
       <!-- перейти к дате -->
@@ -503,7 +511,7 @@
           <TextBlock Text="{Binding Video.Player.Error}" Foreground="#FFB4A0" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20" TextWrapping="Wrap" />
         </Panel>
       </Button>
-      <TextBlock Grid.Row="2" Text="{Binding Video.Caption}" Foreground="White" FontSize="15" Margin="20,6" TextWrapping="Wrap" HorizontalAlignment="Center"
+      <c:SelText Grid.Row="2" Text="{Binding Video.Caption}" Foreground="White" FontSize="15" Margin="20,6" TextWrapping="Wrap" HorizontalAlignment="Center"
                  IsVisible="{Binding Video.HasCaption, FallbackValue=False}" />
       <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="16,8,16,18" DataContext="{Binding Video}">
         <Button Classes="icon" Command="{Binding ToggleCommand}"><c:Icon Data="{Binding Player.IsPlaying, Converter={x:Static app:Conv.PlayPause}}" Filled="True" Foreground="White" /></Button>
@@ -530,7 +538,7 @@
         <TextBlock Grid.Column="1" Text="Фото не выгружено при экспорте" Foreground="#AAAAAA" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsMissing}" />
         <Button Grid.Column="2" Classes="icon" Margin="10" Command="{Binding NextCommand}"><c:Icon Data="{StaticResource IcRight}" Foreground="White" Width="28" Height="28" /></Button>
       </Grid>
-      <TextBlock Grid.Row="2" Text="{Binding Viewer.Caption}" Foreground="White" FontSize="15" Margin="20,10,20,20" TextWrapping="Wrap" HorizontalAlignment="Center"
+      <c:SelText Grid.Row="2" Text="{Binding Viewer.Caption}" Foreground="White" FontSize="15" Margin="20,10,20,20" TextWrapping="Wrap" HorizontalAlignment="Center"
                  IsVisible="{Binding Viewer.HasCaption, FallbackValue=False}" />
     </Grid>
   </Grid>

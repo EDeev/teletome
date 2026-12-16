@@ -77,7 +77,7 @@ public partial class App : Application
     static async Task OpenAtStartAsync(MainViewModel main)
     {
         if (StartPaths.Count > 0) await main.OpenPathsAsync(StartPaths);
-        else if (main.Settings.OpenLast && main.Settings.Recent.FirstOrDefault() is { } last && last.Paths.All(p => File.Exists(p) || Directory.Exists(p)))
+        else if (main.Settings.OpenLast && main.Settings.Recent.FirstOrDefault() is { } last && last.Paths.All(Teletome.Core.ChatLoader.CanOpen))
             await main.OpenPathsAsync(last.Paths, last.AnchorMessageId);
     }
 
