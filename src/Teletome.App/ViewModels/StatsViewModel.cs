@@ -140,6 +140,10 @@ public sealed partial class StatsViewModel : ViewModelBase
     bool Ready => Stats is not null;
     static string N(int n) => n.ToString("N0", Ru);
     static string D(DateOnly d) => d.ToString(d.Year == DateTime.Now.Year ? "d MMMM" : "d MMMM yyyy", Ru);
+    /* Чат шёл несколько лет: у дат пишется год, иначе "566 дней подряд: 16 дек. - 3 июл." не понять */
+    bool ManyYears => chat.Chat.First?.Year != chat.Chat.Last?.Year;
+    string Days(DateTime a, DateTime b) => Dates.Range(a, b, shortMonth: true, lastYear: ManyYears);
+
     static string Span(TimeSpan t) => t.TotalMinutes < 60 ? $"{t.TotalMinutes:0} мин" : t.TotalHours < 48 ? $"{t.TotalHours:0.#} ч".Replace('.', ',') : $"{(int)t.TotalDays} д {t.Hours} ч";
 
     /* Под заголовком — только название чата: период теперь в строке над карточками */
@@ -187,8 +191,8 @@ public sealed partial class StatsViewModel : ViewModelBase
                 new(N(S.Total), IsChannel ? "постов" : "сообщений", S.ServiceCount > 0 ? $"+ {N(S.ServiceCount)} служебных" : $"с {S.First:d MMM yyyy}", Delta(S.Total, Previous?.Total)),
                 new($"{N(S.ActiveDays)} / {N(S.PeriodDays)}", "дней с сообщениями", $"в среднем {S.AveragePerActiveDay:0.#} в день", Delta(S.ActiveDays, Previous?.ActiveDays)),
             };
-            if (S.LongestStreak is { } st) list.Add(new($"{Plural.Of(st.Days, "день", "дня", "дней")}", "самая длинная серия", $"подряд: {st.From:d MMM} — {st.To:d MMM}"));
-            if (S.LongestPauses.FirstOrDefault() is { } p) list.Add(new(Span(p.End - p.Start), "самая долгая тишина", $"{p.Start:d MMM} — {p.End:d MMM}"));
+            if (S.LongestStreak is { } st) list.Add(new($"{Plural.Of(st.Days, "день", "дня", "дней")}", "самая длинная серия", $"подряд: {Days(st.From.ToDateTime(default), st.To.ToDateTime(default))}"));
+            if (S.LongestPauses.FirstOrDefault() is { } p) list.Add(new(Span(p.End - p.Start), "самая долгая тишина", Days(p.Start, p.End)));
             if (IsChannel) list.Add(new(N(S.ReactionsTotal), "реакций", S.ReactionsByEmoji.Take(2).Select(e => $"{e.Name} {N(e.Count)}").DefaultIfEmpty("").Aggregate((a, b) => a + " · " + b), Delta(S.ReactionsTotal, Previous?.ReactionsTotal)));
             else if (S.MedianReply is { } mr) list.Add(new(Span(mr), "медиана ответа", $"по {Plural.Of(S.RepliesToOthers, "ответу", "ответам", "ответам")}"));
             return list;
@@ -311,9 +315,9 @@ public sealed partial class StatsViewModel : ViewModelBase
     // ---- дни, паузы, длина ----
 
     /* Рекордные дни и паузы с полосками: доля от самого большого */
-    public IReadOnlyList<TextRow> TopDays => !Ready ? [] : S.TopDays.Take(3).Select(d => new TextRow(d.Day.ToString("d MMMM, ddd", Ru), N(d.Count), d.Day,
+    public IReadOnlyList<TextRow> TopDays => !Ready ? [] : S.TopDays.Take(3).Select(d => new TextRow(Dates.Day(d.Day.ToDateTime(default), shortMonth: ManyYears, year: ManyYears) + d.Day.ToString(", ddd", Ru), N(d.Count), d.Day,
         (double)d.Count / Math.Max(1, S.TopDays[0].Count))).ToList();
-    public IReadOnlyList<TextRow> Pauses => !Ready ? [] : S.LongestPauses.Select(p => new TextRow($"{p.Start:d MMM} — {p.End:d MMM}", Span(p.End - p.Start), DateOnly.FromDateTime(p.End),
+    public IReadOnlyList<TextRow> Pauses => !Ready ? [] : S.LongestPauses.Select(p => new TextRow(Days(p.Start, p.End), Span(p.End - p.Start), DateOnly.FromDateTime(p.End),
         (p.End - p.Start).TotalSeconds / Math.Max(1, S.LongestPauses.Max(x => (x.End - x.Start).TotalSeconds)))).ToList();
     public IReadOnlyList<int> LengthBuckets => Ready ? S.LengthBuckets : [];
     public IReadOnlyList<string> LengthTitles { get; } = ChatStats.LengthBucketTitles.Select(t => t + " зн.").ToList();

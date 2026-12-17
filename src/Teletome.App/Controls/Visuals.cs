@@ -188,7 +188,27 @@ public static class Lazy
             c.DetachedFromVisualTree += (_, _) => Show(null);
             c.DataContextChanged += (_, _) => { if (c.IsAttachedToVisualTree()) Show(c.DataContext as ILazyLoad); };
         });
+
+        NearProperty.Changed.AddClassHandler<Control>((c, e) =>
+        {
+            if (e.NewValue is not true) return;
+            ILazyLoad? shown = null;
+            void Show(ILazyLoad? next)
+            {
+                if (ReferenceEquals(shown, next)) return;
+                shown?.Release();
+                shown = next;
+                next?.EnsureLoaded();
+            }
+            c.EffectiveViewportChanged += (_, v) => Show(c.IsEffectivelyVisible && v.EffectiveViewport.Inflate(600).Intersects(new Rect(c.Bounds.Size)) ? c.DataContext as ILazyLoad : null);
+            c.DetachedFromVisualTree += (_, _) => Show(null);
+        });
     }
+
+    /* То же для списка, где созданы все строки сразу: картинка живёт, пока строка не дальше 600 точек от экрана */
+    public static readonly AttachedProperty<bool> NearProperty = AvaloniaProperty.RegisterAttached<Control, bool>("Near", typeof(Lazy));
+    public static void SetNear(Control c, bool v) => c.SetValue(NearProperty, v);
+    public static bool GetNear(Control c) => c.GetValue(NearProperty);
 
     /* Номера загрузок картинок; только из потока окна */
     internal static int Counter;

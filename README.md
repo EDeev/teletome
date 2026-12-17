@@ -6,7 +6,7 @@ Teletome открывает экспорт чата из Telegram Desktop и п�
 переходом к дате, медиа, участниками и статистикой. Название складывается из «tele» и «tome» (том, фолиант): архив чата
 как книга, которую можно листать.
 
-**Статус:** учебный проект (тема № 20, «Разработка мобильных приложений», 2026), выпуск 1.1.0 · страница проекта [lightearth.ru/teletome](https://lightearth.ru/teletome)
+**Статус:** учебный проект (тема № 20, «Разработка мобильных приложений», 2026), выпуск 1.1.1 · страница проекта [lightearth.ru/teletome](https://lightearth.ru/teletome)
 
 ![Teletome на компьютере: список чатов с папками, лента группы и панель "Информация"](docs/screenshots/app-desktop.png)
 
@@ -42,7 +42,7 @@ Teletome открывает экспорт чата из Telegram Desktop и п�
 Windows и APK для Android 8+. У каждого есть SHA-256, все суммы собраны в `SHA256SUMS`.
 
 ```sh
-sudo apt install ./teletome_1.1.0_amd64.deb    # Linux: приложение в меню и команда teletome
+sudo apt install ./teletome_1.1.1_amd64.deb    # Linux: приложение в меню и команда teletome
 teletome info <папка, .zip или .7z>            # кратко о чате
 teletome search <папка> "текст" --from Анна --since 2026-10-01
 teletome <папка, .zip или .7z>                 # открыть в окне
@@ -82,7 +82,7 @@ packaging/build-release.sh                             # APK, .deb и устан
 | `src/Teletome.Core` | Разбор экспорта (папка, `.zip` и `.7z`), модель сообщений, склейка выгрузок, поиск, указатели, статистика |
 | `src/Teletome.App` | Общий интерфейс на Avalonia, его запускают `Teletome.App.Desktop` и `Teletome.App.Android` |
 | `src/Teletome.Cli` | Команда `teletome` |
-| `tests/Teletome.Tests` | 195 тестов на xUnit v3 на синтетических экспортах, часть нажимает мышь и клавиши в окне без экрана |
+| `tests/Teletome.Tests` | 200 тестов на xUnit v3 на синтетических экспортах, часть нажимает мышь и клавиши в окне без экрана |
 | `tools/make-sample` | Генератор синтетических экспортов: групповой чат и канал |
 | `tools/Teletome.Snap` | Снимки экранов без окна (headless Avalonia) |
 | `notebooks/` | Блокнот Jupyter с примерами команды `teletome` |

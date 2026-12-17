@@ -137,17 +137,30 @@
           </StackPanel>
         </Border>
 
+        <!-- канал: по годам, во всю ширину - иначе рядом с ней стояли бы две карточки, а под столбиками была бы пустота -->
+        <Border Classes="card" c:FlowGrid.Span="12" IsVisible="{Binding IsChannel}">
+          <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <TextBlock Classes="h5" Text="Постов по годам" />
+            <TextBlock Grid.Row="1" Classes="sub" Text="нажмите на столбик, чтобы увидеть число" />
+            <c:Bars Grid.Row="2" MinHeight="140" Values="{Binding YearValues}" Tips="{Binding YearTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <ItemsControl Grid.Row="3" ItemsSource="{Binding YearLabels}" Margin="0,6,0,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" HorizontalAlignment="Center" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </Border>
+
         <!-- группа: по неделям и тепловая карта -->
-        <Border Classes="card" c:FlowGrid.Span="7" IsVisible="{Binding IsGroup}">
-          <StackPanel>
+        <Border Classes="card" c:Board.CanGrow="True" c:FlowGrid.Span="7" IsVisible="{Binding IsGroup}">
+          <Grid RowDefinitions="Auto,Auto,*,Auto">
             <TextBlock Classes="h5" Text="Сообщения по неделям" />
-            <TextBlock Classes="sub" Text="{Binding WeekPeak}" />
-            <c:Bars Height="140" Values="{Binding WeekValues}" Tips="{Binding WeekTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
-            <ItemsControl ItemsSource="{Binding WeekLabels}" Margin="0,6,0,0">
+            <TextBlock Grid.Row="1" Classes="sub" Text="{Binding WeekPeak}" />
+            <c:Bars Grid.Row="2" MinHeight="140" Values="{Binding WeekValues}" Tips="{Binding WeekTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <ItemsControl Grid.Row="3" ItemsSource="{Binding WeekLabels}" Margin="0,6,0,0">
               <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
               <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
             </ItemsControl>
-          </StackPanel>
+          </Grid>
         </Border>
         <Border Classes="card" c:FlowGrid.Span="5">
           <StackPanel>
@@ -170,28 +183,17 @@
           </StackPanel>
         </Border>
 
-        <!-- канал: по годам и по часам -->
-        <Border Classes="card" c:FlowGrid.Span="7" IsVisible="{Binding IsChannel}">
-          <StackPanel>
-            <TextBlock Classes="h5" Text="Постов по годам" />
-            <TextBlock Classes="sub" Text="нажмите на столбик, чтобы увидеть число" />
-            <c:Bars Height="140" Values="{Binding YearValues}" Tips="{Binding YearTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
-            <ItemsControl ItemsSource="{Binding YearLabels}" Margin="0,6,0,0">
-              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" HorizontalAlignment="Center" /></DataTemplate></ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </StackPanel>
-        </Border>
-        <Border Classes="card" c:FlowGrid.Span="5" IsVisible="{Binding IsChannel}">
-          <StackPanel>
+        <!-- канал: по часам, рядом с тепловой картой -->
+        <Border Classes="card" c:Board.CanGrow="True" c:FlowGrid.Span="5" IsVisible="{Binding IsChannel}">
+          <Grid RowDefinitions="Auto,Auto,*,Auto">
             <TextBlock Classes="h5" Text="Во сколько публикуют" />
-            <TextBlock Classes="sub" Text="{Binding HourPeak}" />
-            <c:Bars Height="140" Gap="2" Values="{Binding HourValues}" Tips="{Binding HourTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
-            <Grid ColumnDefinitions="*,*,*,*,Auto" Margin="0,6,0,0">
+            <TextBlock Grid.Row="1" Classes="sub" Text="{Binding HourPeak}" />
+            <c:Bars Grid.Row="2" MinHeight="100" Gap="2" Values="{Binding HourValues}" Tips="{Binding HourTips}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*,Auto" Margin="0,6,0,0">
               <TextBlock Classes="axis" Text="0" /><TextBlock Grid.Column="1" Classes="axis" Text="6" /><TextBlock Grid.Column="2" Classes="axis" Text="12" />
               <TextBlock Grid.Column="3" Classes="axis" Text="18" /><TextBlock Grid.Column="4" Classes="axis" Text="23" />
             </Grid>
-          </StackPanel>
+          </Grid>
         </Border>
 
         <!-- календарь активности -->
@@ -282,7 +284,7 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TextRow">
                   <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
-                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="150" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="176" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                       <c:Meter Grid.Column="1" Value="{Binding Bar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" Margin="8,0" />
                       <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
                   </Button>
@@ -294,7 +296,10 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:TextRow">
                   <Button Classes="flat" CornerRadius="6" Command="{Binding $parent[UserControl].((vm:StatsViewModel)DataContext).OpenDayCommand}" CommandParameter="{Binding}">
-                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,5"><TextBlock Text="{Binding Name}" Width="150" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <Grid Margin="4,5">
+                      <!-- дате 204 точки, а на узком телефоне сколько осталось: тогда она переносится -->
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="204*" MaxWidth="204" /><ColumnDefinition Width="40*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding Name}" TextWrapping="Wrap" VerticalAlignment="Center" />
                       <c:Meter Grid.Column="1" Value="{Binding Bar}" Fill="{DynamicResource Accent}" Track="{DynamicResource Bg2}" VerticalAlignment="Center" Margin="8,0" />
                       <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
                   </Button>
@@ -323,7 +328,7 @@
                       <Border Classes="ava xs" c:Paint.AvatarColor="{Binding Avatar.Color}"><TextBlock Text="{Binding Avatar.Initials}" /></Border>
                       <StackPanel Grid.Column="1" Margin="10,0">
                         <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Classes="muted" Text="{Binding Info}" />
+                        <TextBlock Classes="muted" Text="{Binding Info}" TextTrimming="CharacterEllipsis" />
                       </StackPanel>
                       <TextBlock Grid.Column="2" Text="{Binding Count}" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </Grid>
@@ -376,16 +381,16 @@
         </Border>
 
         <!-- длина и прочее -->
-        <Border Classes="card" c:FlowGrid.Span="5">
-          <StackPanel>
+        <Border Classes="card" c:Board.CanGrow="True" c:Board.CanWiden="True" c:FlowGrid.Span="5">
+          <Grid RowDefinitions="Auto,Auto,*,Auto">
             <TextBlock Classes="h5" Text="Длина сообщений" />
-            <TextBlock Classes="sub" Text="сколько сообщений какой длины" />
-            <c:Bars Height="100" Values="{Binding LengthBuckets}" Tips="{Binding LengthTitles}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
-            <ItemsControl ItemsSource="{Binding LengthTitles}" Margin="0,6,0,0">
+            <TextBlock Grid.Row="1" Classes="sub" Text="сколько сообщений какой длины" />
+            <c:Bars Grid.Row="2" MinHeight="100" Values="{Binding LengthBuckets}" Tips="{Binding LengthTitles}" Fill="{DynamicResource Accent}" Label="{DynamicResource Text}" />
+            <ItemsControl Grid.Row="3" ItemsSource="{Binding LengthTitles}" Margin="0,6,0,0">
               <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
               <ItemsControl.ItemTemplate><DataTemplate><TextBlock Classes="axis" Text="{Binding}" HorizontalAlignment="Center" /></DataTemplate></ItemsControl.ItemTemplate>
             </ItemsControl>
-          </StackPanel>
+          </Grid>
         </Border>
         <Border Classes="card" c:FlowGrid.Span="7">
           <StackPanel>

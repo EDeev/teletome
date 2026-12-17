@@ -57,6 +57,9 @@ public sealed class AppSettings
     /* Недавние до версии 1.1. Теперь чаты живут в библиотеке (LibraryStore), отсюда она собирается при первом запуске */
     public List<RecentChat> Recent { get; set; } = [];
 
+    /* Избранное открывается снизу, как чат. Внизу - добавленное последним; true - наоборот, самое старое */
+    public bool FavoritesOldestLast { get; set; }
+
     /* Сохранять копию каждого открытого чата в папку программы */
     public bool AlwaysSaveCopy { get; set; }
 }

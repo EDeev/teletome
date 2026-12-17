@@ -72,10 +72,13 @@
               <ItemsControl ItemsSource="{Binding Sidebar.Rows}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:SideRow">
-                    <Button Classes="flat row" Classes.on="{Binding IsSelected}" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="{Binding Name}"
+                    <Panel>
+                    <c:FolderBands Bands="{Binding Bands}" />
+                    <Button Classes="flat row" Classes.on="{Binding IsSelected}" Padding="0" Height="60" HorizontalContentAlignment="Center" ToolTip.Tip="{Binding FullName}"
                             Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Sidebar.OpenCommand}" CommandParameter="{Binding}">
-                      <c:FaceView Face="{Binding Face}" Width="46" Height="46" />
+                      <c:FaceView Face="{Binding Face}" Width="{Binding MiniSize}" Height="{Binding MiniSize}" />
                     </Button>
+                    </Panel>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
@@ -282,6 +285,10 @@
             <Grid Classes="set" ColumnDefinitions="*,Auto">
               <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Папка для сохранений" /><TextBlock Classes="d" Text="{Binding SaveFolderText}" FontFamily="JetBrains Mono, DejaVu Sans Mono, Consolas, monospace" FontSize="12.5" /></StackPanel>
               <Button Grid.Column="1" Classes="ghost" Height="32" Padding="12,0" VerticalAlignment="Center" Content="Изменить…" Command="{Binding PickSaveFolderCommand}" />
+            </Grid>
+            <Grid Classes="set" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center"><TextBlock Classes="t" Text="Внизу избранного" /><TextBlock Classes="d" Text="избранное открывается снизу, как чат" /></StackPanel>
+              <Border Grid.Column="1" Classes="segs" VerticalAlignment="Center"><UniformGrid Rows="1"><RadioButton Classes="seg" GroupName="FavoritesOrder" Content="Новые" IsChecked="{Binding FavoritesOrderIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=0}" /><RadioButton Classes="seg" GroupName="FavoritesOrder" Content="Старые" IsChecked="{Binding FavoritesOrderIndex, Converter={x:Static app:Conv.TabIs}, ConverterParameter=1}" /></UniformGrid></Border>
             </Grid>
             <TextBlock Classes="sec" Text="История" />
             <Grid Classes="set" ColumnDefinitions="*,Auto">

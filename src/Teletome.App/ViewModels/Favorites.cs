@@ -58,14 +58,51 @@ public sealed partial class FavoriteCard : ObservableObject, Controls.ILazyLoad
 
 public sealed record FavoriteChip(string? Key, string Title, bool IsOn);
 
-/* Экран «Избранное»: сообщения из всех чатов, новые сверху; отбор по чату и поиск */
+/* Экран «Избранное»: сообщения из всех чатов, добавленное последним внизу, как в чате (настройка переворачивает); отбор по чату
+   и поиск */
 public sealed partial class FavoritesViewModel(MainViewModel main) : ViewModelBase
 {
-    public ObservableCollection<FavoriteCard> Cards { get; } = [];
+    public IReadOnlyList<FavoriteCard> Cards { get; private set; } = [];
+
+    /* На экране - низ списка: сотни карточек с оформленным текстом рисовались бы секунды. Верх добавляется порциями, когда до
+       него долистали (More); hidden - сколько карточек сверху ещё не показано */
+    public ObservableCollection<FavoriteCard> Shown { get; } = [];
+    const int Portion = 40;
+    int hidden;
+    public bool HasMore => hidden > 0;
+    internal void More() { hidden = Math.Max(0, hidden - Portion); Show(); }
+
+    /* Экран выполняет изменение списка сам, чтобы видимые карточки не сдвинулись */
+    internal Action<Action>? Around { get; set; }
+
+    /* Меняем только то, что изменилось: полная пересборка сбивала бы место, докуда долистали, и закрывала бы открытые спойлеры */
+    void Show()
+    {
+        hidden = Math.Min(hidden, Cards.Count);
+        var want = Cards.Skip(hidden).ToList();
+        if (want.SequenceEqual(Shown)) return;
+        if (Around is { } around) around(() => Apply(want)); else Apply(want);
+    }
+
+    void Apply(List<FavoriteCard> want)
+    {
+        var keep = want.ToHashSet();
+        for (var i = Shown.Count - 1; i >= 0; i--) if (!keep.Contains(Shown[i])) Shown.RemoveAt(i);
+        var here = Shown.ToHashSet();
+        for (var i = 0; i < want.Count; i++)
+        {
+            if (i < Shown.Count && Shown[i] == want[i]) continue;
+            if (here.Contains(want[i])) Shown.Move(Shown.IndexOf(want[i]), i); else Shown.Insert(i, want[i]);
+        }
+    }
     [ObservableProperty] public partial string Query { get; set; } = "";
     [ObservableProperty] public partial string? ChatKey { get; set; }
-    partial void OnQueryChanged(string value) => Rebuild();
-    partial void OnChatKeyChanged(string? value) => Rebuild();
+    partial void OnQueryChanged(string value) => Reorder();
+    partial void OnChatKeyChanged(string? value) => Reorder();
+
+    /* Список стал другим (открыли, отобрали, перевернули) - показать его низ */
+    public event Action? ShowEnd;
+    internal void Reorder() { Rebuild(fromEnd: true); ShowEnd?.Invoke(); }
 
     IReadOnlyList<Favorite> All => main.Library.Current.Favorites;
     public string Subtitle => Plural.Messages(All.Count) + (Views.Device.IsTouch ? "" : " · хранятся отдельно от выгрузок");
@@ -77,25 +114,31 @@ public sealed partial class FavoritesViewModel(MainViewModel main) : ViewModelBa
     /* «Все чаты» и по чипу на чат, из которого есть избранное */
     public IReadOnlyList<FavoriteChip> Chips => [new(null, "Все чаты", ChatKey is null), .. All.DistinctBy(f => f.ChatKey).Select(f => new FavoriteChip(f.ChatKey, f.ChatName, f.ChatKey == ChatKey))];
 
-    internal void Rebuild()
+    /* fromEnd - список стал другим, показать только его низ */
+    internal void Rebuild(bool fromEnd = false)
     {
         if (ChatKey is not null && All.All(f => f.ChatKey != ChatKey)) { ChatKey = null; return; }
         var q = Query.Trim();
         var files = main.Library.FilesPath;
         var cards = All.Where(f => (ChatKey is null || f.ChatKey == ChatKey) && (q.Length == 0 || f.Plain.Contains(q, StringComparison.CurrentCultureIgnoreCase)
                 || f.Author.Contains(q, StringComparison.CurrentCultureIgnoreCase) || f.ChatName.Contains(q, StringComparison.CurrentCultureIgnoreCase)
-                || f.Media?.Title.Contains(q, StringComparison.CurrentCultureIgnoreCase) == true || f.Media?.Poll?.Answers?.Any(a => a.Text.Contains(q, StringComparison.CurrentCultureIgnoreCase)) == true)).OrderByDescending(f => f.Added).ToList();
-        Cards.Clear();
-        foreach (var f in cards)
+                || f.Media?.Title.Contains(q, StringComparison.CurrentCultureIgnoreCase) == true || f.Media?.Poll?.Answers?.Any(a => a.Text.Contains(q, StringComparison.CurrentCultureIgnoreCase)) == true)).OrderBy(f => f.Added).ToList();
+        if (main.Settings.FavoritesOldestLast) cards.Reverse();
+        var had = Cards.ToDictionary(c => (c.Item.ChatKey, c.Item.MessageId));
+        var want = cards.Select(f =>
         {
             var node = main.Library.Current.FindChat(f.ChatKey)?.Node;
-            Cards.Add(new FavoriteCard
+            var card = new FavoriteCard
             {
                 Item = f, IsGone = node is null && !main.OpenKeys.Contains(f.ChatKey),
                 Face = node is not null ? main.Sidebar.FaceOf(node) : new Face(new Participant("f", f.ChatName).Initials, f.ChatColor, f.ChatLook, Files: files),
                 PicturePath = FavoriteFiles.PathOf(f, f.Media?.Picture, files), FilePath = FavoriteFiles.PathOf(f, f.Media?.File, files),
-            });
-        }
+            };
+            return had.TryGetValue((f.ChatKey, f.MessageId), out var old) && old.Item.Id == f.Id && old.IsGone == card.IsGone && old.Face == card.Face && old.PicturePath == card.PicturePath && old.FilePath == card.FilePath && old.Item.Added == f.Added ? old : card;
+        }).ToList();
+        Cards = want;
+        if (fromEnd) { hidden = Math.Max(0, Cards.Count - Portion); Shown.Clear(); }
+        Show();
         foreach (var p in new[] { nameof(Subtitle), nameof(IsEmpty), nameof(NothingFound), nameof(Chips), nameof(HasChips) }) OnPropertyChanged(p);
     }
 

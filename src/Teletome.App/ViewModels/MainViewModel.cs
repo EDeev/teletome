@@ -551,6 +551,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     // ---- распакованные архивы .7z ----
 
+    /* 0 - внизу избранного новые, 1 - старые */
+    public int FavoritesOrderIndex { get => S.FavoritesOldestLast ? 1 : 0; set { S.FavoritesOldestLast = value == 1; OnPropertyChanged(); main.Favorites.Reorder(); main.Save(); } }
+
     string savedCopies = "";
     public string SavedText => savedCopies;
     public bool AlwaysSaveCopy { get => S.AlwaysSaveCopy; set { S.AlwaysSaveCopy = value; OnPropertyChanged(); main.Save(); } }
@@ -605,7 +608,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         main.RefreshDates();
         main.RefreshSearch();
         (S.SearchFoldYo, S.SearchWordForms, S.SearchMatchCase, S.VoiceSpeed, S.SaveFolder, S.RememberRecent) = (d.SearchFoldYo, d.SearchWordForms, d.SearchMatchCase, d.VoiceSpeed, d.SaveFolder, d.RememberRecent);
-        (S.ConfirmOpen, S.Autoplay, S.AlwaysSaveCopy) = (d.ConfirmOpen, d.Autoplay, d.AlwaysSaveCopy);
+        (S.ConfirmOpen, S.Autoplay, S.AlwaysSaveCopy, S.FavoritesOldestLast) = (d.ConfirmOpen, d.Autoplay, d.AlwaysSaveCopy, d.FavoritesOldestLast);
+        main.Favorites.Reorder();
         main.Platform.SaveFolder = null;
         main.Player.Rate = 1;
         ThemeChanged?.Invoke(S.Theme);

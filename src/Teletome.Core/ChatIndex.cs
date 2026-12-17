@@ -48,8 +48,12 @@ public sealed class ChatIndex
         foreach (var s in seams) seamAt[s.Index] = s;
         foreach (var g in chat.Merge.Gaps) gapAfter[g.BeforeIndex] = g;
         Days = firstOfDay.Keys.ToList();
+        ActiveDays = chat.Messages.Where(m => !m.IsService).Select(m => m.Day).Distinct().Count();
         Months = Days.Select(d => new DateOnly(d.Year, d.Month, 1)).Distinct().ToList();
     }
+
+    /* Дней с сообщениями. Дни, где были только служебные записи, не в счёт - как и в статистике */
+    public int ActiveDays { get; }
 
     /* Дни, в которые есть сообщения (по возрастанию) — для календаря */
     public IReadOnlyList<DateOnly> Days { get; }

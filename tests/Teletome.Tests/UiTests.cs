@@ -865,6 +865,174 @@ public sealed class UiTests : IDisposable
     });
 
     [Fact]
+    public Task Favorites_keep_the_place_when_something_changes_above() => Run(Chat("private_group", Enumerable.Range(1, 30).Select(i => Text(i,
+        i == 20 ? new object[] { new { type = "spoiler", text = "дворецкий" } } : $"№{i} " + string.Join(" ", Enumerable.Repeat("слово", i % 5 * 15)))).ToArray()), (w, main) =>
+    {
+        var t = main.AddFavoritesAsync(main.Current!, main.Current!.Chat.Messages);
+        Wait(() => t.IsCompleted);
+        main.IsFavoritesOpen = true;
+        Pump(20);
+        var scroll = w.GetVisualDescendants().OfType<FavoritesView>().Single().FindControl<ScrollViewer>("Scroll")!;
+        RichText Of(int index) => w.GetVisualDescendants().OfType<RichText>().Single(r => r.DataContext == main.Favorites.Cards[index]);
+        double Y(RichText r) => r.TranslatePoint(default, scroll)!.Value.Y;
+        // поворот телефона, пока список внизу: окно выше и уже, а последнее всё равно на виду
+        (w.Width, w.Height) = (900, 560);
+        Pump(20);
+        (w.Width, w.Height) = (560, 900);
+        Pump(20);
+        Assert.InRange(scroll.Offset.Y, scroll.Extent.Height - scroll.Viewport.Height - 2, scroll.Extent.Height);
+        // открыли спойлер посередине списка
+        scroll.Offset = scroll.Offset.WithY(scroll.Offset.Y + Y(Of(19)) - 200);
+        Pump(20);
+        var spoiler = Of(19);
+        var at = At(spoiler, 3, w);
+        w.MouseDown(at, MouseButton.Left); w.MouseUp(at, MouseButton.Left);
+        Pump();
+        Assert.Equal("дворецкий", spoiler.VisibleText);
+        var y = Y(spoiler);
+        // убрали и вернули карточку далеко выше экрана, потом ниже
+        foreach (var index in new[] { 2, 27 })
+        {
+            main.Favorites.RemoveCommand.Execute(main.Favorites.Cards[index]);
+            Pump(20);
+            Assert.Equal(29, main.Favorites.Shown.Count);
+            Assert.InRange(Y(spoiler), y - 1, y + 1);
+            main.RunToastCommand.Execute(null);
+            Pump(20);
+            Assert.Equal(30, main.Favorites.Shown.Count);
+            Assert.InRange(Y(spoiler), y - 1, y + 1);
+        }
+        Assert.Same(spoiler, Of(19));
+        Assert.Equal("дворецкий", spoiler.VisibleText);
+    });
+
+    [Fact]
+    public Task Many_favorites_are_added_in_portions_without_jumps() => Run(Chat("private_group", Enumerable.Range(1, 150).Select(i => (object)new Dictionary<string, object>
+    {
+        ["id"] = i, ["type"] = "message", ["date"] = new DateTime(2026, 1, 1).AddMinutes(i).ToString("s"), ["from"] = "Анна", ["from_id"] = "user1",
+        ["text"] = $"№{i} " + string.Join(" ", Enumerable.Repeat("слово", i % 7 * 12)),
+    }).ToArray()), (w, main) =>
+    {
+        var t = main.AddFavoritesAsync(main.Current!, main.Current!.Chat.Messages);
+        Wait(() => t.IsCompleted);
+        main.IsFavoritesOpen = true;
+        Pump(20);
+        Assert.Equal(150, main.Favorites.Cards.Count);
+        Assert.Equal(40, main.Favorites.Shown.Count);
+        var scroll = w.GetVisualDescendants().OfType<FavoritesView>().Single().FindControl<ScrollViewer>("Scroll")!;
+        // верхняя видимая карточка и её место
+        (int Index, double Y) Top() => w.GetVisualDescendants().OfType<RichText>().Where(r => r.DataContext is FavoriteCard && r.IsEffectivelyVisible)
+            .Select(r => (main.Favorites.Cards.ToList().IndexOf((FavoriteCard)r.DataContext!), r.TranslatePoint(default, scroll)!.Value.Y)).Where(x => x.Y > 0).MinBy(x => x.Y);
+        scroll.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.LeftShift });
+        var last = Top();
+        for (var step = 0; step < 400 && last.Index > 0; step++)
+        {
+            scroll.Offset = scroll.Offset.WithY(Math.Max(0, scroll.Offset.Y - 100));
+            Pump(6);
+            var now = Top();
+            Assert.InRange(last.Index - now.Index, 0, 2);      // ни одна карточка не проскочила
+            if (now.Index == last.Index) Assert.InRange(now.Y - last.Y, 0, 101);
+            last = now;
+        }
+        Assert.Equal(0, last.Index);
+        Assert.Equal(150, main.Favorites.Shown.Count);
+    });
+
+    [Fact]
+    public Task Favorites_open_at_the_newest_and_can_be_turned_over() => Run(Chat("private_group", Enumerable.Range(1, 30).Select(i => Text(i, i % 3 == 0 ? string.Join(" ", Enumerable.Repeat("длинное сообщение", 40)) + " №" + i : "№" + i)).ToArray()), (w, main) =>
+    {
+        var chat = main.Current!;
+        // добавляем не по порядку сообщений: важно, когда добавили, а не когда написано
+        foreach (var i in Enumerable.Range(1, 30).Reverse()) { var t = main.AddFavoritesAsync(chat, [chat.Chat.FindById(i)!]); Wait(() => t.IsCompleted); }
+        main.IsFavoritesOpen = true;
+        Pump(30);
+        var scroll = w.GetVisualDescendants().OfType<FavoritesView>().Single().FindControl<ScrollViewer>("Scroll")!;
+        bool Shown(string text) => w.GetVisualDescendants().OfType<RichText>().Any(r => r.ShownText.EndsWith(text) && r.TranslatePoint(new Point(0, r.Bounds.Height - 2), scroll) is { } p && p.Y > 0 && p.Y < scroll.Viewport.Height);
+        Assert.EndsWith("№1", main.Favorites.Cards[^1].Item.Plain);
+        Assert.True(Shown("№1"));
+        Assert.InRange(scroll.Offset.Y, scroll.Extent.Height - scroll.Viewport.Height - 2, scroll.Extent.Height);
+        // нажатие без прокрутки - ещё не листание: окно стало ниже, а низ остался на виду
+        scroll.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.LeftShift });
+        w.Height -= 150;
+        Pump(20);
+        Assert.True(Shown("№1"));
+        w.Height += 150;
+        Pump(20);
+        // долистали до середины и убрали карточку ниже экрана: видимые остались на тех же местах
+        scroll.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.PageUp });
+        scroll.Offset = new Vector(0, scroll.Extent.Height / 3);
+        Pump(20);
+        Dictionary<string, double> Places() => w.GetVisualDescendants().OfType<RichText>().Where(r => r.DataContext is FavoriteCard && r.IsEffectivelyVisible)
+            .Select(r => (r.ShownText, Y: r.TranslatePoint(default, scroll)!.Value.Y)).Where(x => x.Y > 0 && x.Y < scroll.Viewport.Height).ToDictionary(x => x.ShownText, x => x.Y);
+        var before = Places();
+        Assert.NotEmpty(before);
+        Assert.DoesNotContain(before.Keys, k => k.EndsWith("№5"));
+        main.Favorites.RemoveCommand.Execute(main.Favorites.Cards[25]);
+        Pump(20);
+        Assert.Equal(before, Places());
+        main.RunToastCommand.Execute(null);
+        Pump(20);
+        Assert.Equal(before, Places());
+        Assert.EndsWith("№5", main.Favorites.Cards[25].Item.Plain);
+        Assert.Equal(30, main.Favorites.Cards.Count);
+        // человек листает сам - вниз не тянем
+        main.SettingsPage.FavoritesOrderIndex = 1;
+        Pump(30);
+        Assert.EndsWith("№30", main.Favorites.Cards[^1].Item.Plain);
+        Assert.True(Shown("№30"));
+        scroll.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Home });
+        scroll.Offset = default;
+        Pump(20);
+        Assert.InRange(scroll.Offset.Y, 0, 2);
+        // номер записи повторился (файл правили руками) - это не повод падать
+        main.Change(l => l.Favorites[3] = l.Favorites[3] with { Id = l.Favorites[4].Id });
+        main.Change(_ => { });
+        Assert.Equal(30, main.Favorites.Cards.Count);
+        main.Favorites.Query = "№7";
+        Pump();
+        Assert.Single(main.Favorites.Cards);
+    });
+
+    [Fact]
+    public Task Collapsed_list_shows_which_chats_are_in_a_folder() => Run(Chat("private_group", Text(1, "раз")), (_, main) =>
+    {
+        main.Change(l =>
+        {
+            ChatEntry E(string n) => new() { Key = n, Name = n, Paths = ["/x/" + n] };
+            var outer = l.AddFolder("Учёба", 3);
+            var inner = l.AddFolder("Вуз", 4, outer.Id);
+            l.Move(l.AddChat(E("а")).Id, inner.Id, DropPlace.Into);
+            l.Move(l.AddChat(E("б")).Id, outer.Id, DropPlace.Into);
+            l.AddFolder("Пустая", 2);
+        });
+        // цвет полосы, "(" - начинается этой строкой, ")" - кончается ею
+        string Bands() => string.Join(" ", main.Sidebar.Rows.Select(r => r.Name + ":" + string.Join(",", r.Bands.Select(b => (b.Starts ? "(" : "") + b.Color + (b.Ends ? ")" : "")))));
+        Assert.Equal("Пустая: Учёба:(3 Вуз:3,(4 а:3,4) б:3) Чат:", Bands());
+        Assert.Equal("Учёба / Вуз / а", main.Sidebar.Rows.Single(r => r.Name == "а").FullName);
+        main.Sidebar.OpenCommand.Execute(main.Sidebar.Rows.Single(r => r.Name == "Вуз"));
+        Assert.Equal("Пустая: Учёба:(3 Вуз:3 б:3) Чат:", Bands());                // закрытая папка своей полосы не имеет
+    });
+
+    [Fact]
+    public Task Board_has_no_empty_column_and_charts_fill_their_cards() => Run(Chat("public_channel", Enumerable.Range(1, 40).Select(i => Text(i, "пост")).ToArray()), (w, main) =>
+    {
+        main.Current!.ToggleStatsCommand.Execute(null);
+        Wait(() => main.Current.Stats?.Stats is not null);
+        Pump(20);
+        foreach (var bars in w.GetVisualDescendants().OfType<Bars>().Where(b => b.IsEffectivelyVisible))
+        {
+            var card = bars.FindAncestorOfType<Border>()!;
+            // под столбиками только подписи оси
+            Assert.InRange(card.Bounds.Height - bars.TranslatePoint(new Point(0, bars.Bounds.Height), card)!.Value.Y, 20, 60);
+        }
+        var board = w.GetVisualDescendants().OfType<Board>().Single();
+        Assert.True(board.Bounds.Width > 760);     // две колонки
+        foreach (var row in board.Children.Where(c => c.IsVisible && c.Classes.Contains("card")).GroupBy(c => c.Bounds.Y))
+            if (row.Count() == 1 && row.Single() is var one && one.Bounds.Width < board.Bounds.Width * 0.9)
+                Assert.Contains(board.Children, c => c != one && c.IsVisible && c.Bounds.Y < one.Bounds.Bottom && c.Bounds.Bottom > one.Bounds.Y);
+    }, 1280);
+
+    [Fact]
     public Task Removed_empty_folder_returns_to_its_place() => Run(Chat("private_group", Text(1, "раз")), (_, main) =>
     {
         main.Change(l => { var outer = l.AddFolder("Учёба", 0); l.AddFolder("Б", 0, outer.Id); l.AddFolder("А", 0, outer.Id); });

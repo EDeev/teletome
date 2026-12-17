@@ -62,7 +62,7 @@ public sealed class Bars : ChartBase
         if (Label is { } lb && v[peak] > 0)
         {
             var t = new FormattedText(v[peak].ToString("N0"), System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                new Typeface(FontFamily.Default, FontStyle.Normal, FontWeight.SemiBold), 12, lb);
+                new Typeface(Avalonia.Controls.Documents.TextElement.GetFontFamily(this), FontStyle.Normal, FontWeight.SemiBold), 12, lb);
             var x = Math.Clamp(peak * slot + slot / 2 - t.Width / 2, 0, Math.Max(0, Bounds.Width - t.Width));
             var hPeak = 3 + (Bounds.Height - top - 3);
             ctx.DrawText(t, new Point(x, Bounds.Height - hPeak - 16));
@@ -291,12 +291,20 @@ public sealed class FlowGrid : Panel
 
 /* Доска статистики (макет, решение 26): панели во всю ширину (FlowGrid.Span = 12) идут рядами, а половинные между ними —
    в две колонки по фактической высоте. Перебираются все разбиения с сохранением порядка внутри колонки; берётся то, где
-   колонки кончаются вровень, из почти равных (±6) — где панели ближе к исходному порядку. Остаток делится поровну между
-   панелями короткой колонки, так что пустот внизу нет. Уже 760 — одна колонка */
+   колонки кончаются вровень, из почти равных (±6) — где панели ближе к исходному порядку. Остаток отдаётся
+   графикам короткой колонки (CanGrow), а слишком неровные колонки выравнивает график во всю ширину (CanWiden). Уже 760 — одна колонка */
 public sealed class Board : Panel
 {
     public static readonly StyledProperty<double> SpacingProperty = AvaloniaProperty.Register<Board, double>(nameof(Spacing), 16);
     public double Spacing { get => GetValue(SpacingProperty); set => SetValue(SpacingProperty, value); }
+
+    /* Панель с графиком, который растёт вместе с ней; CanWiden - ещё и может встать во всю ширину */
+    public static readonly AttachedProperty<bool> CanGrowProperty = AvaloniaProperty.RegisterAttached<Board, Control, bool>("CanGrow");
+    public static readonly AttachedProperty<bool> CanWidenProperty = AvaloniaProperty.RegisterAttached<Board, Control, bool>("CanWiden");
+    public static bool GetCanGrow(Control c) => c.GetValue(CanGrowProperty);
+    public static void SetCanGrow(Control c, bool v) => c.SetValue(CanGrowProperty, v);
+    public static bool GetCanWiden(Control c) => c.GetValue(CanWidenProperty);
+    public static void SetCanWiden(Control c, bool v) => c.SetValue(CanWidenProperty, v);
 
     List<(Control C, Rect R)> plan = [];
 
@@ -312,27 +320,55 @@ public sealed class Board : Panel
         var y = 0.0;
         var half = new List<Control>();
 
+        void Whole(Control c)
+        {
+            c.Measure(new Size(w, double.PositiveInfinity));
+            plan.Add((c, new Rect(0, y, w, c.DesiredSize.Height)));
+            y += c.DesiredSize.Height + g;
+        }
+
+        (int[] Col, double[] Tops) Split(List<Control> list)
+        {
+            var h = list.Select(c => c.DesiredSize.Height).ToArray();
+            var mask = h.Length > 18 ? Greedy(h, g) : Best(h, g);
+            var col = h.Select((_, i) => (mask >> i) & 1).ToArray();
+            var tops = new[] { 0, 1 }.Select(k => h.Where((_, i) => col[i] == k).Sum(x => x + g) - g).ToArray();
+            return (col, tops);
+        }
+
         void Flush()
         {
             if (half.Count == 0) return;
+            // одинокая половинная панель - во всю ширину: вторая колонка рядом с ней была бы пустой
+            if (half.Count == 1) { Whole(half[0]); half.Clear(); return; }
             foreach (var c in half) c.Measure(new Size(colW, double.PositiveInfinity));
-            var h = half.Select(c => c.DesiredSize.Height).ToArray();
-            var n = h.Length;
-            var mask = n == 1 || n > 18 ? Greedy(h, g) : Best(h, g);
-            var tops = new double[2]; var cnt = new int[2];
-            var col = new int[n];
-            for (var i = 0; i < n; i++) { col[i] = n == 1 ? 0 : (mask >> i) & 1; tops[col[i]] += h[i] + (cnt[col[i]]++ > 0 ? g : 0); }
+            var (col, tops) = Split(half);
+            // Колонки сильно разной высоты (обычно панелей нечётное число): график можно вынести вниз во всю ширину, если
+            // без него выходит ровнее. Иначе короткую колонку пришлось бы растягивать пустотой внутри панелей
+            Control? wide = null;
+            if (Math.Abs(tops[0] - tops[1]) > 48 && half.Count > 2)
+                foreach (var c in half.Where(GetCanWiden))
+                {
+                    var rest = half.Where(x => x != c).ToList();
+                    var (col2, tops2) = Split(rest);
+                    if (Math.Abs(tops2[0] - tops2[1]) >= Math.Abs(tops[0] - tops[1])) continue;
+                    (wide, col, tops) = (c, col2, tops2);
+                }
+            if (wide is not null) half.Remove(wide);
             var bottom = Math.Max(tops[0], tops[1]);
-            var extra = new[] { cnt[0] > 0 ? (bottom - tops[0]) / cnt[0] : 0, cnt[1] > 0 ? (bottom - tops[1]) / cnt[1] : 0 };
+            // остаток достаётся графикам короткой колонки: они растут вместе с панелью; нет графиков - всем поровну
+            var grow = new[] { 0, 1 }.Select(k => half.Where((c, i) => col[i] == k && GetCanGrow(c)).ToHashSet()).ToArray();
+            for (var k = 0; k < 2; k++) if (grow[k].Count == 0) grow[k] = half.Where((_, i) => col[i] == k).ToHashSet();
             var at = new[] { y, y };
-            for (var i = 0; i < n; i++)
+            for (var i = 0; i < half.Count; i++)
             {
                 var k = col[i];
-                var hh = h[i] + (n > 1 ? extra[k] : 0);
+                var hh = half[i].DesiredSize.Height + (grow[k].Contains(half[i]) ? (bottom - tops[k]) / grow[k].Count : 0);
                 plan.Add((half[i], new Rect(k == 0 ? 0 : colW + g, at[k], colW, hh)));
                 at[k] += hh + g;
             }
             y += bottom + g;
+            if (wide is not null) Whole(wide);
             half.Clear();
         }
 
@@ -340,16 +376,12 @@ public sealed class Board : Panel
         {
             if (one)
             {
-                c.Measure(new Size(w, double.PositiveInfinity));
-                plan.Add((c, new Rect(0, y, w, c.DesiredSize.Height)));
-                y += c.DesiredSize.Height + g;
+                Whole(c);
                 continue;
             }
             if (!Full(c)) { half.Add(c); continue; }
             Flush();
-            c.Measure(new Size(w, double.PositiveInfinity));
-            plan.Add((c, new Rect(0, y, w, c.DesiredSize.Height)));
-            y += c.DesiredSize.Height + g;
+            Whole(c);
         }
         Flush();
         return new Size(w, Math.Max(0, y - g));

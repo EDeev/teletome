@@ -17,7 +17,7 @@ static partial class Format
     {
         o.WriteLine($"{chat.Name} — {chat.KindTitle.ToLower(Ru)}");
         if (chat.First is { } f && chat.Last is { } l) o.WriteLine($"  период       {When(f)} — {When(l)}");
-        o.WriteLine($"  сообщений    {Num(chat.Messages.Count(m => !m.IsService))} (+ служебных {Num(chat.Messages.Count(m => m.IsService))}), дней с сообщениями {Num(chat.Index.Days.Count)}");
+        o.WriteLine($"  сообщений    {Num(chat.Messages.Count(m => !m.IsService))} (+ служебных {Num(chat.Messages.Count(m => m.IsService))}), дней с сообщениями {Num(chat.Index.ActiveDays)}");
         o.WriteLine($"  участников   {chat.Participants.Count}" + (chat.Participants.Count > 0 ? $": {string.Join(", ", chat.Participants.Take(5).Select(p => p.Name))}{(chat.Participants.Count > 5 ? "…" : "")}" : ""));
         var media = Enum.GetValues<MediaSection>().Select(s => (s, n: s == MediaSection.Links ? chat.Index.Links.Count : chat.Index.Media(s).Count)).Where(x => x.n > 0);
         o.WriteLine($"  медиа        {string.Join(", ", media.Select(x => $"{ChatIndex.Title(x.s).ToLower(Ru)} {Num(x.n)}"))}");

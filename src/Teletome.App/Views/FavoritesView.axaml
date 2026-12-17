@@ -49,9 +49,11 @@
         <TextBlock Classes="muted" FontSize="13.5" TextWrapping="Wrap" TextAlignment="Center" Text="Сообщения хранятся в Teletome и останутся, даже если убрать чат или удалить его выгрузку" />
       </StackPanel>
       <TextBlock Classes="muted" Text="Ничего не нашлось" HorizontalAlignment="Center" Margin="0,40" IsVisible="{Binding NothingFound}" />
-      <ScrollViewer>
-        <ItemsControl ItemsSource="{Binding Cards}" MaxWidth="680" Margin="16,12,16,20">
-          <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ScrollViewer Name="Scroll">
+        <ItemsControl Name="Items" ItemsSource="{Binding Shown}" MaxWidth="680" Margin="16,12,16,10" VerticalAlignment="Bottom">
+          <!-- Без виртуализации: она угадывает высоту невидимых карточек, и у списка, открытого снизу, прокрутка вверх прыгала в начало.
+               Карточки добавляются порциями (Shown), картинки грузятся только рядом с экраном (Lazy.Near) -->
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:FavoriteCard">
               <Border Classes="card">
@@ -63,7 +65,7 @@
                     <TextBlock Text="{Binding ChatName}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                   </DockPanel>
                   <TextBlock Text="{Binding Author}" FontWeight="SemiBold" FontSize="13.5" c:Paint.NameColor="{Binding AuthorColor}" TextTrimming="CharacterEllipsis" IsVisible="{Binding ShowAuthor}" Margin="0,0,0,2" />
-                  <Border CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Bg2}" Height="190" Margin="0,2,0,8" IsVisible="{Binding HasPicture}" c:Lazy.Load="True">
+                  <Border CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Bg2}" Height="190" Margin="0,2,0,8" IsVisible="{Binding HasPicture}" c:Lazy.Near="True">
                     <Button Classes="bare" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsHitTestVisible="{Binding IsBlurred}"
                             Command="{Binding $parent[UserControl].((vm:FavoritesViewModel)DataContext).RevealCommand}" CommandParameter="{Binding}">
                       <Image Source="{Binding Picture}" Stretch="UniformToFill" Effect="{Binding IsBlurred, Converter={x:Static app:Conv.Blur}}" />

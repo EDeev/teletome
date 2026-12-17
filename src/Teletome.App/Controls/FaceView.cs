@@ -66,8 +66,34 @@ public sealed class FaceView : Control
             ctx.DrawGeometry(null, new Pen(Brushes.White, 1.8, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), g);
             return;
         }
-        var text = new FormattedText(f.Initials, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface(FontFamily.Default, FontStyle.Normal, FontWeight.SemiBold), side * 0.37, Brushes.White);
+        var text = new FormattedText(f.Initials, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface(Avalonia.Controls.Documents.TextElement.GetFontFamily(this), FontStyle.Normal, FontWeight.SemiBold), side * 0.37, Brushes.White);
         ctx.DrawText(text, new Point(box.Center.X - text.Width / 2, box.Center.Y - text.Height / 2));
+    }
+}
+
+/* Папки в свёрнутом списке: за строкой полоса цвета каждой открытой папки, от самой папки до последнего её чата. Иначе не видно,
+   какие кружки лежат в папке, а какие уже после неё */
+public sealed class FolderBands : Control
+{
+    public static readonly StyledProperty<IReadOnlyList<FolderBand>?> BandsProperty = AvaloniaProperty.Register<FolderBands, IReadOnlyList<FolderBand>?>(nameof(Bands));
+    static FolderBands() => AffectsRender<FolderBands>(BandsProperty);
+    public IReadOnlyList<FolderBand>? Bands { get => GetValue(BandsProperty); set => SetValue(BandsProperty, value); }
+
+    public override void Render(DrawingContext ctx)
+    {
+        if (Bands is not { } bands) return;
+        for (var i = 0; i < bands.Count; i++)
+        {
+            var b = bands[i];
+            // вложенная папка - полоса внутри полосы; глубже трёх уже не сужается, кружку нужно место
+            var inset = Math.Min(i, 3) * 3.0;
+            var (top, bottom) = (b.Starts ? 1 + inset : 0, b.Ends ? 1 + inset : 0);
+            var box = new Rect(inset, top, Math.Max(0, Bounds.Width - inset * 2), Math.Max(0, Bounds.Height - top - bottom));
+            var (rt, rb) = (b.Starts ? 14 - inset : 0, b.Ends ? 14 - inset : 0);
+            // ровный цвет, а не переход от светлого к тёмному: полоса рисуется построчно, и переход начинался бы заново в каждой
+            var color = ((LinearGradientBrush)FaceView.Palette[Math.Clamp(b.Color, 0, FaceView.Palette.Length - 1)]).GradientStops[1].Color;
+            ctx.DrawRectangle(new SolidColorBrush(color, 0.24), null, new RoundedRect(box, rt, rt, rb, rb));
+        }
     }
 }
 

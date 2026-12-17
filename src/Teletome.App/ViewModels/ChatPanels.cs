@@ -307,7 +307,7 @@ public sealed partial class InfoViewModel : ViewModelBase
     public string Period => chat.Chat.First is { } f && chat.Chat.Last is { } l
         ? Dates.Range(f, l) : "сообщений нет";
 
-    public string DaysText => Plural.Of(chat.Chat.Index.Days.Count, "день", "дня", "дней") + " с сообщениями";
+    public string DaysText => Plural.Of(chat.Chat.Index.ActiveDays, "день", "дня", "дней") + " с сообщениями";
     public string Location => chat.Chat.IsMerged ? $"{chat.Chat.Sources.Count} экспорта: " + string.Join(", ", chat.Chat.Sources.Select(x => x.DisplayName)) : chat.Chat.Storage.DisplayName;
 
     public string MissingText
@@ -503,7 +503,8 @@ public sealed partial class InfoViewModel : ViewModelBase
     public bool HasSections => SectionRows.Count > 0;
 
     /* Медиа плитками (макет, решение 33): значок и число крупно, подпись под ними; не больше трёх в ряду, плитки поделены
-       по рядам поровну (7 → 3 + 2 + 2), чтобы в последнем ряду не было пустоты */
+       по рядам поровну (7 → 3 + 2 + 2), чтобы в последнем ряду не было пустоты. Пятизначному числу третьей части панели мало:
+       оно упирается в край, поэтому тогда по две */
     public IReadOnlyList<IReadOnlyList<SectionTile>> TileRows
     {
         get
@@ -523,7 +524,8 @@ public sealed partial class InfoViewModel : ViewModelBase
             Add(7, "IcPoll", ix.Media(MediaSection.Polls).Count, "опрос", "опроса", "опросов");
             Add(8, "IcStar", chat.Favorites.Count, "в избранном", "в избранном", "в избранном");
             var rows = new List<IReadOnlyList<SectionTile>>();
-            var nRows = (tiles.Count + 2) / 3;
+            var inRow = tiles.Any(t => t.Count.Length > 5) ? 2 : 3;
+            var nRows = (tiles.Count + inRow - 1) / inRow;
             for (int r = 0, at = 0; r < nRows; r++)
             {
                 var k = tiles.Count / nRows + (r < tiles.Count % nRows ? 1 : 0);

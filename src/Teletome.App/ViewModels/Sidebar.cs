@@ -13,6 +13,9 @@ public sealed record Face(string Initials, int Color, Look? Look = null, bool Is
     public string? ImagePath => Look?.Image is { Length: > 0 } name && Files is not null ? Path.Combine(Files, "looks", Path.GetFileName(name)) : null;
 }
 
+/* Полоса открытой папки за строкой свёрнутого списка: цвет папки, начинается ли она этой строкой и кончается ли ею */
+public sealed record FolderBand(int Color, bool Starts, bool Ends);
+
 /* Строка списка: чат или папка. Отступ - Depth */
 public sealed partial class SideRow : ObservableObject
 {
@@ -38,6 +41,11 @@ public sealed partial class SideRow : ObservableObject
     public string PinTitle => IsPinned ? "Открепить" : "Закрепить сверху";
     public bool CanPin => IsListed && IsChat && !InFolder;
     public string SavedTitle => Entry is { } e ? $"Копия в Teletome: {Plural.Size(e.SavedBytes)}" : "";
+
+    /* Свёрнутый список: полосы папок, в которых лежит строка, и полное имя с папками для подсказки */
+    public IReadOnlyList<FolderBand> Bands { get; set; } = [];
+    public string FullName { get; set; } = "";
+    public double MiniSize => Depth > 0 ? 38 : 46;
     [ObservableProperty] public partial bool IsSelected { get; set; }
     [ObservableProperty] public partial bool IsRenaming { get; set; }
     [ObservableProperty] public partial string NewName { get; set; } = "";
@@ -103,6 +111,7 @@ public sealed partial class SidebarViewModel(MainViewModel main) : ViewModelBase
             void Walk(List<LibraryNode> list, int depth) { foreach (var n in list) { Add(n, depth, depth > 0); if (n.IsFolder && n.Expanded) Walk(n.Children, depth + 1); } }
             Walk(Library.Nodes, 0);
         }
+        Band(rows);
         // Меняем только то, что изменилось: иначе список дёргался бы при каждом действии, а поле переименования теряло фокус
         for (var i = 0; i < rows.Count; i++)
         {
@@ -114,9 +123,26 @@ public sealed partial class SidebarViewModel(MainViewModel main) : ViewModelBase
         foreach (var p in new[] { nameof(FavoriteCount), nameof(IsEmpty), nameof(NothingFound), nameof(HasChats) }) OnPropertyChanged(p);
     }
 
+    /* Полосы открытых папок: папка с видимым содержимым начинает свою, последняя строка содержимого её заканчивает */
+    static void Band(List<SideRow> rows)
+    {
+        var path = new List<SideRow>();
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var row = rows[i];
+            path.RemoveRange(Math.Min(row.Depth, path.Count), path.Count - Math.Min(row.Depth, path.Count));
+            row.FullName = string.Join(" / ", path.Select(p => p.Name).Append(row.Name));
+            var next = i + 1 < rows.Count ? rows[i + 1].Depth : 0;
+            var bands = path.Select((p, level) => new FolderBand(p.Face.Look?.Color ?? 0, false, next <= level)).ToList();
+            if (row.IsFolder && next > row.Depth) bands.Add(new FolderBand(row.Face.Look?.Color ?? 0, true, false));
+            row.Bands = bands;
+            if (row.IsFolder) path.Add(row);
+        }
+    }
+
     static bool Same(SideRow a, SideRow b) => a.Id == b.Id && a.Face == b.Face && a.Name == b.Name && a.Preview == b.Preview && a.Date == b.Date && a.Depth == b.Depth
         && a.IsExpanded == b.IsExpanded && a.IsPinned == b.IsPinned && a.IsSaved == b.IsSaved && a.IsOpen == b.IsOpen && a.InFolder == b.InFolder
-        && a.IsRenaming == b.IsRenaming && a.Entry == b.Entry;
+        && a.IsRenaming == b.IsRenaming && a.Entry == b.Entry && a.FullName == b.FullName && a.Bands.SequenceEqual(b.Bands);
 
     static string DateOf(DateTime? d) => d is { } x ? x.ToString(x.Year == DateTime.Now.Year ? "d MMM" : "d MMM yyyy", Ru) : "";
 

@@ -25,7 +25,7 @@ public sealed partial class MainViewModel
 
     partial void OnIsFavoritesOpenChanged(bool value)
     {
-        if (value) { Favorites.Rebuild(); Current?.AutoPlay(null); Player.Stop(); }
+        if (value) { Favorites.Reorder(); Current?.AutoPlay(null); Player.Stop(); }
         Sidebar.Rebuild();
     }
 
